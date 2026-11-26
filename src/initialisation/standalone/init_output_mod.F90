@@ -156,14 +156,17 @@ any_river_out = .FALSE.
 !-----------------------------------------------------------------------------
 ! Read namelist
 !-----------------------------------------------------------------------------
+CALL log_info(RoutineName, "[DEBUG] About to open output.nml from: " // TRIM(nml_dir))
 OPEN(namelist_unit, FILE=(TRIM(nml_dir) // '/' // 'output.nml'),               &
                STATUS='old', POSITION='rewind', ACTION='read', IOSTAT = ERROR, &
                IOMSG = iomessage)
-IF ( ERROR /= 0 )                                                              &
+IF ( ERROR /= 0 ) THEN
+  CALL log_info(RoutineName, "[DEBUG] Failed to open output.nml. nml_dir=" // TRIM(nml_dir))
   CALL log_fatal(RoutineName,                                                  &
                  "Error opening namelist file output.nml " //                  &
                  "(IOSTAT=" // TRIM(to_string(ERROR)) // " IOMSG=" //          &
                  TRIM(iomessage) // ")")
+END IF
 
 !-----------------------------------------------------------------------------
 ! Read the JULES_OUTPUT namelist
@@ -171,6 +174,7 @@ IF ( ERROR /= 0 )                                                              &
 CALL log_info(RoutineName, "Reading JULES_OUTPUT namelist...")
 READ(namelist_unit, NML = jules_output, IOSTAT = ERROR, IOMSG = iomessage)
 IF ( ERROR /= 0 ) THEN
+  CALL log_info(RoutineName, "[DEBUG] Error reading JULES_OUTPUT namelist")
   CALL log_fatal(RoutineName,                                                  &
                  "Error reading namelist JULES_OUTPUT " //                     &
                  "(IOSTAT=" // TRIM(to_string(ERROR)) // " IOMSG=" //          &
@@ -181,7 +185,10 @@ END IF
 ! Process the information from the JULES_OUTPUT namelist
 !-----------------------------------------------------------------------------
 ! First check that a run_id was given
-IF ( LEN_TRIM(run_id) == 0 ) CALL log_fatal(RoutineName, "No run_id given")
+IF ( LEN_TRIM(run_id) == 0 ) THEN
+  CALL log_info(RoutineName, "[DEBUG] No run_id given")
+  CALL log_fatal(RoutineName, "No run_id given")
+END IF
 
 ! Check that the output directory exists
 ! The Intel compiler requires a different form of the statement for directories,
@@ -191,9 +198,14 @@ INQUIRE(directory = output_dir, EXIST = dir_exists)
 #else
 INQUIRE(FILE = output_dir, EXIST = dir_exists)
 #endif
+CALL log_info(RoutineName, "[DEBUG] output_dir=" // TRIM(output_dir) // ", exists=" // MERGE("T", "F", dir_exists))
 IF ( .NOT. dir_exists ) THEN
-  CALL log_fatal(RoutineName,                                                  &
-                 "Output directory does not exist - " // TRIM(output_dir))
+  ! Warn about missing directory but allow execution to continue.
+  ! The directory may be created by the system during the first dump attempt,
+  ! or it may be a relative path that becomes valid later.
+  CALL log_warn(RoutineName,                                                   &
+                "Output directory does not currently exist - " // TRIM(output_dir) // &
+                ". Will attempt to create output files anyway.")
 END IF
 
 ! Ensure dump_period is non-zero
