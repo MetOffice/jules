@@ -132,6 +132,12 @@
         [[[environment]]]
             ROSE_TASK_APP = loobos_gl8_canevap3
 
+    [[meto_azspice_gnu_loobos_gl8_road]]
+        inherit = METO_AZSPICE_GNU_LOOBOS
+        [[[environment]]]
+            ROSE_TASK_APP = loobos_gl8
+            ROSE_APP_OPT_CONF_KEYS=road
+
      [[meto_azspice_gnu_loobos_vegdrag]]
         inherit = METO_AZSPICE_GNU_LOOBOS
         [[[environment]]]
@@ -690,6 +696,11 @@ codecov -prj JULES -dpi $CYLC_SUITE_SHARE_DIR/coverage/pgopti.dpi -spi $CYLC_SUI
         [[[environment]]]
             OUTPUT_DIR = ../meto_azspice_gnu_loobos_gl8_canevap3/output
 
+    [[nccmp_meto_azspice_gnu_loobos_gl8_road]]
+        inherit = METO_AZSPICE_GNU_NETCDF_COMPARISON
+        [[[environment]]]
+            OUTPUT_DIR = ../meto_azspice_gnu_loobos_gl8_road/output
+
     [[nccmp_meto_azspice_gnu_loobos_vegdrag]]
         inherit = METO_AZSPICE_GNU_NETCDF_COMPARISON
         [[[environment]]]
@@ -1055,6 +1066,11 @@ codecov -prj JULES -dpi $CYLC_SUITE_SHARE_DIR/coverage/pgopti.dpi -spi $CYLC_SUI
         inherit = METO_AZSPICE_GNU_HOUSEKEEPING
         [[[environment]]]
             DIR1 = ../meto_azspice_gnu_loobos_gl8_irrigon_5050irrigtiles
+
+    [[housekeep_meto_azspice_gnu_loobos_gl8_road]]
+        inherit = METO_AZSPICE_GNU_HOUSEKEEPING
+        [[[environment]]]
+            DIR1 = ../meto_azspice_gnu_loobos_gl8_road
 
     [[housekeep_meto_azspice_gnu_loobos_vegdrag]]
         inherit = METO_AZSPICE_GNU_HOUSEKEEPING
