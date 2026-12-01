@@ -43,14 +43,15 @@ from .version78_79 import *
 from .version79_80 import *
 from .version80_81 import *
 from .version81_82 import *
+from .version82_83 import *
 
 
-class vnYY_txxxx(MacroUpgrade):
+class vn83_txxxx(MacroUpgrade):
 
     """Upgrade macro from JULES by Author"""
 
-    BEFORE_TAG = "vnY.Y"
-    AFTER_TAG = "vnY.Y_txxxx"
+    BEFORE_TAG = "vn8.3"
+    AFTER_TAG = "vn8.3_txxxx"
 
     def upgrade(self, config, meta_config=None):
         """Upgrade a JULES runtime app configuration."""
