@@ -7,6 +7,20 @@ else:
     from metomi.rose.upgrade import MacroUpgrade
 
 
+class UpgradeError(Exception):
+
+    """Exception created when an upgrade fails."""
+
+    def __init__(self, msg):
+        self.msg = msg
+
+    def __repr__(self):
+        sys.tracebacklimit = 0
+        return self.msg
+
+    __str__ = __repr__
+
+
 class vn82_t141(MacroUpgrade):
 
     """Upgrade macro from JULES by Maggie Hendry"""
