@@ -386,67 +386,6 @@ INTEGER ::                                                                     &
    nseqmax   = imdi
                             ! Maximum value of routing grid sequence.
 
-!------------------------------------------------------------------------------
-! Declarations of 2D ancillary variables. These 2D variables are only used
-! during initialisation of standalone runs.
-!------------------------------------------------------------------------------
-! Grid index variables.
-!------------------------------------------------------------------------------
-REAL(KIND=real_jlslsm), ALLOCATABLE :: river_nextx_grid(:,:)
-   ! x index of next downstream point.
-REAL(KIND=real_jlslsm), ALLOCATABLE :: river_nexty_grid(:,:)
-   ! y index of next downstream point.
-
-!------------------------------------------------------------------------------
-! Ancillary arrays for CaMa-Flood, defined on 2D rivers grid.
-!------------------------------------------------------------------------------
-REAL(KIND=real_jlslsm), ALLOCATABLE ::                                         &
-  channel_depth_grid(:,:),                                                     &
-     ! River channel depth (to bankfull level) (m).
-  channel_width_grid(:,:),                                                     &
-     ! River channel width (at bankfull level) (m).
-  mean_sea_level_grid(:,:),                                                    &
-     ! Mean sea level elevation at river mouth, relative to top of river
-     ! channel (m). Only values at river mouths are used.
-  river_distance_grid(:,:),                                                    &
-     ! Distance to next downstream gridpoint (m).
-  river_elevation_grid(:,:),                                                   &
-     ! Elevation of top of river channel (m).
-  river_length_grid(:,:),                                                      &
-     ! Length of river reach (m).
-  river_manning_grid(:,:)
-     ! Manning roughness coefficient for river channel (1).
-
-!------------------------------------------------------------------------------
-! Ancillary arrays for reservoirs, defined on 2D rivers grid.
-!------------------------------------------------------------------------------
-REAL(KIND=real_jlslsm), ALLOCATABLE ::                                         &
-  res_capacity_grid(:,:),                                                      &
-     ! Storage capacity of reservoirs (kg).
-  res_catch_grid(:,:),                                                         &
-    ! Catchment area of reservoirs (m2).
-  res_year_grid(:,:),                                                          &
-    ! Initialisation year of reservoirs.
-  res_critical_grid(:,:),                                                      &
-    ! Critical storage of reservoir (kg).
-  res_flood_grid(:,:),                                                         &
-    ! Flood storage of reservoir (kg).
-  res_emergency_grid(:,:),                                                     &
-    ! Emergency storage of reservoir (kg).
-  res_normal_release_grid(:,:),                                                &
-    ! Normal release rate of reservoir (kg s-1).
-  res_flood_release_grid(:,:)
-    ! Flood release rate of reservoir (kg s-1).
-
-!------------------------------------------------------------------------------
-! Ancillary arrays for minor reservoirs, defined on 2D rivers grid.
-!------------------------------------------------------------------------------
-REAL(KIND=real_jlslsm), ALLOCATABLE ::                                         &
-  minor_res_capacity_grid(:,:),                                                &
-     ! Storage capacity of minor reservoirs (kg).
-  minor_res_frac_grid(:,:)
-    ! Catchment area of minor reservoirs as fraction of area.
-
 CHARACTER(LEN=*), PARAMETER, PRIVATE :: ModuleName='JULES_RIVERS_MOD'
 
 !------------------------------------------------------------------------------
@@ -501,10 +440,12 @@ TYPE :: rivers_data_type
                             ! River routing point latitude
   REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_lon_rp(:)
                             ! River routing point longitude
+  !*** These should be integers; sort later
   REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_ilat_rp(:)
                             ! River routing index in latitude direction
   REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_ilon_rp(:)
                             ! River routing index in longitude direction
+  !*** These should be integers; sort later
   REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_x_coord_rp(:)
                             ! River routing point projection x coordinate.
                             ! Units can differ between input datasets.
@@ -608,37 +549,6 @@ TYPE :: rivers_data_type
                            ! Water abstracted from rivers over river timestep,
                            ! on global land points(kg m-2).
 
-  ! Ancillary arrays defined on full 2D rivers grid.
-  REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_seq(:,:)
-                            ! River routing pathway sequence
-  REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_dir(:,:)
-                            ! River routing direction index
-  REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_dra(:,:)
-                            ! Catchment area draining to a grid cell
-                            !    (no. of grid cells)
-  REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_lat2d(:,:)
-                            ! Full 2D latitude field
-  REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_lon2d(:,:)
-                            ! Full 2D longitude field
-  REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_outflow_number(:,:)
-                            ! Maps ocean outflow gridboxes to the river they
-                            !    belong to (on rivers grid)
-                            ! Used for coupling to ocean model
-  REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_storage(:,:)
-                            ! Initial river storage (kg) values on 2D grid
-                            ! Required to allow River storage to be initialised
-                            ! from an ancillary on the 2d Rivers grid.
-                            ! The ancillary can either be for a single time or
-                            ! a 12-month climatology
-  REAL(KIND=real_jlslsm), ALLOCATABLE :: land_fraction_2d(:,:)
-                            ! Land fraction on global 2D grid
-
-  ! Arrays defined on 1d river points vectors
-  REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_xgrid(:)
-                            ! Coordinate values for x-dimension of rivers grid
-  REAL(KIND=real_jlslsm), ALLOCATABLE :: rivers_ygrid(:)
-                            ! Coordinate values for y-dimension of rivers grid
-
   REAL(KIND=real_jlslsm), ALLOCATABLE :: rfm_flowobs1_rp(:)
                             ! Initial (observed) river flow (kg m-2 s-1)
   REAL(KIND=real_jlslsm), ALLOCATABLE :: rfm_surfstore_rp(:)
@@ -709,7 +619,6 @@ TYPE :: rivers_type
   INTEGER, POINTER :: rivers_next_rp(:)
   INTEGER, POINTER :: rivers_seq_rp(:)
   INTEGER, POINTER :: rivers_outflow_number_rp(:)
-  REAL(KIND=real_jlslsm), POINTER :: land_fraction_2d(:,:)
   REAL(KIND=real_jlslsm), POINTER :: land_fraction_rp(:)
   REAL(KIND=real_jlslsm), POINTER :: rivers_sto_rp(:)
   REAL(KIND=real_jlslsm), POINTER :: rivers_lat_rp(:)
@@ -747,15 +656,6 @@ TYPE :: rivers_type
   REAL(KIND=real_jlslsm), POINTER :: minor_res_storage(:)
   REAL(KIND=real_jlslsm), POINTER :: tot_abstracted_minor_res_global(:)
   REAL(KIND=real_jlslsm), POINTER :: tot_net_abstracted_river_global(:)
-  REAL(KIND=real_jlslsm), POINTER :: rivers_seq(:,:)
-  REAL(KIND=real_jlslsm), POINTER :: rivers_dir(:,:)
-  REAL(KIND=real_jlslsm), POINTER :: rivers_dra(:,:)
-  REAL(KIND=real_jlslsm), POINTER :: rivers_lat2d(:,:)
-  REAL(KIND=real_jlslsm), POINTER :: rivers_lon2d(:,:)
-  REAL(KIND=real_jlslsm), POINTER :: rivers_storage(:,:)
-  REAL(KIND=real_jlslsm), POINTER :: rivers_xgrid(:)
-  REAL(KIND=real_jlslsm), POINTER :: rivers_ygrid(:)
-  REAL(KIND=real_jlslsm), POINTER :: rivers_outflow_number(:,:)
   REAL(KIND=real_jlslsm), POINTER :: rfm_flowobs1_rp(:)
   REAL(KIND=real_jlslsm), POINTER :: rfm_surfstore_rp(:)
   REAL(KIND=real_jlslsm), POINTER :: rfm_substore_rp(:)
@@ -783,7 +683,8 @@ CONTAINS
 
 !##############################################################################
 
-SUBROUTINE jules_rivers_alloc(land_pts, t_i_length, t_j_length, rivers_data)
+SUBROUTINE jules_rivers_alloc(global_land_pts, land_pts, t_i_length,           &
+                              t_j_length, rivers_data)
 
 !No USE statements other than Dr Hook
 USE parkind1,    ONLY: jprb, jpim
@@ -792,11 +693,24 @@ USE yomhook,     ONLY: lhook, dr_hook
 IMPLICIT NONE
 
 !Arguments
+INTEGER, INTENT(IN) ::                                                         &
+  global_land_pts
+    ! Number of land points (total over all tasks).
 INTEGER, INTENT(IN) :: land_pts, t_i_length, t_j_length
 TYPE(rivers_data_type), INTENT(IN OUT) :: rivers_data
 
-!Local variables
-INTEGER :: ERROR, error_sum  ! Error indicators
+!------------------------------------------------------------------------------
+! Local scalar variables.
+!------------------------------------------------------------------------------
+INTEGER ::                                                                     &
+  ERROR, error_sum, errcode,                                                   &
+    ! Error flags.
+  np_global_land_tmp,                                                          &
+    ! Number of global land points (across all tasks) to allocate for.
+  np_land_tmp,                                                                 &
+    ! Number of land points to allocate for.
+  t_i_length_tmp, t_j_length_tmp
+    ! Length of theta field to allocate for.
 
 INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
 INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
@@ -804,127 +718,51 @@ REAL(KIND=jprb)               :: zhook_handle
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='JULES_RIVERS_ALLOC'
 
-!End of header
+!end of header
+!------------------------------------------------------------------------------
 
 IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
 
-#if !defined(LFRIC)
-ALLOCATE(rivers_data%tot_surf_runoff_gb(land_pts))
-ALLOCATE(rivers_data%tot_sub_runoff_gb(land_pts))
-ALLOCATE(rivers_data%acc_lake_evap_gb(t_i_length,t_j_length))
-ALLOCATE(rivers_data%rivers_sto_per_m2_on_landpts(land_pts))
-ALLOCATE(rivers_data%rivers_adj_on_landpts(land_pts))
-! Arrays defined on rivers points are currently allocated in
-! src/initialisation/standalone/ancillaries/init_rivers_props_mod.F90
-! for JULES standaline
-! This will be changed in #1258 so the setup has been left in.
-#if defined(UM_JULES)
-ALLOCATE(rivers_data%map_river_to_land_points(np_rivers))
-ALLOCATE(rivers_data%rfm_iarea_rp(np_rivers))
-ALLOCATE(rivers_data%rfm_land_rp(np_rivers))
-ALLOCATE(rivers_data%rivers_index_rp(np_rivers))
-ALLOCATE(rivers_data%rivers_next_rp(np_rivers))
-!!!ALLOCATE(rivers_data%rivers_seq_rp(np_rivers))
-ALLOCATE(rivers_data%rivers_sto_rp(np_rivers))
-!!!ALLOCATE(rivers_data%rivers_lat_rp(np_rivers))
-!!!ALLOCATE(rivers_data%rivers_lon_rp(np_rivers))
-!!!ALLOCATE(rivers_data%rivers_ilat_rp(np_rivers))
-!!!ALLOCATE(rivers_data%rivers_ilon_rp(np_rivers))
-!!!ALLOCATE(rivers_data%rivers_x_coord_rp(np_rivers))
-!!!ALLOCATE(rivers_data%rivers_y_coord_rp(np_rivers))
-ALLOCATE(rivers_data%rflow_rp(np_rivers))
-ALLOCATE(rivers_data%rrun_rp(np_rivers))
-ALLOCATE(rivers_data%rrun_surf_rp(np_rivers))
-ALLOCATE(rivers_data%rrun_sub_surf_rp(np_rivers))
-!!!ALLOCATE(rivers_data%rivers_storage(nx_rivers, ny_rivers))
-!!!ALLOCATE(rivers_data%rivers_seq(nx_rivers, ny_rivers))
-!!!ALLOCATE(rivers_data%rivers_dir(nx_rivers, ny_rivers))
-!!!ALLOCATE(rivers_data%rivers_dra(nx_rivers, ny_rivers))
-!!!ALLOCATE(rivers_data%rivers_lat2d(nx_rivers, ny_rivers))
-!!!ALLOCATE(rivers_data%rivers_lon2d(nx_rivers, ny_rivers))
-!!!ALLOCATE(rivers_data%rivers_xgrid(nx_rivers))
-!!!ALLOCATE(rivers_data%rivers_ygrid(ny_rivers))
-ALLOCATE(rivers_data%rfm_flowobs1_rp(np_rivers))
-ALLOCATE(rivers_data%rfm_surfstore_rp(np_rivers))
-ALLOCATE(rivers_data%rfm_substore_rp(np_rivers))
-ALLOCATE(rivers_data%rfm_flowin_rp(np_rivers))
-ALLOCATE(rivers_data%rfm_bflowin_rp(np_rivers))
-ALLOCATE(rivers_data%rfm_rivflow_rp(np_rivers))
-ALLOCATE(rivers_data%rfm_baseflow_rp(np_rivers))
-ALLOCATE(rivers_data%rivers_boxareas_rp(np_rivers))
-ALLOCATE(rivers_data%rivers_outflow_rp(np_rivers))
-#endif
-#else
-ALLOCATE(rivers_data%tot_surf_runoff_gb(1))
-ALLOCATE(rivers_data%tot_sub_runoff_gb(1))
-ALLOCATE(rivers_data%acc_lake_evap_gb(1,1))
-ALLOCATE(rivers_data%rivers_sto_per_m2_on_landpts(1))
-ALLOCATE(rivers_data%rivers_adj_on_landpts(1))
-ALLOCATE(rivers_data%map_river_to_land_points(1))
-ALLOCATE(rivers_data%rfm_iarea_rp(1))
-ALLOCATE(rivers_data%rfm_land_rp(1))
-ALLOCATE(rivers_data%rivers_index_rp(1))
-ALLOCATE(rivers_data%rivers_next_rp(1))
-ALLOCATE(rivers_data%rivers_sto_rp(1))
-ALLOCATE(rivers_data%rivers_storage(1,1))
-ALLOCATE(rivers_data%rflow_rp(1))
-ALLOCATE(rivers_data%rrun_rp(1))
-ALLOCATE(rivers_data%rrun_surf_rp(1))
-ALLOCATE(rivers_data%rrun_sub_surf_rp(1))
-ALLOCATE(rivers_data%rfm_flowobs1_rp(1))
-ALLOCATE(rivers_data%rfm_surfstore_rp(1))
-ALLOCATE(rivers_data%rfm_substore_rp(1))
-ALLOCATE(rivers_data%rfm_flowin_rp(1))
-ALLOCATE(rivers_data%rfm_bflowin_rp(1))
-ALLOCATE(rivers_data%rfm_rivflow_rp(1))
-ALLOCATE(rivers_data%rfm_baseflow_rp(1))
-ALLOCATE(rivers_data%rivers_boxareas_rp(1))
-ALLOCATE(rivers_data%rivers_outflow_rp(1))
-ALLOCATE(rivers_data%global_land_index(1))
+error_sum = 0
+! LFRIC always has l_rivers = FALSE as Rivers is coupled standalone via OASIS
+IF ( l_rivers ) THEN
+  np_land_tmp         = land_pts
+  t_i_length_tmp      = t_i_length
+  t_j_length_tmp      = t_j_length
+  np_global_land_tmp  = global_land_pts
+ELSE
+  np_land_tmp         = 1
+  t_i_length_tmp      = 1
+  t_j_length_tmp      = 1
+  np_global_land_tmp  = 1
+END IF
 
-rivers_data%global_land_index(:) = imdi
-#endif
+ALLOCATE(rivers_data%tot_surf_runoff_gb(np_land_tmp),  STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%tot_sub_runoff_gb(np_land_tmp),  STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rivers_sto_per_m2_on_landpts(np_land_tmp),  STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rivers_adj_on_landpts(np_land_tmp),  STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%acc_lake_evap_gb(t_i_length_tmp,t_j_length_tmp),          &
+   STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%global_land_index(np_global_land_tmp),  STAT = ERROR)
+error_sum = error_sum + ERROR
 
-rivers_data%tot_surf_runoff_gb(:) = 0.0
-rivers_data%tot_sub_runoff_gb(:)  = 0.0
-rivers_data%acc_lake_evap_gb(:,:)   = 0.0
+IF ( error_sum /= 0 ) THEN
+  errcode = 101
+  CALL ereport( RoutineName, errcode,                                          &
+     "Error allocating river routing arrays - non river point")
+END IF
+
+rivers_data%tot_surf_runoff_gb(:)           = 0.0
+rivers_data%tot_sub_runoff_gb(:)            = 0.0
+rivers_data%acc_lake_evap_gb(:,:)           = 0.0
 rivers_data%rivers_sto_per_m2_on_landpts(:) = 0.0
-rivers_data%rivers_adj_on_landpts(:) = 0.0
-#if defined(UM_JULES)
-rivers_data%map_river_to_land_points(:) = imdi
-rivers_data%rfm_iarea_rp(:) = imdi
-rivers_data%rfm_land_rp(:) = imdi
-rivers_data%rivers_index_rp(:) = imdi
-rivers_data%rivers_next_rp(:) = imdi
-!!!rivers_data%rivers_seq_rp(:) = 0
-rivers_data%rivers_sto_rp(:) = 0.0
-!!!rivers_data%rivers_lat_rp(:) = 0.0
-!!!rivers_data%rivers_lon_rp(:) = 0.0
-!!!rivers_data%rivers_ilat_rp(:) = 0.0
-!!!rivers_data%rivers_ilon_rp(:) = 0.0
-!!!rivers_data%rivers_x_coord_rp(:) = 0.0
-!!!rivers_data%rivers_y_coord_rp(:) = 0.0
-rivers_data%rflow_rp(:) = 0.0
-rivers_data%rrun_rp(:) = 0.0
-rivers_data%rrun_surf_rp(:) = 0.0
-rivers_data%rrun_sub_surf_rp(:) = 0.0
-!!!rivers_data%rivers_seq(:,:) = 0.0
-!!!rivers_data%rivers_dir(:,:) = 0.0
-!!!rivers_data%rivers_dra(:,:) = 0.0
-!!!rivers_data%rivers_lat2d(:,:) = 0.0
-!!!rivers_data%rivers_lon2d(:,:) = 0.0
-!!!rivers_data%rivers_xgrid(:) = 0.0
-!!!rivers_data%rivers_ygrid(:) = 0.0
-rivers_data%rfm_flowobs1_rp(:) = rmdi
-rivers_data%rfm_surfstore_rp(:) = 0.0
-rivers_data%rfm_substore_rp(:) = 0.0
-rivers_data%rfm_flowin_rp(:) = 0.0
-rivers_data%rfm_bflowin_rp(:) = 0.0
-rivers_data%rfm_rivflow_rp(:) = 0.0
-rivers_data%rfm_baseflow_rp(:) = 0.0
-rivers_data%rivers_boxareas_rp(:) = rmdi
-rivers_data%rivers_outflow_rp(:) = rmdi
-#endif
+rivers_data%rivers_adj_on_landpts(:)        = 0.0
+rivers_data%global_land_index(:)            = imdi
 
 IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
 RETURN
@@ -1567,32 +1405,51 @@ DEALLOCATE(rivers_data%tot_sub_runoff_gb)
 DEALLOCATE(rivers_data%acc_lake_evap_gb)
 DEALLOCATE(rivers_data%rivers_sto_per_m2_on_landpts)
 DEALLOCATE(rivers_data%rivers_adj_on_landpts)
-#if defined(UM_JULES)
 DEALLOCATE(rivers_data%map_river_to_land_points)
 DEALLOCATE(rivers_data%global_land_index)
 DEALLOCATE(rivers_data%rfm_iarea_rp)
 DEALLOCATE(rivers_data%rfm_land_rp)
 DEALLOCATE(rivers_data%rivers_index_rp)
 DEALLOCATE(rivers_data%rivers_next_rp)
-!!!DEALLOCATE(rivers_data%rivers_seq_rp)
+DEALLOCATE(rivers_data%rivers_seq_rp)
+DEALLOCATE(rivers_data%rivers_outflow_number_rp)
+DEALLOCATE(rivers_data%land_fraction_rp)
 DEALLOCATE(rivers_data%rivers_sto_rp)
-!!!DEALLOCATE(rivers_data%rivers_lat_rp)
-!!!DEALLOCATE(rivers_data%rivers_lon_rp)
-!!!DEALLOCATE(rivers_data%rivers_ilat_rp)
-!!!DEALLOCATE(rivers_data%rivers_ilon_rp)
-!!!DEALLOCATE(rivers_data%rivers_x_coord_rp)
-!!!DEALLOCATE(rivers_data%rivers_y_coord_rp)
+DEALLOCATE(rivers_data%rivers_lat_rp)
+DEALLOCATE(rivers_data%rivers_lon_rp)
+DEALLOCATE(rivers_data%rivers_ilat_rp)
+DEALLOCATE(rivers_data%rivers_ilon_rp)
+DEALLOCATE(rivers_data%rivers_x_coord_rp)
+DEALLOCATE(rivers_data%rivers_y_coord_rp)
 DEALLOCATE(rivers_data%rflow_rp)
 DEALLOCATE(rivers_data%rrun_rp)
 DEALLOCATE(rivers_data%rrun_surf_rp)
 DEALLOCATE(rivers_data%rrun_sub_surf_rp)
-!!!DEALLOCATE(rivers_data%rivers_seq)
-!!!DEALLOCATE(rivers_data%rivers_dir)
-!!!DEALLOCATE(rivers_data%rivers_dra)
-!!!DEALLOCATE(rivers_data%rivers_lat2d)
-!!!DEALLOCATE(rivers_data%rivers_lon2d)
-!!!DEALLOCATE(rivers_data%rivers_xgrid)
-!!!DEALLOCATE(rivers_data%rivers_ygrid)
+DEALLOCATE(rivers_data%sub_surf_roff_rp)
+DEALLOCATE(rivers_data%surf_roff_rp)
+DEALLOCATE(rivers_data%sea_level_lp)
+DEALLOCATE(rivers_data%channel_depth)
+DEALLOCATE(rivers_data%channel_width)
+DEALLOCATE(rivers_data%mean_sea_level)
+DEALLOCATE(rivers_data%river_distance)
+DEALLOCATE(rivers_data%river_elevation)
+DEALLOCATE(rivers_data%river_length)
+DEALLOCATE(rivers_data%river_manning)
+DEALLOCATE(rivers_data%sea_level)
+DEALLOCATE(rivers_data%flood_flow)
+DEALLOCATE(rivers_data%flood_flow_prev)
+DEALLOCATE(rivers_data%flood_storage)
+DEALLOCATE(rivers_data%flood_storage_prev)
+DEALLOCATE(rivers_data%river_depth_prev)
+DEALLOCATE(rivers_data%river_channel_flow)
+DEALLOCATE(rivers_data%river_channel_storage)
+DEALLOCATE(rivers_data%river_flow_prev)
+DEALLOCATE(rivers_data%river_depth)
+DEALLOCATE(rivers_data%minor_res_capacity)
+DEALLOCATE(rivers_data%minor_res_frac)
+DEALLOCATE(rivers_data%minor_res_storage)
+DEALLOCATE(rivers_data%tot_abstracted_minor_res_global)
+DEALLOCATE(rivers_data%tot_net_abstracted_river_global)
 DEALLOCATE(rivers_data%rfm_flowobs1_rp)
 DEALLOCATE(rivers_data%rfm_surfstore_rp)
 DEALLOCATE(rivers_data%rfm_substore_rp)
@@ -1602,7 +1459,18 @@ DEALLOCATE(rivers_data%rfm_rivflow_rp)
 DEALLOCATE(rivers_data%rfm_baseflow_rp)
 DEALLOCATE(rivers_data%rivers_boxareas_rp)
 DEALLOCATE(rivers_data%rivers_outflow_rp)
-#endif
+DEALLOCATE(rivers_data%inland_outflow_rp)
+DEALLOCATE(rivers_data%res_capacity)
+DEALLOCATE(rivers_data%res_catch)
+DEALLOCATE(rivers_data%res_storage)
+DEALLOCATE(rivers_data%res_cap_current)
+DEALLOCATE(rivers_data%res_year)
+DEALLOCATE(rivers_data%res_critical)
+DEALLOCATE(rivers_data%res_flood)
+DEALLOCATE(rivers_data%res_emergency)
+DEALLOCATE(rivers_data%res_normal_release)
+DEALLOCATE(rivers_data%res_flood_release)
+DEALLOCATE(rivers_data%tot_abstracted_res_global)
 
 IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
 RETURN
@@ -1640,43 +1508,7 @@ rivers%tot_sub_runoff_gb => rivers_data%tot_sub_runoff_gb
 rivers%acc_lake_evap_gb => rivers_data%acc_lake_evap_gb
 rivers%rivers_sto_per_m2_on_landpts => rivers_data%rivers_sto_per_m2_on_landpts
 rivers%rivers_adj_on_landpts => rivers_data%rivers_adj_on_landpts
-#if defined(UM_JULES)
-rivers%map_river_to_land_points => rivers_data%map_river_to_land_points
 rivers%global_land_index => rivers_data%global_land_index
-rivers%rfm_iarea_rp => rivers_data%rfm_iarea_rp
-rivers%rfm_land_rp => rivers_data%rfm_land_rp
-rivers%rivers_index_rp => rivers_data%rivers_index_rp
-rivers%rivers_next_rp => rivers_data%rivers_next_rp
-!!!rivers%rivers_seq_rp => rivers_data%rivers_seq_rp
-rivers%rivers_sto_rp => rivers_data%rivers_sto_rp
-!!!rivers%rivers_lat_rp => rivers_data%rivers_lat_rp
-!!!rivers%rivers_lon_rp => rivers_data%rivers_lon_rp
-!!!rivers%rivers_ilat_rp => rivers_data%rivers_ilat_rp
-!!!rivers%rivers_ilon_rp => rivers_data%rivers_ilon_rp
-!!!rivers%rivers_x_coord_rp => rivers_data%rivers_x_coord_rp
-!!!rivers%rivers_y_coord_rp => rivers_data%rivers_y_coord_rp
-rivers%rflow_rp => rivers_data%rflow_rp
-rivers%rrun_rp => rivers_data%rrun_rp
-rivers%rrun_surf_rp => rivers_data%rrun_surf_rp
-rivers%rrun_sub_surf_rp => rivers_data%rrun_sub_surf_rp
-!!!rivers%rivers_seq => rivers_data%rivers_seq
-!!!rivers%rivers_dir => rivers_data%rivers_dir
-!!!rivers%rivers_dra => rivers_data%rivers_dra
-!!!rivers%rivers_lat2d => rivers_data%rivers_lat2d
-!!!rivers%rivers_lon2d => rivers_data%rivers_lon2d
-!!!rivers%rivers_xgrid => rivers_data%rivers_xgrid
-!!!rivers%rivers_ygrid => rivers_data%rivers_ygrid
-rivers%rfm_flowobs1_rp => rivers_data%rfm_flowobs1_rp
-rivers%rfm_surfstore_rp => rivers_data%rfm_surfstore_rp
-rivers%rfm_substore_rp => rivers_data%rfm_substore_rp
-rivers%rfm_flowin_rp => rivers_data%rfm_flowin_rp
-rivers%rfm_bflowin_rp => rivers_data%rfm_bflowin_rp
-rivers%rfm_rivflow_rp => rivers_data%rfm_rivflow_rp
-rivers%rfm_baseflow_rp => rivers_data%rfm_baseflow_rp
-rivers%rivers_boxareas_rp => rivers_data%rivers_boxareas_rp
-rivers%rivers_outflow_rp => rivers_data%rivers_outflow_rp
-#endif
-
 
 IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
 RETURN
@@ -1711,32 +1543,51 @@ NULLIFY(rivers%tot_sub_runoff_gb)
 NULLIFY(rivers%acc_lake_evap_gb)
 NULLIFY(rivers%rivers_sto_per_m2_on_landpts)
 NULLIFY(rivers%rivers_adj_on_landpts)
-#if defined(UM_JULES)
 NULLIFY(rivers%map_river_to_land_points)
 NULLIFY(rivers%global_land_index)
 NULLIFY(rivers%rfm_iarea_rp)
 NULLIFY(rivers%rfm_land_rp)
 NULLIFY(rivers%rivers_index_rp)
 NULLIFY(rivers%rivers_next_rp)
-!!!NULLIFY(rivers_seq_rp)
+NULLIFY(rivers%rivers_seq_rp)
+NULLIFY(rivers%rivers_outflow_number_rp)
+NULLIFY(rivers%land_fraction_rp)
 NULLIFY(rivers%rivers_sto_rp)
-!!!NULLIFY(rivers_lat_rp)
-!!!NULLIFY(rivers_lon_rp)
-!!!NULLIFY(rivers_ilat_rp)
-!!!NULLIFY(rivers_ilon_rp)
-!!!NULLIFY(rivers_x_coord_rp)
-!!!NULLIFY(rivers_y_coord_rp)
+NULLIFY(rivers%rivers_lat_rp)
+NULLIFY(rivers%rivers_lon_rp)
+NULLIFY(rivers%rivers_ilat_rp)
+NULLIFY(rivers%rivers_ilon_rp)
+NULLIFY(rivers%rivers_x_coord_rp)
+NULLIFY(rivers%rivers_y_coord_rp)
 NULLIFY(rivers%rflow_rp)
 NULLIFY(rivers%rrun_rp)
 NULLIFY(rivers%rrun_surf_rp)
 NULLIFY(rivers%rrun_sub_surf_rp)
-!!!NULLIFY(rivers_seq)
-!!!NULLIFY(rivers_dir)
-!!!NULLIFY(rivers_dra)
-!!!NULLIFY(rivers_lat2d)
-!!!NULLIFY(rivers_lon2d)
-!!!NULLIFY(rivers%rivers_xgrid)
-!!!NULLIFY(rivers%rivers_ygrid)
+NULLIFY(rivers%sub_surf_roff_rp)
+NULLIFY(rivers%surf_roff_rp)
+NULLIFY(rivers%sea_level_lp)
+NULLIFY(rivers%channel_depth)
+NULLIFY(rivers%channel_width)
+NULLIFY(rivers%mean_sea_level)
+NULLIFY(rivers%river_distance)
+NULLIFY(rivers%river_elevation)
+NULLIFY(rivers%river_length)
+NULLIFY(rivers%river_manning)
+NULLIFY(rivers%sea_level)
+NULLIFY(rivers%flood_flow)
+NULLIFY(rivers%flood_flow_prev)
+NULLIFY(rivers%flood_storage)
+NULLIFY(rivers%flood_storage_prev)
+NULLIFY(rivers%river_depth_prev)
+NULLIFY(rivers%river_channel_flow)
+NULLIFY(rivers%river_channel_storage)
+NULLIFY(rivers%river_flow_prev)
+NULLIFY(rivers%river_depth)
+NULLIFY(rivers%minor_res_capacity)
+NULLIFY(rivers%minor_res_frac)
+NULLIFY(rivers%minor_res_storage)
+NULLIFY(rivers%tot_abstracted_minor_res_global)
+NULLIFY(rivers%tot_net_abstracted_river_global)
 NULLIFY(rivers%rfm_flowobs1_rp)
 NULLIFY(rivers%rfm_surfstore_rp)
 NULLIFY(rivers%rfm_substore_rp)
@@ -1746,11 +1597,632 @@ NULLIFY(rivers%rfm_rivflow_rp)
 NULLIFY(rivers%rfm_baseflow_rp)
 NULLIFY(rivers%rivers_boxareas_rp)
 NULLIFY(rivers%rivers_outflow_rp)
-#endif
+NULLIFY(rivers%inland_outflow_rp)
+NULLIFY(rivers%res_capacity)
+NULLIFY(rivers%res_catch)
+NULLIFY(rivers%res_storage)
+NULLIFY(rivers%res_cap_current)
+NULLIFY(rivers%res_year)
+NULLIFY(rivers%res_critical)
+NULLIFY(rivers%res_flood)
+NULLIFY(rivers%res_emergency)
+NULLIFY(rivers%res_normal_release)
+NULLIFY(rivers%res_flood_release)
+NULLIFY(rivers%tot_abstracted_res_global)
 
 IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
 RETURN
 END SUBROUTINE rivers_nullify
+
+!##############################################################################
+
+SUBROUTINE jules_rivers_alloc_rp( global_land_pts, np_rivers,                  &
+                                  l_is_master_task, rivers_data )
+
+!------------------------------------------------------------------------------
+! Description:
+!   Allocate river point variables, initialise, and associate pointers.
+!   Also allocates related variables on land points.
+!------------------------------------------------------------------------------
+
+!No USE statements other than Dr Hook
+USE parkind1,    ONLY: jprb, jpim
+USE yomhook,     ONLY: lhook, dr_hook
+
+USE ancil_info, ONLY: land_pts
+
+!*** These may need to be passed in through argument list
+USE jules_model_environment_mod, ONLY: l_oasis_rivers
+
+USE jules_water_resources_mod, ONLY: l_water_resources
+
+USE coastal, ONLY: l_use_land_fraction
+!*** These may need to be passed in through argument list
+
+IMPLICIT NONE
+
+!------------------------------------------------------------------------------
+! Scalar arguments with INTENT(IN)
+!------------------------------------------------------------------------------
+INTEGER, INTENT(IN) ::                                                         &
+  global_land_pts
+    ! Number of land points (total over all tasks).
+INTEGER, INTENT(IN) ::                                                         &
+  np_rivers
+    ! Number of river points.
+
+LOGICAL, INTENT(IN) ::                                                         &
+  l_is_master_task
+    ! Flag indicating if this call is from the master task.
+
+!------------------------------------------------------------------------------
+! Arguments with INTENT(IN OUT)
+!------------------------------------------------------------------------------
+TYPE(rivers_data_type), INTENT(IN OUT), TARGET :: rivers_data
+
+INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
+INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
+REAL(KIND=jprb)               :: zhook_handle
+
+CHARACTER(LEN=*), PARAMETER :: RoutineName = 'JULES_RIVERS_ALLOC_RP'
+
+!------------------------------------------------------------------------------
+! Local scalar variables.
+!------------------------------------------------------------------------------
+INTEGER ::                                                                     &
+  ERROR, error_sum, errcode,                                                   &
+    ! Error flags.
+  np_global_land_tmp,                                                          &
+    ! Number of global land points (across all tasks) to allocate for.
+  np_land_tmp,                                                                 &
+    ! Number of land points to allocate for.
+  np_rivers_tmp
+    ! Number of river points to allocate for.
+
+!end of header
+!------------------------------------------------------------------------------
+
+IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+
+!------------------------------------------------------------------------------
+! As river routing is performed on the master task, we only allocate arrays at
+! full size on that task, and only if the run configuration requires it.
+!------------------------------------------------------------------------------
+error_sum = 0
+!------------------------------------------------------------------------------
+! Allocate variables that are required by all configurations.
+!------------------------------------------------------------------------------
+IF ( l_is_master_task ) THEN
+  ! Full size.
+  np_rivers_tmp = np_rivers
+ELSE
+  ! Minimum size.
+  np_rivers_tmp = 1
+END IF
+
+! Ancillaries and related fields.
+ALLOCATE(rivers_data%rivers_boxareas_rp(np_rivers_tmp),  STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rivers_index_rp(np_rivers_tmp),     STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rivers_lat_rp(np_rivers_tmp),       STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rivers_lon_rp(np_rivers_tmp),       STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rivers_next_rp(np_rivers_tmp),      STAT = ERROR)
+error_sum = error_sum + ERROR
+!*** These may not need to be in the rivers TYPE, only used in standalone IO
+!*** i.e. not by UM; deal with later.
+ALLOCATE(rivers_data%rivers_x_coord_rp(np_rivers_tmp),   STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rivers_y_coord_rp(np_rivers_tmp),   STAT = ERROR)
+error_sum = error_sum + ERROR
+!!!***
+!!! This isn't required by UM at full size, but is used in science routine.
+!!! Required by l_inland_outflow, but this isn't set by standalone until later.
+ALLOCATE(rivers_data%land_fraction_rp(np_rivers_tmp),    STAT = ERROR)
+error_sum = error_sum + ERROR
+
+! Fluxes.
+ALLOCATE(rivers_data%rflow_rp(np_rivers_tmp),            STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rivers_outflow_rp(np_rivers_tmp),   STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%inland_outflow_rp(np_rivers_tmp),   STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rrun_rp(np_rivers_tmp),             STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rrun_sub_surf_rp(np_rivers_tmp),    STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rrun_surf_rp(np_rivers_tmp),        STAT = ERROR)
+error_sum = error_sum + ERROR
+
+!------------------------------------------------------------------------------
+! Allocate variable specific to remapping.
+!------------------------------------------------------------------------------
+ALLOCATE(rivers_data%map_river_to_land_points(np_rivers_tmp), STAT = ERROR)
+error_sum = error_sum + ERROR
+
+!------------------------------------------------------------------------------
+! Allocate CaMa-Flood variables
+!------------------------------------------------------------------------------
+IF ( i_river_vn == rivers_camaflood .AND. l_is_master_task ) THEN
+  ! Full size.
+  np_rivers_tmp = np_rivers
+ELSE
+  ! Minimum size.
+  np_rivers_tmp = 1
+END IF
+
+! CaMa-Flood ancillaries.
+ALLOCATE( rivers_data%channel_depth(np_rivers_tmp),    STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%channel_width(np_rivers_tmp),    STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%river_distance(np_rivers_tmp),  STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%river_elevation(np_rivers_tmp), STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%river_length(np_rivers_tmp),    STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%river_manning(np_rivers_tmp),   STAT = ERROR )
+
+! CaMa-Flood ancillaries that depend on another switch.
+! Mean sea level.
+IF ( i_river_vn == rivers_camaflood .AND. l_sea_level                          &
+     .AND. l_is_master_task ) THEN
+  ! Full size.
+  np_rivers_tmp = np_rivers
+ELSE
+  ! Minimum size.
+  np_rivers_tmp = 1
+END IF
+ALLOCATE( rivers_data%mean_sea_level(np_rivers_tmp), STAT = ERROR )
+error_sum = error_sum + ERROR
+
+! Sea level.
+IF ( i_river_vn == rivers_camaflood .AND. l_vary_sea_level                     &
+     .AND. l_is_master_task ) THEN
+  ! Full size.
+  np_rivers_tmp = np_rivers
+ELSE
+  ! Minimum size.
+  np_rivers_tmp = 1
+END IF
+ALLOCATE( rivers_data%sea_level(np_rivers_tmp),  STAT = ERROR )
+error_sum = error_sum + ERROR
+
+! Sea level defined on land points.
+! l_vary_sea_level=T requires a land point field on every task.
+IF ( i_river_vn == rivers_camaflood .AND. l_vary_sea_level ) THEN
+  ! Full size.
+  np_land_tmp   = land_pts
+ELSE
+  ! Minimum size.
+  np_land_tmp   = 1
+END IF
+ALLOCATE( rivers_data%sea_level_lp(np_land_tmp), STAT = ERROR )
+error_sum = error_sum + ERROR
+
+! CaMa-Flood prognostic variables.
+IF ( i_river_vn == rivers_camaflood .AND. l_is_master_task ) THEN
+  ! Full size.
+  np_rivers_tmp = np_rivers
+ELSE
+  ! Minimum size.
+  np_rivers_tmp = 1
+END IF
+
+ALLOCATE( rivers_data%flood_flow(np_rivers_tmp),            STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%flood_flow_prev(np_rivers_tmp),       STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%flood_storage(np_rivers_tmp),         STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%flood_storage_prev(np_rivers_tmp),    STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%river_channel_flow(np_rivers_tmp),    STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%river_channel_storage(np_rivers_tmp), STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%river_depth_prev(np_rivers_tmp),      STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%river_flow_prev(np_rivers_tmp),       STAT = ERROR )
+error_sum = error_sum + ERROR
+
+! CaMa-Flood diagnostic variables.
+ALLOCATE( rivers_data%river_depth(np_rivers_tmp), STAT = ERROR )
+error_sum = error_sum + ERROR
+
+!------------------------------------------------------------------------------
+! Allocate RFM variables
+!------------------------------------------------------------------------------
+IF ( i_river_vn == rivers_rfm .AND. l_is_master_task ) THEN
+  ! Full size.
+  np_rivers_tmp = np_rivers
+ELSE
+  ! Minimum size.
+  np_rivers_tmp = 1
+END IF
+
+! RFM ancillaries and related fields.
+! Note: rfm_flowobs1_rp is not used by standalone JULES
+ALLOCATE(rivers_data%rfm_flowobs1_rp(np_rivers_tmp),  STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rfm_iarea_rp(np_rivers_tmp),     STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rfm_land_rp(np_rivers_tmp),      STAT = ERROR )
+error_sum = error_sum + ERROR
+! RFM fluxes and stores.
+ALLOCATE(rivers_data%rfm_baseflow_rp(np_rivers_tmp),  STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rfm_bflowin_rp(np_rivers_tmp),   STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rfm_flowin_rp(np_rivers_tmp),    STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rfm_rivflow_rp(np_rivers_tmp),   STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rfm_substore_rp(np_rivers_tmp),  STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rfm_surfstore_rp(np_rivers_tmp), STAT = ERROR )
+error_sum = error_sum + ERROR
+
+!------------------------------------------------------------------------------
+! Allocate TRIP variables
+!------------------------------------------------------------------------------
+IF ( i_river_vn == rivers_trip .AND. l_is_master_task ) THEN
+  ! Full size.
+  np_rivers_tmp = np_rivers
+ELSE
+  ! Minimum size.
+  np_rivers_tmp = 1
+END IF
+
+! TRIP ancillaries and related fields.
+ALLOCATE(rivers_data%rivers_seq_rp(np_rivers_tmp), STAT = ERROR)
+error_sum = error_sum + ERROR
+! TRIP stores.
+ALLOCATE(rivers_data%rivers_sto_rp(np_rivers_tmp), STAT = ERROR)
+error_sum = error_sum + ERROR
+
+!------------------------------------------------------------------------------
+! Allocate River coupling variables.
+!------------------------------------------------------------------------------
+IF ( l_oasis_rivers .AND. l_is_master_task ) THEN
+  ! Full size.
+  np_rivers_tmp = np_rivers
+ELSE
+  ! Minimum size.
+  np_rivers_tmp = 1
+END IF
+ALLOCATE(rivers_data%sub_surf_roff_rp(np_rivers_tmp), STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%surf_roff_rp(np_rivers_tmp),     STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rivers_ilat_rp(np_rivers_tmp),   STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%rivers_ilon_rp(np_rivers_tmp),   STAT = ERROR)
+error_sum = error_sum + ERROR
+
+IF ( l_outflow_per_river .AND. l_is_master_task ) THEN
+  ! Full size.
+  np_rivers_tmp = np_rivers
+ELSE
+  ! Minimum size.
+  np_rivers_tmp = 1
+END IF
+ALLOCATE(rivers_data%rivers_outflow_number_rp(np_rivers_tmp), STAT = ERROR)
+error_sum = error_sum + ERROR
+
+!------------------------------------------------------------------------------
+! Allocate reservoir variables.
+!------------------------------------------------------------------------------
+IF ( l_reservoirs .AND. l_is_master_task ) THEN
+  ! Full size.
+  np_rivers_tmp      = np_rivers
+  np_global_land_tmp = global_land_pts
+ELSE
+  ! Minimum size.
+  np_rivers_tmp      = 1
+  np_global_land_tmp = 1
+END IF
+! Reservoir ancillaries.
+ALLOCATE( rivers_data%res_capacity(np_rivers_tmp),      STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%res_catch(np_rivers_tmp),         STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%res_year(np_rivers_tmp),          STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%res_critical(np_rivers_tmp),      STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%res_flood(np_rivers_tmp),         STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%res_emergency(np_rivers_tmp),     STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%res_normal_release(np_rivers_tmp), STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%res_flood_release(np_rivers_tmp), STAT = ERROR )
+error_sum = error_sum + ERROR
+! Reservoir prognostics.
+ALLOCATE( rivers_data%res_storage(np_rivers_tmp),       STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%res_cap_current(np_rivers_tmp),   STAT = ERROR )
+error_sum = error_sum + ERROR
+! Reservoir coupling to rivers.
+ALLOCATE( rivers_data%tot_abstracted_res_global(np_global_land_tmp),           &
+                                                              STAT = ERROR )
+error_sum = error_sum + ERROR
+
+!------------------------------------------------------------------------------
+! Allocate minor reservoir variables.
+!------------------------------------------------------------------------------
+IF ( l_minor_reservoirs .AND. l_is_master_task ) THEN
+  ! Full size.
+  np_rivers_tmp      = np_rivers
+  np_global_land_tmp = global_land_pts
+ELSE
+  ! Minimum size.
+  np_rivers_tmp      = 1
+  np_global_land_tmp = 1
+END IF
+
+! Minor reservoir ancillaries.
+ALLOCATE( rivers_data%minor_res_capacity(np_rivers_tmp),      STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%minor_res_frac(np_rivers_tmp),          STAT = ERROR )
+error_sum = error_sum + ERROR
+! Minor reservoir prognostics.
+ALLOCATE( rivers_data%minor_res_storage(np_rivers_tmp),       STAT = ERROR )
+error_sum = error_sum + ERROR
+! Minor reservoir coupling to rivers.
+ALLOCATE( rivers_data%tot_abstracted_minor_res_global(np_global_land_tmp),     &
+                                                              STAT = ERROR )
+error_sum = error_sum + ERROR
+
+!------------------------------------------------------------------------------
+! Allocate further variables for coupling to water resources.
+!------------------------------------------------------------------------------
+IF ( l_water_resources .AND. l_is_master_task ) THEN
+  ! Full size.
+  np_global_land_tmp = global_land_pts
+ELSE
+  ! Minimum size.
+  np_global_land_tmp = 1
+END IF
+
+! Coupling abstractions from rivers.
+ALLOCATE( rivers_data%tot_net_abstracted_river_global(np_global_land_tmp),     &
+                                                              STAT = ERROR )
+error_sum = error_sum + ERROR
+
+IF ( error_sum /= 0 ) THEN
+  errcode = 101
+  CALL ereport( RoutineName, errcode,                                          &
+                "Error allocating river routing arrays - river point" )
+END IF
+
+!------------------------------------------------------------------------------
+! Initialise array values to missing values, except fluxes can be zero to
+! preserve existing results.
+!------------------------------------------------------------------------------
+! Ancillaries etc.
+rivers_data%rivers_boxareas_rp(:) = rmdi
+rivers_data%rivers_index_rp(:)    = imdi
+rivers_data%rivers_lat_rp(:)      = rmdi
+rivers_data%rivers_lon_rp(:)      = rmdi
+rivers_data%rivers_next_rp(:)     = imdi
+rivers_data%rivers_x_coord_rp(:)  = rmdi
+rivers_data%rivers_y_coord_rp(:)  = rmdi
+rivers_data%land_fraction_rp(:)   = 1.0
+! Fluxes.
+rivers_data%rflow_rp(:)          = 0.0
+rivers_data%rivers_outflow_rp(:) = rmdi
+rivers_data%rrun_rp(:)           = 0.0
+rivers_data%rrun_sub_surf_rp(:)  = 0.0
+rivers_data%rrun_surf_rp(:)      = 0.0
+rivers_data%inland_outflow_rp(:) = rmdi
+
+! Initialise regridding variable.
+rivers_data%map_river_to_land_points(:) = imdi
+
+! Initialise CaMa-Flood array values
+! CaMa-Flood ancillary variables.
+rivers_data%channel_depth(:)    = rmdi
+rivers_data%channel_width(:)    = rmdi
+rivers_data%river_distance(:)   = rmdi
+rivers_data%river_elevation(:)  = rmdi
+rivers_data%river_length(:)     = rmdi
+rivers_data%river_manning(:)    = rmdi
+rivers_data%mean_sea_level(:)   = rmdi
+rivers_data%sea_level(:)        = rmdi
+rivers_data%sea_level_lp(:)     = rmdi
+! CaMa-Flood prognostic variables.
+rivers_data%flood_flow(:)       = rmdi
+rivers_data%flood_flow_prev(:)  = rmdi
+rivers_data%flood_storage(:)    = rmdi
+rivers_data%flood_storage_prev(:)    = rmdi
+rivers_data%river_channel_flow(:)    = rmdi
+rivers_data%river_channel_storage(:) = rmdi
+rivers_data%river_depth_prev(:) = rmdi
+rivers_data%river_flow_prev(:)  = rmdi
+! CaMa-Flood diagnostic variables.
+rivers_data%river_depth(:)      = rmdi
+
+! Initialise RFM array values
+rivers_data%rfm_flowobs1_rp(:)  = rmdi
+rivers_data%rfm_iarea_rp(:)     = imdi
+rivers_data%rfm_land_rp(:)      = imdi
+rivers_data%rfm_baseflow_rp(:)  = 0.0
+! rfm_bflowin_rp, rfm_flowin_rp, rfm_substore_rp and rfm_surfstore_rp should
+! be initialised to zero to preserve existing results and until better
+! initialisation is possible.
+rivers_data%rfm_bflowin_rp(:)   = 0.0
+rivers_data%rfm_flowin_rp(:)    = 0.0
+rivers_data%rfm_rivflow_rp(:)   = 0.0
+rivers_data%rfm_substore_rp(:)  = 0.0
+rivers_data%rfm_surfstore_rp(:) = 0.0
+
+! Initialise TRIP array values
+rivers_data%rivers_seq_rp(:) = imdi
+! rivers_sto_rp should be initialised to zero to preserve existing results and
+! until better initialisation is possible.
+rivers_data%rivers_sto_rp(:) = 0.0
+
+! Initialise coupling variables.
+rivers_data%rivers_outflow_number_rp(:) = imdi
+rivers_data%sub_surf_roff_rp(:) = 0.0
+rivers_data%surf_roff_rp(:)     = 0.0
+!*** These should be integers; sort later
+rivers_data%rivers_ilat_rp(:)   = rmdi
+rivers_data%rivers_ilon_rp(:)   = rmdi
+!*** These should be integers; sort later
+
+! Initialise reservoir variables. Storage (the state variable) should be
+! initialised to zero until better initialisation is possible.
+rivers_data%res_capacity(:)      = rmdi
+rivers_data%res_catch(:)         = rmdi
+rivers_data%res_year(:)          = rmdi
+rivers_data%res_critical(:)      = rmdi
+rivers_data%res_flood(:)         = rmdi
+rivers_data%res_emergency(:)     = rmdi
+rivers_data%res_normal_release(:)= rmdi
+rivers_data%res_flood_release(:) = rmdi
+rivers_data%res_storage(:)       = 0.0
+rivers_data%res_cap_current(:)   = 0.0
+
+! Initialise minor reservoir variables. Storage (the state variable) should be
+! initialised to zero until better initialisation is possible.
+rivers_data%minor_res_capacity(:) = rmdi
+rivers_data%minor_res_frac(:)     = rmdi
+rivers_data%minor_res_storage(:)  = 0.0
+
+! Initialise further variables to couple to water resources.
+rivers_data%tot_abstracted_res_global(:)       = rmdi
+rivers_data%tot_abstracted_minor_res_global(:) = rmdi
+rivers_data%tot_net_abstracted_river_global(:) = rmdi
+
+RETURN
+END SUBROUTINE jules_rivers_alloc_rp
+
+!##############################################################################
+
+SUBROUTINE rivers_assoc_rp(rivers, rivers_data)
+
+!No USE statements other than Dr Hook
+USE parkind1,    ONLY: jprb, jpim
+USE yomhook,     ONLY: lhook, dr_hook
+
+IMPLICIT NONE
+
+!Arguments
+TYPE(rivers_type), INTENT(IN OUT) :: rivers
+TYPE(rivers_data_type), INTENT(IN OUT), TARGET :: rivers_data
+
+INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
+INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
+REAL(KIND=jprb)               :: zhook_handle
+
+CHARACTER(LEN=*), PARAMETER :: RoutineName='RIVERS_ASSOC_RP'
+
+!End of header
+
+IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+
+!------------------------------------------------------------------------------
+! Associate pointers
+!------------------------------------------------------------------------------
+! Ancillaries etc.
+rivers%rivers_boxareas_rp => rivers_data%rivers_boxareas_rp
+rivers%rivers_index_rp => rivers_data%rivers_index_rp
+rivers%rivers_lat_rp => rivers_data%rivers_lat_rp
+rivers%rivers_lon_rp => rivers_data%rivers_lon_rp
+rivers%rivers_ilat_rp => rivers_data%rivers_ilat_rp
+rivers%rivers_ilon_rp => rivers_data%rivers_ilon_rp
+rivers%rivers_next_rp => rivers_data%rivers_next_rp
+rivers%rivers_x_coord_rp => rivers_data%rivers_x_coord_rp
+rivers%rivers_y_coord_rp => rivers_data%rivers_y_coord_rp
+rivers%land_fraction_rp => rivers_data%land_fraction_rp
+! Fluxes.
+rivers%rflow_rp => rivers_data%rflow_rp
+rivers%rivers_outflow_rp => rivers_data%rivers_outflow_rp
+rivers%rrun_rp => rivers_data%rrun_rp
+rivers%rrun_sub_surf_rp => rivers_data%rrun_sub_surf_rp
+rivers%rrun_surf_rp => rivers_data%rrun_surf_rp
+rivers%inland_outflow_rp => rivers_data%inland_outflow_rp
+
+! Regridding variable.
+rivers%map_river_to_land_points => rivers_data%map_river_to_land_points
+
+! CaMa-Flood variables.
+! CaMa-Flood ancillary variables.
+rivers%channel_depth      => rivers_data%channel_depth
+rivers%channel_width      => rivers_data%channel_width
+rivers%river_distance     => rivers_data%river_distance
+rivers%river_elevation    => rivers_data%river_elevation
+rivers%river_length       => rivers_data%river_length
+rivers%river_manning      => rivers_data%river_manning
+rivers%mean_sea_level     => rivers_data%mean_sea_level
+rivers%sea_level          => rivers_data%sea_level
+rivers%sea_level_lp       => rivers_data%sea_level_lp
+! CaMa-Flood prognostic variables.
+rivers%flood_flow         => rivers_data%flood_flow
+rivers%flood_flow_prev    => rivers_data%flood_flow_prev
+rivers%flood_storage      => rivers_data%flood_storage
+rivers%flood_storage_prev => rivers_data%flood_storage_prev
+rivers%river_channel_flow => rivers_data%river_channel_flow
+rivers%river_channel_storage => rivers_data%river_channel_storage
+rivers%river_depth_prev   => rivers_data%river_depth_prev
+rivers%river_flow_prev    => rivers_data%river_flow_prev
+! CaMa-Flood diagnostic variables.
+rivers%river_depth        => rivers_data%river_depth
+
+! RFM variables.
+rivers%rfm_flowobs1_rp => rivers_data%rfm_flowobs1_rp
+rivers%rfm_iarea_rp => rivers_data%rfm_iarea_rp
+rivers%rfm_land_rp => rivers_data%rfm_land_rp
+rivers%rfm_baseflow_rp => rivers_data%rfm_baseflow_rp
+rivers%rfm_bflowin_rp => rivers_data%rfm_bflowin_rp
+rivers%rfm_flowin_rp => rivers_data%rfm_flowin_rp
+rivers%rfm_rivflow_rp => rivers_data%rfm_rivflow_rp
+rivers%rfm_substore_rp => rivers_data%rfm_substore_rp
+rivers%rfm_surfstore_rp => rivers_data%rfm_surfstore_rp
+
+! TRIP variables.
+rivers%rivers_seq_rp => rivers_data%rivers_seq_rp
+rivers%rivers_sto_rp => rivers_data%rivers_sto_rp
+
+! Coupling variables.
+rivers%rivers_outflow_number_rp => rivers_data%rivers_outflow_number_rp
+rivers%sub_surf_roff_rp => rivers_data%sub_surf_roff_rp
+rivers%surf_roff_rp => rivers_data%surf_roff_rp
+
+! Reservoir variables.
+rivers%res_capacity      => rivers_data%res_capacity
+rivers%res_catch         => rivers_data%res_catch
+rivers%res_year          => rivers_data%res_year
+rivers%res_critical      => rivers_data%res_critical
+rivers%res_flood         => rivers_data%res_flood
+rivers%res_emergency     => rivers_data%res_emergency
+rivers%res_normal_release => rivers_data%res_normal_release
+rivers%res_flood_release  => rivers_data%res_flood_release
+rivers%res_storage       => rivers_data%res_storage
+rivers%res_cap_current   => rivers_data%res_cap_current
+rivers%tot_abstracted_res_global                                               &
+                               => rivers_data%tot_abstracted_res_global
+
+! Minor reservoir variables.
+rivers%minor_res_capacity      => rivers_data%minor_res_capacity
+rivers%minor_res_frac          => rivers_data%minor_res_frac
+rivers%minor_res_storage       => rivers_data%minor_res_storage
+rivers%tot_abstracted_minor_res_global                                         &
+                               => rivers_data%tot_abstracted_minor_res_global
+
+! Further variables to couple to water resources.
+rivers%tot_net_abstracted_river_global                                         &
+                               => rivers_data%tot_net_abstracted_river_global
+
+RETURN
+END SUBROUTINE rivers_assoc_rp
 
 !##############################################################################
 
@@ -1785,6 +2257,7 @@ INTEGER :: ip
 CHARACTER(LEN=*), PARAMETER :: RoutineName='CALC_OUTFLOW_PER_RIVER'
 
 outflow_per_river(:) = 0.0
+! This might need is_master_task
 DO ip = 1, np_rivers
   IF (rivers%rivers_outflow_number_rp(ip) > 0) THEN
     outflow_per_river(rivers%rivers_outflow_number_rp(ip)) =                   &

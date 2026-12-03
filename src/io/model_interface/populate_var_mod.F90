@@ -5,6 +5,12 @@
 ! which you should have received as part of this distribution.
 ! *****************************COPYRIGHT**************************************
 
+MODULE populate_var_mod
+
+IMPLICIT NONE
+
+CONTAINS
+
 SUBROUTINE populate_var(var_id, cube, const_val)
 
 USE jules_fields_mod, ONLY: crop_vars, psparms, toppdm, fire_vars, ainfo,      &
@@ -30,12 +36,14 @@ USE coastal, ONLY:                                                             &
 USE prognostics, ONLY:                                                         &
   l_broadcast_soilt
 
-USE jules_rivers_mod, ONLY:                                                    &
+USE jules_rivers_props_mod, ONLY:                                              &
 ! 2D ancillary fields used during initialisation.
   channel_depth_grid, channel_width_grid, mean_sea_level_grid,                 &
   minor_res_capacity_grid, minor_res_frac_grid, river_distance_grid,           &
   river_elevation_grid, river_length_grid, river_manning_grid,                 &
-  river_nextx_grid, river_nexty_grid,                                          &
+  river_nextx_grid, river_nexty_grid, rivers_lat2d, rivers_lon2d,              &
+  rivers_dir, rivers_dra, rivers_seq, rivers_storage, rivers_outflow_number,   &
+  land_fraction_2d, rivers_xgrid, rivers_ygrid,                                &
   res_capacity_grid, res_catch_grid, res_year_grid,                            &
   res_critical_grid, res_flood_grid, res_emergency_grid,                       &
   res_normal_release_grid, res_flood_release_grid
@@ -67,6 +75,10 @@ USE cube_interp_climatology_data_mod, ONLY:                                    &
 USE jules_surface_types_mod, ONLY: ncpft, nnpft, npft
 
 USE cable_fields_mod, ONLY: progs_cbl_vars
+
+USE model_interface_mod, ONLY: get_string_identifier
+
+USE logging_mod, ONLY: log_warn, log_fatal
 
 IMPLICIT NONE
 
@@ -2298,37 +2310,37 @@ CASE ( 'dtemp_g' )
 
 CASE ( 'latitude_2d' )
   IF ( PRESENT(cube) ) THEN
-    CALL cube_get_data(cube, rivers%rivers_lat2d)
+    CALL cube_get_data(cube, rivers_lat2d)
   ELSE
-    rivers%rivers_lat2d(:,:) = const_val
+    rivers_lat2d(:,:) = const_val
   END IF
 
 CASE ( 'longitude_2d' )
   IF ( PRESENT(cube) ) THEN
-    CALL cube_get_data(cube, rivers%rivers_lon2d)
+    CALL cube_get_data(cube, rivers_lon2d)
   ELSE
-    rivers%rivers_lon2d(:,:) = const_val
+    rivers_lon2d(:,:) = const_val
   END IF
 
 CASE ( 'direction' )
   IF ( PRESENT(cube) ) THEN
-    CALL cube_get_data(cube, rivers%rivers_dir)
+    CALL cube_get_data(cube, rivers_dir)
   ELSE
-    rivers%rivers_dir(:,:) = const_val
+    rivers_dir(:,:) = const_val
   END IF
 
 CASE ( 'sequence' )
   IF ( PRESENT(cube) ) THEN
-    CALL cube_get_data(cube, rivers%rivers_seq)
+    CALL cube_get_data(cube, rivers_seq)
   ELSE
-    rivers%rivers_seq(:,:) = const_val
+    rivers_seq(:,:) = const_val
   END IF
 
 CASE ( 'area' )
   IF ( PRESENT(cube) ) THEN
-    CALL cube_get_data(cube, rivers%rivers_dra)
+    CALL cube_get_data(cube, rivers_dra)
   ELSE
-    rivers%rivers_dra(:,:) = const_val
+    rivers_dra(:,:) = const_val
   END IF
 
 CASE ( 'channel_depth_grid' )
@@ -2398,33 +2410,33 @@ CASE ( 'rivers_ygrid' )
   IF ( PRESENT(cube) ) THEN
     cube_land = cube_create([ SIZE(cube%values) ])
     cube_land%values(:) = RESHAPE(cube%values, [ SIZE(cube%values) ])
-    CALL cube_get_data(cube_land, rivers%rivers_ygrid)
+    CALL cube_get_data(cube_land, rivers_ygrid)
   ELSE
-    rivers%rivers_ygrid(:) = const_val
+    rivers_ygrid(:) = const_val
   END IF
 
 CASE ( 'rivers_xgrid' )
   IF ( PRESENT(cube) ) THEN
     cube_land = cube_create([ SIZE(cube%values) ])
     cube_land%values(:) = RESHAPE(cube%values, [ SIZE(cube%values) ])
-    CALL cube_get_data(cube_land, rivers%rivers_xgrid)
+    CALL cube_get_data(cube_land, rivers_xgrid)
   ELSE
-    rivers%rivers_xgrid(:) = const_val
+    rivers_xgrid(:) = const_val
   END IF
 
 CASE ( 'rivers_storage' )
   IF ( PRESENT(cube) ) THEN
     IF ( SIZE(cube%SHAPE) == 2 ) THEN
-      CALL cube_get_data(cube, rivers%rivers_storage)
+      CALL cube_get_data(cube, rivers_storage)
     ELSE IF ( SIZE(cube%SHAPE) == 3 ) THEN
       ! Climatology ancil requires time interpolation
-      CALL cube_interp_climatology_data(cube, rivers%rivers_storage)
+      CALL cube_interp_climatology_data(cube, rivers_storage)
     ELSE
       CALL log_fatal("populate_var",                                           &
                      "Unexpected rank of cube for rivers_storage")
     END IF
   ELSE
-    rivers%rivers_storage(:,:) = const_val
+    rivers_storage(:,:) = const_val
   END IF
 
 CASE ( 'rivers_sto_rp' )
@@ -3093,7 +3105,7 @@ CASE ( 'OneLyrSnowDensity_CABLE' )
   !-----------------------------------------------------------------------------
 CASE ( 'rivers_outflow_number' )
   IF ( PRESENT(cube) ) THEN
-    CALL cube_get_data(cube, rivers%rivers_outflow_number)
+    CALL cube_get_data(cube, rivers_outflow_number)
   ELSE
     ! The functionality is not available for const_val and does not make
     ! scientific sense
@@ -3115,4 +3127,98 @@ CALL cube_free(cube_land)
 RETURN
 
 END SUBROUTINE populate_var
+
+
+FUNCTION map_to_land(cube_grid) RESULT(cube_land)
+
+USE data_cube_mod, ONLY: data_cube, cube_create
+
+USE ancil_info, ONLY: land_pts
+
+USE jules_fields_mod, ONLY: ainfo
+
+USE theta_field_sizes, ONLY: t_i_length, t_j_length
+
+USE logging_mod, ONLY: log_fatal
+
+IMPLICIT NONE
+
+!-----------------------------------------------------------------------------
+! Description:
+!   Takes a cube of data on the full model grid and maps it to land points only
+!
+! Code Owner: Please refer to ModuleLeaders.txt
+! This file belongs in TECHNICAL
+!
+! Code Description:
+!   Language: Fortran 90.
+!   This code is written to JULES coding standards v1.
+!-----------------------------------------------------------------------------
+! Argument types
+TYPE(data_cube), INTENT(IN) :: cube_grid  ! The data on the full model grid
+                                          ! This cube should have two grid
+                                          ! dimensions with all other dimensions
+                                          ! being levels dimensions
+                                          ! Vertical levels are preserved in
+                                          ! the mapping
+
+
+! Return type
+TYPE(data_cube) :: cube_land  ! The data mapped onto land points
+                              ! This cube will have a 'land points' dimension
+                              ! plus all the levels dimensions from the gridded
+                              ! data
+
+
+! Work variables
+REAL, ALLOCATABLE :: data_land(:,:), data_grid(:,:,:)
+                              ! Variables to hold the data that use a
+                              ! 'collapsed levels dimension', i.e. all the
+                              ! vertical levels dimensions are represented
+                              ! by one dimension
+
+INTEGER :: nlevs  ! The size of the combined levels dimension
+
+! Work variables
+INTEGER :: i, j, l  ! Indexing variables
+
+
+!-----------------------------------------------------------------------------
+
+
+! Check the data is on the full model grid
+IF ( cube_grid%SHAPE(1) /= t_i_length .OR. cube_grid%SHAPE(2) /= t_j_length )  &
+  CALL log_fatal("map_to_land",                                                &
+                 "Input data must be on the full model grid")
+
+! Allocate the data_land and data_grid arrays
+nlevs = PRODUCT(cube_grid%SHAPE(3:))
+ALLOCATE(data_land(land_pts, nlevs))
+ALLOCATE(data_grid(t_i_length, t_j_length, nlevs))
+
+! Copy the data from the cube into the data array
+! Note that we can't use cube_get_data as our array has the combined z dimension
+data_grid(:,:,:) = RESHAPE(cube_grid%values, SHAPE(data_grid))
+
+! Do the mapping
+DO l = 1,land_pts
+  j = (ainfo%land_index(l) - 1) / t_i_length + 1
+  i = ainfo%land_index(l) - (j-1) * t_i_length
+
+  data_land(l,:) = data_grid(i,j,:)
+END DO
+
+! Copy the land data into the return cube
+cube_land = cube_create([ land_pts, cube_grid%SHAPE(3:) ])
+cube_land%values(:) = RESHAPE(data_land, [ SIZE(data_land) ])
+
+! Deallocate the arrays
+DEALLOCATE(data_land)
+DEALLOCATE(data_grid)
+
+RETURN
+
+END FUNCTION map_to_land
+
+END MODULE populate_var_mod
 #endif

@@ -159,6 +159,7 @@ USE mod_oasis,        ONLY: oasis_start_grids_writing, oasis_write_grid,       &
                             oasis_write_mask, oasis_terminate_grids_writing
 USE jules_rivers_mod, ONLY: nx_rivers, ny_rivers, rivers_dlat=>rivers_dy,      &
                             rivers_dlon=>rivers_dx
+USE jules_rivers_props_mod, ONLY: rivers_lat2d, rivers_lon2d
 USE jules_fields_mod, ONLY: rivers
 USE conversions_mod,  ONLY: pi_over_180
 !
@@ -194,18 +195,18 @@ DO ix = 1, nx_rivers
 
     ! Calculate corner longitudes and latitudes starting in the
     ! Southwest corner and moving anticlockwise
-    CornerLon(ix,iy,1) = rivers%rivers_lon2d(ix,iy) - 0.5 * rivers_dlon
-    CornerLon(ix,iy,2) = rivers%rivers_lon2d(ix,iy) + 0.5 * rivers_dlon
-    CornerLon(ix,iy,3) = rivers%rivers_lon2d(ix,iy) + 0.5 * rivers_dlon
-    CornerLon(ix,iy,4) = rivers%rivers_lon2d(ix,iy) - 0.5 * rivers_dlon
+    CornerLon(ix,iy,1) = rivers_lon2d(ix,iy) - 0.5 * rivers_dlon
+    CornerLon(ix,iy,2) = rivers_lon2d(ix,iy) + 0.5 * rivers_dlon
+    CornerLon(ix,iy,3) = rivers_lon2d(ix,iy) + 0.5 * rivers_dlon
+    CornerLon(ix,iy,4) = rivers_lon2d(ix,iy) - 0.5 * rivers_dlon
 
-    CornerLat(ix,iy,1) = rivers%rivers_lat2d(ix,iy) - 0.5 * rivers_dlat
-    CornerLat(ix,iy,2) = rivers%rivers_lat2d(ix,iy) - 0.5 * rivers_dlat
-    CornerLat(ix,iy,3) = rivers%rivers_lat2d(ix,iy) + 0.5 * rivers_dlat
-    CornerLat(ix,iy,4) = rivers%rivers_lat2d(ix,iy) + 0.5 * rivers_dlat
+    CornerLat(ix,iy,1) = rivers_lat2d(ix,iy) - 0.5 * rivers_dlat
+    CornerLat(ix,iy,2) = rivers_lat2d(ix,iy) - 0.5 * rivers_dlat
+    CornerLat(ix,iy,3) = rivers_lat2d(ix,iy) + 0.5 * rivers_dlat
+    CornerLat(ix,iy,4) = rivers_lat2d(ix,iy) + 0.5 * rivers_dlat
 
     ! Calculate area in square radians
-    lat_radians = rivers%rivers_lat2d(ix,iy) * pi_over_180
+    lat_radians = rivers_lat2d(ix,iy) * pi_over_180
     area(ix,iy) = (rivers_dlat*pi_over_180) *                                  &
                   (rivers_dlon*pi_over_180) *                                  &
                   COS(lat_radians)
@@ -217,7 +218,7 @@ END DO
 
 !
 CALL oasis_write_grid('rivT',nx_rivers,ny_rivers,                              &
-                      rivers%rivers_lon2d, rivers%rivers_lat2d,il_part_id)
+                      rivers_lon2d,rivers_lat2d,il_part_id)
 CALL oasis_write_corner('rivT',nx_rivers,ny_rivers,4,CornerLon,CornerLat,il_part_id)
 CALL oasis_write_area('rivT',nx_rivers,ny_rivers,area,il_part_id)
 CALL oasis_write_mask('rivT',nx_rivers,ny_rivers,mask,il_part_id)
