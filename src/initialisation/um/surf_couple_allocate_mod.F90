@@ -145,8 +145,8 @@ USE jules_forcing_mod, ONLY: forcing_assoc
 USE lake_mod, ONLY: lake_assoc
 USE jules_chemvars_mod, ONLY: chemvars_assoc
 USE water_resources_vars_mod, ONLY: water_resources_assoc
-USE jules_rivers_mod, ONLY: rivers_assoc, np_rivers, l_rivers,                 &
-                            i_river_vn, rivers_rfm, jules_rivers_alloc_rp
+USE jules_rivers_mod, ONLY: np_rivers, l_rivers, i_river_vn, rivers_rfm,       &
+                            rivers_assoc, jules_rivers_alloc_rp, rivers_assoc_rp
 USE jules_wtrac_type_mod, ONLY: wtrac_jls_assoc
 
 !USE in instances of the JULES types
@@ -247,8 +247,8 @@ CALL allocate_jules_arrays(crop_vars_data,psparms_data,top_pdm_data,           &
                            jules_vars_data, fluxes_data, lake_data,            &
                            forcing_data, rivers_data, chemvars_data,           &
                            water_resources_data, wtrac_jls_data)
-
-CALL jules_rivers_alloc_rp( np_rivers, is_master_task(), rivers, rivers_data )
+CALL jules_rivers_alloc_rp(atmos_number_of_landpts, np_rivers,                 &
+                           is_master_task(), rivers_data)
 
 ! Metstats is not available in the UM, but call this to prevent an unallocated
 ! pointer.
@@ -276,6 +276,7 @@ CALL lake_assoc(lake_vars, lake_data)
 CALL chemvars_assoc(chemvars, chemvars_data)
 CALL water_resources_assoc(water_resources, water_resources_data)
 CALL rivers_assoc(rivers, rivers_data)
+CALL rivers_assoc_rp(rivers, rivers_data)
 CALL wtrac_jls_assoc(wtrac_jls, wtrac_jls_data)
 
 ! Begin initialising arrays from:

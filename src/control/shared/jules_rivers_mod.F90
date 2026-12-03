@@ -619,7 +619,6 @@ TYPE :: rivers_type
   INTEGER, POINTER :: rivers_next_rp(:)
   INTEGER, POINTER :: rivers_seq_rp(:)
   INTEGER, POINTER :: rivers_outflow_number_rp(:)
-  REAL(KIND=real_jlslsm), POINTER :: land_fraction_2d(:,:)
   REAL(KIND=real_jlslsm), POINTER :: land_fraction_rp(:)
   REAL(KIND=real_jlslsm), POINTER :: rivers_sto_rp(:)
   REAL(KIND=real_jlslsm), POINTER :: rivers_lat_rp(:)
@@ -757,29 +756,6 @@ IF ( error_sum /= 0 ) THEN
   CALL ereport( RoutineName, errcode,                                          &
      "Error allocating river routing arrays - non river point")
 END IF
-
-#if defined(LFRIC)
-ALLOCATE(rivers_data%map_river_to_land_points(1))
-ALLOCATE(rivers_data%rfm_iarea_rp(1))
-ALLOCATE(rivers_data%rfm_land_rp(1))
-ALLOCATE(rivers_data%rivers_index_rp(1))
-ALLOCATE(rivers_data%rivers_next_rp(1))
-ALLOCATE(rivers_data%rivers_sto_rp(1))
-ALLOCATE(rivers_data%rivers_storage(1,1))
-ALLOCATE(rivers_data%rflow_rp(1))
-ALLOCATE(rivers_data%rrun_rp(1))
-ALLOCATE(rivers_data%rrun_surf_rp(1))
-ALLOCATE(rivers_data%rrun_sub_surf_rp(1))
-ALLOCATE(rivers_data%rfm_flowobs1_rp(1))
-ALLOCATE(rivers_data%rfm_surfstore_rp(1))
-ALLOCATE(rivers_data%rfm_substore_rp(1))
-ALLOCATE(rivers_data%rfm_flowin_rp(1))
-ALLOCATE(rivers_data%rfm_bflowin_rp(1))
-ALLOCATE(rivers_data%rfm_rivflow_rp(1))
-ALLOCATE(rivers_data%rfm_baseflow_rp(1))
-ALLOCATE(rivers_data%rivers_boxareas_rp(1))
-ALLOCATE(rivers_data%rivers_outflow_rp(1))
-#endif
 
 rivers_data%tot_surf_runoff_gb(:)           = 0.0
 rivers_data%tot_sub_runoff_gb(:)            = 0.0
@@ -1429,14 +1405,15 @@ DEALLOCATE(rivers_data%tot_sub_runoff_gb)
 DEALLOCATE(rivers_data%acc_lake_evap_gb)
 DEALLOCATE(rivers_data%rivers_sto_per_m2_on_landpts)
 DEALLOCATE(rivers_data%rivers_adj_on_landpts)
-DEALLOCATE(rivers_data%global_land_index)
-#if defined(UM_JULES)
 DEALLOCATE(rivers_data%map_river_to_land_points)
+DEALLOCATE(rivers_data%global_land_index)
 DEALLOCATE(rivers_data%rfm_iarea_rp)
 DEALLOCATE(rivers_data%rfm_land_rp)
 DEALLOCATE(rivers_data%rivers_index_rp)
 DEALLOCATE(rivers_data%rivers_next_rp)
 DEALLOCATE(rivers_data%rivers_seq_rp)
+DEALLOCATE(rivers_data%rivers_outflow_number_rp)
+DEALLOCATE(rivers_data%land_fraction_rp)
 DEALLOCATE(rivers_data%rivers_sto_rp)
 DEALLOCATE(rivers_data%rivers_lat_rp)
 DEALLOCATE(rivers_data%rivers_lon_rp)
@@ -1448,6 +1425,31 @@ DEALLOCATE(rivers_data%rflow_rp)
 DEALLOCATE(rivers_data%rrun_rp)
 DEALLOCATE(rivers_data%rrun_surf_rp)
 DEALLOCATE(rivers_data%rrun_sub_surf_rp)
+DEALLOCATE(rivers_data%sub_surf_roff_rp)
+DEALLOCATE(rivers_data%surf_roff_rp)
+DEALLOCATE(rivers_data%sea_level_lp)
+DEALLOCATE(rivers_data%channel_depth)
+DEALLOCATE(rivers_data%channel_width)
+DEALLOCATE(rivers_data%mean_sea_level)
+DEALLOCATE(rivers_data%river_distance)
+DEALLOCATE(rivers_data%river_elevation)
+DEALLOCATE(rivers_data%river_length)
+DEALLOCATE(rivers_data%river_manning)
+DEALLOCATE(rivers_data%sea_level)
+DEALLOCATE(rivers_data%flood_flow)
+DEALLOCATE(rivers_data%flood_flow_prev)
+DEALLOCATE(rivers_data%flood_storage)
+DEALLOCATE(rivers_data%flood_storage_prev)
+DEALLOCATE(rivers_data%river_depth_prev)
+DEALLOCATE(rivers_data%river_channel_flow)
+DEALLOCATE(rivers_data%river_channel_storage)
+DEALLOCATE(rivers_data%river_flow_prev)
+DEALLOCATE(rivers_data%river_depth)
+DEALLOCATE(rivers_data%minor_res_capacity)
+DEALLOCATE(rivers_data%minor_res_frac)
+DEALLOCATE(rivers_data%minor_res_storage)
+DEALLOCATE(rivers_data%tot_abstracted_minor_res_global)
+DEALLOCATE(rivers_data%tot_net_abstracted_river_global)
 DEALLOCATE(rivers_data%rfm_flowobs1_rp)
 DEALLOCATE(rivers_data%rfm_surfstore_rp)
 DEALLOCATE(rivers_data%rfm_substore_rp)
@@ -1457,7 +1459,18 @@ DEALLOCATE(rivers_data%rfm_rivflow_rp)
 DEALLOCATE(rivers_data%rfm_baseflow_rp)
 DEALLOCATE(rivers_data%rivers_boxareas_rp)
 DEALLOCATE(rivers_data%rivers_outflow_rp)
-#endif
+DEALLOCATE(rivers_data%inland_outflow_rp)
+DEALLOCATE(rivers_data%res_capacity)
+DEALLOCATE(rivers_data%res_catch)
+DEALLOCATE(rivers_data%res_storage)
+DEALLOCATE(rivers_data%res_cap_current)
+DEALLOCATE(rivers_data%res_year)
+DEALLOCATE(rivers_data%res_critical)
+DEALLOCATE(rivers_data%res_flood)
+DEALLOCATE(rivers_data%res_emergency)
+DEALLOCATE(rivers_data%res_normal_release)
+DEALLOCATE(rivers_data%res_flood_release)
+DEALLOCATE(rivers_data%tot_abstracted_res_global)
 
 IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
 RETURN
@@ -1530,14 +1543,15 @@ NULLIFY(rivers%tot_sub_runoff_gb)
 NULLIFY(rivers%acc_lake_evap_gb)
 NULLIFY(rivers%rivers_sto_per_m2_on_landpts)
 NULLIFY(rivers%rivers_adj_on_landpts)
-NULLIFY(rivers%global_land_index)
-#if defined(UM_JULES)
 NULLIFY(rivers%map_river_to_land_points)
+NULLIFY(rivers%global_land_index)
 NULLIFY(rivers%rfm_iarea_rp)
 NULLIFY(rivers%rfm_land_rp)
 NULLIFY(rivers%rivers_index_rp)
 NULLIFY(rivers%rivers_next_rp)
 NULLIFY(rivers%rivers_seq_rp)
+NULLIFY(rivers%rivers_outflow_number_rp)
+NULLIFY(rivers%land_fraction_rp)
 NULLIFY(rivers%rivers_sto_rp)
 NULLIFY(rivers%rivers_lat_rp)
 NULLIFY(rivers%rivers_lon_rp)
@@ -1549,6 +1563,31 @@ NULLIFY(rivers%rflow_rp)
 NULLIFY(rivers%rrun_rp)
 NULLIFY(rivers%rrun_surf_rp)
 NULLIFY(rivers%rrun_sub_surf_rp)
+NULLIFY(rivers%sub_surf_roff_rp)
+NULLIFY(rivers%surf_roff_rp)
+NULLIFY(rivers%sea_level_lp)
+NULLIFY(rivers%channel_depth)
+NULLIFY(rivers%channel_width)
+NULLIFY(rivers%mean_sea_level)
+NULLIFY(rivers%river_distance)
+NULLIFY(rivers%river_elevation)
+NULLIFY(rivers%river_length)
+NULLIFY(rivers%river_manning)
+NULLIFY(rivers%sea_level)
+NULLIFY(rivers%flood_flow)
+NULLIFY(rivers%flood_flow_prev)
+NULLIFY(rivers%flood_storage)
+NULLIFY(rivers%flood_storage_prev)
+NULLIFY(rivers%river_depth_prev)
+NULLIFY(rivers%river_channel_flow)
+NULLIFY(rivers%river_channel_storage)
+NULLIFY(rivers%river_flow_prev)
+NULLIFY(rivers%river_depth)
+NULLIFY(rivers%minor_res_capacity)
+NULLIFY(rivers%minor_res_frac)
+NULLIFY(rivers%minor_res_storage)
+NULLIFY(rivers%tot_abstracted_minor_res_global)
+NULLIFY(rivers%tot_net_abstracted_river_global)
 NULLIFY(rivers%rfm_flowobs1_rp)
 NULLIFY(rivers%rfm_surfstore_rp)
 NULLIFY(rivers%rfm_substore_rp)
@@ -1558,7 +1597,18 @@ NULLIFY(rivers%rfm_rivflow_rp)
 NULLIFY(rivers%rfm_baseflow_rp)
 NULLIFY(rivers%rivers_boxareas_rp)
 NULLIFY(rivers%rivers_outflow_rp)
-#endif
+NULLIFY(rivers%inland_outflow_rp)
+NULLIFY(rivers%res_capacity)
+NULLIFY(rivers%res_catch)
+NULLIFY(rivers%res_storage)
+NULLIFY(rivers%res_cap_current)
+NULLIFY(rivers%res_year)
+NULLIFY(rivers%res_critical)
+NULLIFY(rivers%res_flood)
+NULLIFY(rivers%res_emergency)
+NULLIFY(rivers%res_normal_release)
+NULLIFY(rivers%res_flood_release)
+NULLIFY(rivers%tot_abstracted_res_global)
 
 IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
 RETURN
@@ -1566,8 +1616,8 @@ END SUBROUTINE rivers_nullify
 
 !##############################################################################
 
-SUBROUTINE jules_rivers_alloc_rp( np_rivers, l_is_master_task, rivers,         &
-   rivers_data )
+SUBROUTINE jules_rivers_alloc_rp( global_land_pts, np_rivers,                  &
+                                  l_is_master_task, rivers_data )
 
 !------------------------------------------------------------------------------
 ! Description:
@@ -1580,12 +1630,6 @@ USE parkind1,    ONLY: jprb, jpim
 USE yomhook,     ONLY: lhook, dr_hook
 
 USE ancil_info, ONLY: land_pts
-
-#if defined(UM_JULES)
-USE atm_land_sea_mask, ONLY: global_land_pts => atmos_number_of_landpts
-#else
-USE model_grid_mod, ONLY: global_land_pts
-#endif
 
 !*** These may need to be passed in through argument list
 USE jules_model_environment_mod, ONLY: l_oasis_rivers
@@ -1601,6 +1645,9 @@ IMPLICIT NONE
 ! Scalar arguments with INTENT(IN)
 !------------------------------------------------------------------------------
 INTEGER, INTENT(IN) ::                                                         &
+  global_land_pts
+    ! Number of land points (total over all tasks).
+INTEGER, INTENT(IN) ::                                                         &
   np_rivers
     ! Number of river points.
 
@@ -1611,7 +1658,6 @@ LOGICAL, INTENT(IN) ::                                                         &
 !------------------------------------------------------------------------------
 ! Arguments with INTENT(IN OUT)
 !------------------------------------------------------------------------------
-TYPE(rivers_type), INTENT(IN OUT) :: rivers
 TYPE(rivers_data_type), INTENT(IN OUT), TARGET :: rivers_data
 
 INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
@@ -2055,6 +2101,33 @@ rivers_data%tot_abstracted_res_global(:)       = rmdi
 rivers_data%tot_abstracted_minor_res_global(:) = rmdi
 rivers_data%tot_net_abstracted_river_global(:) = rmdi
 
+RETURN
+END SUBROUTINE jules_rivers_alloc_rp
+
+!##############################################################################
+
+SUBROUTINE rivers_assoc_rp(rivers, rivers_data)
+
+!No USE statements other than Dr Hook
+USE parkind1,    ONLY: jprb, jpim
+USE yomhook,     ONLY: lhook, dr_hook
+
+IMPLICIT NONE
+
+!Arguments
+TYPE(rivers_type), INTENT(IN OUT) :: rivers
+TYPE(rivers_data_type), INTENT(IN OUT), TARGET :: rivers_data
+
+INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
+INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
+REAL(KIND=jprb)               :: zhook_handle
+
+CHARACTER(LEN=*), PARAMETER :: RoutineName='RIVERS_ASSOC_RP'
+
+!End of header
+
+IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+
 !------------------------------------------------------------------------------
 ! Associate pointers
 !------------------------------------------------------------------------------
@@ -2123,7 +2196,6 @@ rivers%rivers_outflow_number_rp => rivers_data%rivers_outflow_number_rp
 rivers%sub_surf_roff_rp => rivers_data%sub_surf_roff_rp
 rivers%surf_roff_rp => rivers_data%surf_roff_rp
 
-
 ! Reservoir variables.
 rivers%res_capacity      => rivers_data%res_capacity
 rivers%res_catch         => rivers_data%res_catch
@@ -2150,7 +2222,7 @@ rivers%tot_net_abstracted_river_global                                         &
                                => rivers_data%tot_net_abstracted_river_global
 
 RETURN
-END SUBROUTINE jules_rivers_alloc_rp
+END SUBROUTINE rivers_assoc_rp
 
 !##############################################################################
 

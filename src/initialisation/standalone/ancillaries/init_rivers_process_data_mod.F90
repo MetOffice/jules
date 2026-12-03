@@ -130,7 +130,7 @@ USE jules_rivers_mod, ONLY:                                                    &
   ! types
   rivers_data_type, rivers_type,                                               &
   ! subroutines
-  jules_rivers_alloc_rp
+  jules_rivers_alloc_rp, rivers_assoc_rp
 
 USE model_grid_mod, ONLY: global_land_pts, projection_x_coord_land,            &
                           projection_y_coord_land
@@ -377,7 +377,9 @@ END IF  ! is_master
 !------------------------------------------------------------------------------
 ! Allocate routing point arrays.
 !------------------------------------------------------------------------------
-CALL jules_rivers_alloc_rp( np_rivers, is_master_task(), rivers, rivers_data )
+CALL jules_rivers_alloc_rp( global_land_pts, np_rivers, is_master_task(),      &
+                            rivers_data )
+CALL rivers_assoc_rp( rivers, rivers_data )
 
 !------------------------------------------------------------------------------
 ! Allocate overbank inundation variables.
