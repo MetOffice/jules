@@ -45,6 +45,7 @@ SUBROUTINE rivers_route_rp( sw_river_source, abstracted_res_rp,                &
 USE jules_rivers_mod, ONLY:                                                    &
 !  imported scalars with intent(in)
      i_river_vn, l_reservoirs, l_minor_reservoirs, np_rivers, nstep_rivers,    &
+     nseqmax, river_mouth, rivers_meander, rivers_speed,                       &
      rivers_camaflood, rivers_rfm, rivers_trip, rivers_type
 
 USE rivers_route_camaflood_mod, ONLY:                                          &
@@ -156,6 +157,8 @@ CASE ( rivers_rfm )
                          rivers)
 CASE ( rivers_trip )
   CALL rivers_route_trip( sw_river_source, net_abstracted_river_rp,            &
+                          np_rivers, nstep_rivers, nseqmax, river_mouth,       &
+                          rivers_meander, rivers_speed,                        &
                           rivers%rrun_surf_rp, rivers%rrun_sub_surf_rp,        &
                           rivers%rflow_rp, baseflow, rivers%rivers_outflow_rp, &
                           rivers%rivers_next_rp, rivers%rivers_seq_rp,         &

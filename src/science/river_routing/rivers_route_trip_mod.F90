@@ -41,6 +41,8 @@ CONTAINS
 !-----------------------------------------------------------------------------
 
 SUBROUTINE rivers_route_trip( sw_river_source, net_abstracted_river_rp,        &
+                              np_rivers, nstep_rivers, nseqmax, river_mouth,   &
+                              rivers_meander, rivers_speed,                    &
                               sfc_runoff, sub_sfc_runoff, outflow, baseflow,   &
                               rivers_outflow_rp, rivers_next_rp,               &
                               rivers_seq_rp, rivers_sto_rp,                    &
@@ -53,7 +55,6 @@ SUBROUTINE rivers_route_trip( sw_river_source, net_abstracted_river_rp,        &
 
 USE jules_rivers_mod, ONLY:                                                    &
 !  imported scalars with intent(in)
-     np_rivers,nstep_rivers,nseqmax,river_mouth,rivers_meander,rivers_speed,   &
      inland_drainage, l_inland_outflow, l_reservoirs
 
 USE rivers_utils, ONLY:                                                        &
@@ -74,6 +75,26 @@ USE um_types, ONLY: real_jlslsm
 IMPLICIT NONE
 
 !-----------------------------------------------------------------------------
+
+INTEGER, INTENT(IN) ::                                                         &
+!  scalars with intent(in)
+     np_rivers                                                                 &
+     !  number of points in the rivers grid at which routing is calculated
+     ,nstep_rivers                                                             &
+     !  number of model timesteps between calls to river routing
+     ,nseqmax                                                                  &
+     !  maximum value of routing grid sequence
+     ,river_mouth
+     !  value of flow direction (rivers_next_rp) indicating a river mouth
+
+REAL(KIND=real_jlslsm), INTENT(IN) ::                                          &
+!  scalars with intent(in)
+     rivers_meander                                                            &
+     !  meander ratio for rivers - the ratio of actual river length to the
+     !  calculated length
+     ,rivers_speed
+     !  flow speed for rivers (m s-1)
+
 INTEGER, INTENT(IN) ::                                                         &
   sw_river_source
      ! A value > 0 indicates that rivers are used as a source of water for
