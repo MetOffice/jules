@@ -48,6 +48,7 @@ SUBROUTINE rivers_route_trip( sw_river_source, net_abstracted_river_rp,        &
                               rivers_seq_rp, rivers_sto_rp,                    &
                               rivers_boxareas_rp, rivers_lat_rp, rivers_lon_rp,&
                               inland_outflow_rp, land_fraction_rp,             &
+                              l_reservoirs,                                    &
                               abstracted_res_rp,res_cap_current, res_catch,    &
                               res_critical, res_flood,res_emergency,           &
                               res_normal_release, res_flood_release,           &
@@ -55,7 +56,7 @@ SUBROUTINE rivers_route_trip( sw_river_source, net_abstracted_river_rp,        &
 
 USE jules_rivers_mod, ONLY:                                                    &
 !  imported scalars with intent(in)
-     inland_drainage, l_inland_outflow, l_reservoirs
+     inland_drainage, l_inland_outflow
 
 USE rivers_utils, ONLY:                                                        &
 !  imported procedures
@@ -94,6 +95,11 @@ REAL(KIND=real_jlslsm), INTENT(IN) ::                                          &
      !  calculated length
      ,rivers_speed
      !  flow speed for rivers (m s-1)
+
+LOGICAL, INTENT(IN) ::                                                         &
+  l_reservoirs
+     ! Switch for reservoirs. If TRUE, flow is routed through reservoirs at
+     ! points where the current reservoir capacity is > 0.
 
 INTEGER, INTENT(IN) ::                                                         &
   sw_river_source
