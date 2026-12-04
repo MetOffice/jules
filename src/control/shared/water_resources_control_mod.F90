@@ -376,6 +376,9 @@ REAL(KIND=real_jlslsm) ::                                                      &
     ! This has sm_levels layers (though we only need nlayer_irrig) for ease of
     ! ensuring compatability with the code used with subroutine
     ! irrigation_demand when l_water_resources=F.
+  demand_irrig_gb(land_pts),                                                   &
+    ! Demand for water for irrigation (kg). Zero if irrigation is not
+    ! modelled.
   demand_irrig_soilt(land_pts,nsoilt),                                         &
     ! Demand for water for irrigation for each soil tile (kg m-2).
   gw_avail_start_soilt(land_pts,nsoilt),                                       &
@@ -621,8 +624,15 @@ IF ( l_water_res_call ) THEN
 
   !----------------------------------------------------------------------------
   ! Update soil and groundwater stores.
+  ! demand_accum only has a column for irrigation if it is modelled
+  ! (use_irrigation=0 otherwise), so pass a separate array.
   !----------------------------------------------------------------------------
-  CALL update_soil_water( conveyance_loss, demand_accum(:,use_irrigation),     &
+  IF ( l_water_irrigation ) THEN
+    demand_irrig_gb(:) = demand_accum(:,use_irrigation)
+  ELSE
+    demand_irrig_gb(:) = 0.0
+  END IF
+  CALL update_soil_water( conveyance_loss, demand_irrig_gb,                    &
                           demand_irrig_soilt, demand_irrig_layer,              &
                           frac_irr_soilt, frac_soilt, gw_abstracted,           &
                           gw_avail_start_soilt, gw_avail_start, land_area,     &

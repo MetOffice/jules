@@ -367,9 +367,8 @@ The following table summarises ancillary fields that give the location and relat
 |                            | Note that these can have any valid unit.                        |
 +----------------------------+-----------------------------------------------------------------+
 | ``grid_area``              | The area of each gridbox (m\ :sup:`2`).                         |
-|                            | This is required if irrigation is being modelled with           |
-|                            | :nml:mem:`JULES_WATER_RESOURCES::l_water_resources` = TRUE and  |
-|                            | :nml:mem:`JULES_WATER_RESOURCES::l_water_irrigation` = TRUE.    |
+|                            | This is required if water resources are being modelled with     |
+|                            | :nml:mem:`JULES_WATER_RESOURCES::l_water_resources` = TRUE.     |
 |                            | It is also required when using IMOGEN:                          |
 |                            | :nml:mem:`IMOGEN_ONOFF_SWITCH::l_imogen` = TRUE                 |
 +----------------------------+-----------------------------------------------------------------+
