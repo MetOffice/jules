@@ -58,3 +58,20 @@ class vn83_txxxx(MacroUpgrade):
 
         # Add settings
         return config, self.reports
+
+class vn82_t169(MacroUpgrade):
+
+    """Upgrade macro from JULES by Katie Blackford"""
+
+    BEFORE_TAG = "vn8.2_t167"
+    AFTER_TAG = "vn8.2_t169"
+
+    def upgrade(self, config, meta_config=None):
+        """Upgrade a JULES runtime app configuration."""
+
+        # Add settings
+        self.add_setting(config, ["namelist:jules_water_resources", "l_nonlocal_abstraction"], ".false.")
+        self.add_setting(config, ["namelist:jules_water_resources", "nonlocal_abs_max"], "1")
+        self.add_setting(config, ["namelist:jules_water_resources", "dlat"], "0")
+        self.add_setting(config, ["namelist:jules_water_resources", "dlon"], "0")
+        return config, self.reports

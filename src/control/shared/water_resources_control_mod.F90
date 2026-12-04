@@ -49,10 +49,12 @@ CHARACTER(LEN=*), PARAMETER, PRIVATE ::                                        &
 ! These are needed at full size only on the master task.
 !------------------------------------------------------------------------------
 INTEGER, ALLOCATABLE ::                                                        &
-  priority_order_global(:,:)
+  priority_order_global(:,:),                                                  &
     ! Priorities of water demands at each gridpoint, in order of decreasing
     ! priority. Values are the index in multi-sector arrays. This is a 2-D
     ! array to allow for spatial variation of priorities (not yet supported).
+  nonlocal_network_global(:,:)
+    ! Network of gridcells from which non local abstractions can pull from.
 
 REAL(KIND=real_jlslsm), ALLOCATABLE ::                                         &
   conveyance_loss_global(:),                                                   &
@@ -63,6 +65,9 @@ REAL(KIND=real_jlslsm), ALLOCATABLE ::                                         &
     ! Demands for water accumulated over the water resource timestep (kg).
   demand_unmet_global(:,:),                                                    &
     ! The part of the demand for water that is not satisfied (kg).
+  demand_nl_global(:,:),                                                       &
+    ! The part of the surface water demand redirected to non-local surface
+    ! water sources (kg)
   gw_abstracted_global(:),                                                     &
     ! Water abstracted from renewable groundwater (kg).
   gw_avail_global(:),                                                          &
@@ -86,6 +91,8 @@ REAL(KIND=real_jlslsm), ALLOCATABLE ::                                         &
     ! Water supplied for irrigation (kg).
   sw_abstracted_global(:,:),                                                   &
     ! Water that is abstracted from surface water sources (kg).
+  nonlocal_abstracted_global(:,:),                                             &
+    ! Water that is abstracted from nonlocal surface water sources (kg).
   sw_avail_global(:,:),                                                        &
     ! Surface water that is available for abstraction from each source (kg).
   sw_avail_total_start_global(:),                                              &
@@ -126,6 +133,7 @@ SUBROUTINE water_resources_control( global_land_pts,                           &
              gw_abstracted, irrig_water_gb, abstracted_minor_res,              &
              abstracted_res, abstracted_river,                                 &
              conveyance_loss, demand_unmet, gw_avail_start, gw_nr_abstracted,  &
+             nonlocal_abstracted, demand_nl,                                   &
              sw_abstracted, sw_avail_total, water_removed )
 
 !------------------------------------------------------------------------------
@@ -160,11 +168,18 @@ USE jules_surface_types_mod, ONLY: ncpft, ntype
 USE jules_water_resources_mod, ONLY:                                           &
   l_have_groundwater, l_have_surface_water, l_water_irrigation,                &
   nstep_water_res, n_sw_source, nwater_use, sw_res_source,                     &
-  sw_minor_res_source, sw_river_source, use_irrigation, water_res_count
+  sw_minor_res_source, sw_river_source, use_irrigation, water_res_count,       &
+  l_nonlocal_abstraction
 
 USE parallel_mod, ONLY: is_master_task
 
 USE theta_field_sizes, ONLY: row_length=>t_i_length, rows=>t_j_length
+
+#if defined(UM_JULES)
+USE timestep_mod, ONLY: timestep_number
+#else
+USE model_time_mod, ONLY: timestep_number
+#endif
 
 USE update_soil_water_mod, ONLY: update_soil_water
 
@@ -330,12 +345,17 @@ REAL(KIND=real_jlslsm), INTENT(OUT) ::                                         &
     ! Water that is lost during conveyance from source to user (kg).
   demand_unmet(land_pts,nwater_use),                                           &
     ! The part of the demand for water that is not satisfied (kg).
+  demand_nl(land_pts,nwater_use),                                              &
+    ! The part of the surface-water demand redirected to non-local surface
+    ! water sources (kg)
   gw_avail_start(land_pts),                                                    &
     ! Groundwater that is available for abstraction at start of timestep (kg).
   gw_nr_abstracted(land_pts),                                                  &
     ! Water abstracted from non-renewable groundwater (kg).
   sw_abstracted(land_pts,n_sw_source),                                         &
     ! Water that is abstracted from surface waters (kg).
+  nonlocal_abstracted(land_pts,n_sw_source),                                   &
+    ! Water that is abstracted from nonlocal surface waters (kg).
   sw_avail_total(land_pts),                                                    &
     ! Surface water that is available for abstraction at start of timestep,    &
     ! summed over sources (kg).
@@ -392,6 +412,15 @@ REAL(KIND=jprb)               :: zhook_handle
 !------------------------------------------------------------------------------
 !end of header
 IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+
+!------------------------------------------------------------------------------
+! On the first call to this routine, initialise further variables.
+!------------------------------------------------------------------------------
+IF ( timestep_number == 1 ) THEN
+  IF ( l_nonlocal_abstraction ) THEN
+    CALL initialise_nonlocal_abstraction( land_index, nonlocal_network_global )
+  END IF
+END IF
 
 !------------------------------------------------------------------------------
 ! Work out if the water resource model is to be called this timestep.
@@ -552,10 +581,12 @@ IF ( l_water_res_call ) THEN
     ! Initially only one model is available.
     !--------------------------------------------------------------------------
     CALL water_resources_drive( global_land_pts, priority_order_global,        &
-           conv_loss_frac_global, demand_accum_global,                         &
-           demand_unmet_global, gw_abstracted_global, gw_avail_global,         &
+           nonlocal_network_global, conv_loss_frac_global,                     &
+           demand_accum_global, demand_unmet_global, demand_nl_global,         &
+           gw_abstracted_global, gw_avail_global,                              &
            gw_nr_abstracted_global, sfc_water_frac_global,                     &
-           sw_abstracted_global, sw_avail_global, water_removed_global,        &
+           sw_abstracted_global, nonlocal_abstracted_global,                   &
+           sw_avail_global, water_removed_global,                              &
            conveyance_loss_global, return_flow_gw_global,                      &
            return_flow_river_global, supply_irrig_global )
 
@@ -602,7 +633,7 @@ IF ( l_water_res_call ) THEN
                              abstracted_river, gw_nr_abstracted,               &
                              return_flow_gw, return_flow_river, sfc_water_frac,&
                              supply_irrig, sw_abstracted, sw_avail_total,      &
-                             water_removed )
+                             nonlocal_abstracted, demand_nl, water_removed )
 
   !----------------------------------------------------------------------------
   ! Deallocate global arrays.
@@ -731,6 +762,160 @@ END IF  !  l_prioritise
 IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
 RETURN
 END SUBROUTINE initialise_water_resources
+
+!##############################################################################
+!##############################################################################
+
+SUBROUTINE initialise_nonlocal_abstraction( land_index, nonlocal_network )
+
+!------------------------------------------------------------------------------
+! Description:
+!   Build nonlocal abstraction network
+!------------------------------------------------------------------------------
+
+USE ancil_info, ONLY: land_pts
+
+USE jules_fields_mod, ONLY: jules_vars
+
+USE jules_water_resources_mod, ONLY:                                           &
+  dlat, dlon, n_nonlocal_max, nonlocal_abs_max
+
+USE missing_data_mod, ONLY: imdi
+
+USE model_grid_mod, ONLY: global_land_pts, latitude, longitude
+
+USE parallel_mod, ONLY: gather_land_field, is_master_task
+
+USE theta_field_sizes, ONLY: row_length=>t_i_length, rows=>t_j_length
+
+USE ereport_mod, ONLY: ereport
+
+IMPLICIT NONE
+
+!------------------------------------------------------------------------------
+! Array arguments with INTENT(IN)
+!------------------------------------------------------------------------------
+INTEGER, INTENT(IN) ::                                                         &
+  land_index(land_pts)
+    ! Index of land points
+
+!------------------------------------------------------------------------------
+! Array arguments with INTENT(IN OUT)
+!------------------------------------------------------------------------------
+INTEGER, ALLOCATABLE, INTENT(IN OUT) ::                                        &
+  nonlocal_network(:,:)
+    ! List of gridbox numbers that nonlocal abstractions can draw from
+
+CHARACTER(LEN=*), PARAMETER :: RoutineName = 'INITIALISE_NONLOCAL_ABSTRACTION'
+
+!------------------------------------------------------------------------------
+! Local scalar variables.
+!------------------------------------------------------------------------------
+INTEGER :: i, j, k, l, x, y, land_size
+
+REAL(KIND=real_jlslsm) :: current_lat, current_lon, distance_lat, distance_lon
+REAL(KIND=real_jlslsm) :: current_el
+
+!------------------------------------------------------------------------------
+! Local array variables.
+!------------------------------------------------------------------------------
+REAL(KIND=real_jlslsm) ::                                                      &
+  lat_land(land_pts), lon_land(land_pts), elev_land(land_pts)
+    ! Latitude, longitude and elevation at land points (current task)
+
+REAL(KIND=real_jlslsm), ALLOCATABLE ::                                         &
+  lat_global(:), lon_global(:), elev_global(:)
+    ! latitude, longitude and elevation at land points (global grid)
+
+! Dr Hook variables
+INTEGER(KIND=jpim), PARAMETER :: zhook_in  = 0
+INTEGER(KIND=jpim), PARAMETER :: zhook_out = 1
+REAL(KIND=jprb)               :: zhook_handle
+
+!------------------------------------------------------------------------------
+!end of header
+IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
+
+PRINT*, 'DEBUG: initialise_nonlocal_abstraction called'
+!------------------------------------------------------------------------------
+! Build task-local land-point arrays of latitude, longitude and elevation.
+!------------------------------------------------------------------------------
+DO l = 1, land_pts
+  y = ( land_index(l) - 1 ) / row_length + 1
+  x = land_index(l) - (y - 1) * row_length
+  lat_land(l)  = latitude(x,y)
+  lon_land(l)  = longitude(x,y)
+  elev_land(l) = jules_vars%z_land_ij(x,y)
+END DO
+
+!------------------------------------------------------------------------------
+! Gather to the global grid
+!------------------------------------------------------------------------------
+IF ( is_master_task() ) THEN
+  land_size = global_land_pts
+ELSE
+  land_size = 1
+END IF
+
+ALLOCATE( lat_global(land_size) )
+ALLOCATE( lon_global(land_size) )
+ALLOCATE( elev_global(land_size) )
+
+CALL gather_land_field( lat_land, lat_global )
+CALL gather_land_field( lon_land, lon_global )
+CALL gather_land_field( elev_land, elev_global )
+
+!------------------------------------------------------------------------------
+! Allocate the network array.
+!------------------------------------------------------------------------------
+ALLOCATE( nonlocal_network(land_size,n_nonlocal_max) )
+nonlocal_network(:,:) = imdi
+
+!------------------------------------------------------------------------------
+! Build the network
+!------------------------------------------------------------------------------
+IF ( is_master_task() ) THEN
+
+  DO l = 1, global_land_pts
+    k = 1
+    current_lat = lat_global(l)
+    current_lon = lon_global(l)
+    current_el  = elev_global(l)
+
+    ! loop through expanding "rings" of neighouring gridboxes, and if gridbox is
+    ! within radius then add to nonlocal_network
+    DO j = 1, nonlocal_abs_max
+      ! Add a small amount to the distance to ensure all gridboxes within radius
+      ! are included
+      distance_lat = dlat * j + dlat / 10.0
+      distance_lon = dlon * j + dlon / 10.0
+
+      DO i = 1, global_land_pts
+        ! If this point is "local" gridbox then cycle
+        IF ( i == l ) CYCLE
+        IF ( ABS(lat_global(i) - current_lat) < distance_lat .AND.             &
+             ABS(lon_global(i) - current_lon) < distance_lon ) THEN
+          ! If gridbox is already in nonlocal_network (from earlier j loop) then cycle
+          IF ( ANY( nonlocal_network(l,:) == i ) ) CYCLE
+          ! If gridbox is at a lower elevation than the current box then cycle
+          IF ( elev_global(i) < current_el ) CYCLE
+          IF ( k > n_nonlocal_max ) EXIT
+          nonlocal_network(l,k) = i
+          k = k + 1
+        END IF
+      END DO
+    END DO
+  END DO
+
+END IF
+
+DEALLOCATE( elev_global )
+DEALLOCATE( lon_global )
+DEALLOCATE( lat_global )
+
+IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_out,zhook_handle)
+RETURN
+END SUBROUTINE initialise_nonlocal_abstraction
 
 !##############################################################################
 !##############################################################################
@@ -1008,6 +1193,8 @@ IF ( l_allocate ) THEN
   error_sum = error_sum + ERROR
   ALLOCATE(demand_unmet_global(land_size,nwater_use), STAT = ERROR)
   error_sum = error_sum + ERROR
+  ALLOCATE(demand_nl_global(land_size,nwater_use), STAT = ERROR)
+  error_sum = error_sum + ERROR
   ALLOCATE(gw_abstracted_global(land_size_gw), STAT = ERROR)
   error_sum = error_sum + ERROR
   ALLOCATE(gw_avail_global(land_size_gw), STAT = ERROR)
@@ -1047,6 +1234,8 @@ IF ( l_allocate ) THEN
   error_sum = error_sum + ERROR
   ALLOCATE(sw_abstracted_global(land_size_sw,n_sw_source), STAT = ERROR)
   error_sum = error_sum + ERROR
+  ALLOCATE(nonlocal_abstracted_global(land_size_sw,n_sw_source), STAT = ERROR)
+  error_sum = error_sum + ERROR
   ALLOCATE(sw_avail_global(land_size_sw,n_sw_source), STAT = ERROR)
   error_sum = error_sum + ERROR
   ALLOCATE(sw_avail_total_start_global(land_size_sw), STAT = ERROR)
@@ -1060,6 +1249,7 @@ IF ( l_allocate ) THEN
     conv_loss_frac_global(:)   = 0.0
     demand_accum_global(:,:)   = 0.0
     demand_unmet_global(:,:)   = 0.0
+    demand_nl_global(:,:)      = 0.0
     gw_abstracted_global(:)    = 0.0
     gw_avail_global(:)         = 0.0
     gw_nr_abstracted_global(:) = 0.0
@@ -1072,6 +1262,7 @@ IF ( l_allocate ) THEN
     sfc_water_frac_global(:)   = 0.0
     supply_irrig_global(:)     = 0.0
     sw_abstracted_global(:,:)  = 0.0
+    nonlocal_abstracted_global(:,:)  = 0.0
     sw_avail_global(:,:)       = 0.0
     sw_avail_total_start_global(:) = 0.0
     water_removed_global(:)    = 0.0
@@ -1093,6 +1284,9 @@ ELSE
   END IF
   IF ( ALLOCATED(sw_avail_global) )       DEALLOCATE(sw_avail_global)
   IF ( ALLOCATED(sw_abstracted_global) )  DEALLOCATE(sw_abstracted_global)
+  IF ( ALLOCATED(nonlocal_abstracted_global) ) THEN
+    DEALLOCATE(nonlocal_abstracted_global)
+  END IF
   IF ( ALLOCATED(supply_irrig_global) )   DEALLOCATE(supply_irrig_global)
   IF ( ALLOCATED(sfc_water_frac_global) ) DEALLOCATE(sfc_water_frac_global)
   IF ( ALLOCATED(river_storage_global) )  DEALLOCATE(river_storage_global)
@@ -1111,6 +1305,7 @@ ELSE
   IF ( ALLOCATED(gw_avail_global) )       DEALLOCATE(gw_avail_global)
   IF ( ALLOCATED(gw_abstracted_global) )  DEALLOCATE(gw_abstracted_global)
   IF ( ALLOCATED(demand_unmet_global) )   DEALLOCATE(demand_unmet_global)
+  IF ( ALLOCATED(demand_nl_global) )      DEALLOCATE(demand_nl_global)
   IF ( ALLOCATED(demand_accum_global) )   DEALLOCATE(demand_accum_global)
   IF ( ALLOCATED(conv_loss_frac_global) ) DEALLOCATE(conv_loss_frac_global)
   IF ( ALLOCATED(conveyance_loss_global) ) DEALLOCATE(conveyance_loss_global)
@@ -1227,7 +1422,7 @@ SUBROUTINE scatter_global_water( conveyance_loss, demand_unmet, gw_abstracted, &
                                  gw_nr_abstracted, return_flow_gw,             &
                                  return_flow_river, sfc_water_frac,            &
                                  supply_irrig, sw_abstracted, sw_avail_total,  &
-                                 water_removed )
+                                 nonlocal_abstracted, demand_nl, water_removed )
 
 !------------------------------------------------------------------------------
 ! Description:
@@ -1239,7 +1434,7 @@ USE ancil_info, ONLY: land_pts  ! for the current task
 USE jules_rivers_mod, ONLY: l_reservoirs, l_minor_reservoirs, l_rivers
 
 USE jules_water_resources_mod, ONLY: l_have_groundwater, l_have_surface_water, &
-      l_water_irrigation, n_sw_source, nwater_use,                             &
+      l_nonlocal_abstraction, l_water_irrigation, n_sw_source, nwater_use,     &
       partition_calc_from_stores, partition_method, sw_res_source,             &
       sw_minor_res_source, sw_river_source
 
@@ -1257,6 +1452,9 @@ REAL(KIND=real_jlslsm), INTENT(OUT) ::                                         &
     ! Water that is lost during conveyance from source to user (kg).
   demand_unmet(land_pts,nwater_use),                                           &
     ! The part of the demand for water that is not satisfied (kg).
+  demand_nl(land_pts,nwater_use),                                              &
+    ! The part of the surface-water demand redirected to non-local surface
+    ! water sources (kg).
   gw_abstracted(land_pts),                                                     &
     ! Water abstracted from renewable groundwater (kg).
   gw_nr_abstracted(land_pts),                                                  &
@@ -1277,6 +1475,8 @@ REAL(KIND=real_jlslsm), INTENT(OUT) ::                                         &
     ! Water supplied for irrigation (kg).
   sw_abstracted(land_pts,n_sw_source),                                         &
     ! Water abstracted from surface waters (kg).
+  nonlocal_abstracted(land_pts,n_sw_source),                                   &
+    ! Water abstracted from nonlocal surface waters (kg).
   sw_avail_total(land_pts),                                                    &
     ! Surface water that is available for abstraction at start of timestep,
     ! summed over sources (kg).
@@ -1310,6 +1510,13 @@ DO i = 1, nwater_use
   CALL scatter_land_field( demand_unmet_global(:,i), demand_unmet(:,i) )
 END DO
 
+! Only meaningful if non-local abstractions are active.
+IF ( l_nonlocal_abstraction ) THEN
+  DO i = 1, nwater_use
+    CALL scatter_land_field( demand_nl_global(:,i), demand_nl(:,i) )
+  END DO
+END IF
+
 ! Fields that are only required if we are modelling groundwater.
 IF ( l_have_groundwater ) THEN
   CALL scatter_land_field( gw_abstracted_global, gw_abstracted )
@@ -1336,6 +1543,8 @@ IF ( l_have_surface_water ) THEN
 
   DO i = 1, n_sw_source
     CALL scatter_land_field( sw_abstracted_global(:,i), sw_abstracted(:,i) )
+    CALL scatter_land_field( nonlocal_abstracted_global(:,i),                  &
+                             nonlocal_abstracted(:,i) )
   END DO
   CALL scatter_land_field( sw_avail_total_start_global, sw_avail_total )
 
