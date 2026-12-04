@@ -1247,6 +1247,9 @@ Grids are considered consistent (and therefore regridding is not required) if th
 .. note::
    In principle consistent grids with the same resolution can be handled via regridding, but the recommended approach in that case is to use the simpler remapping.
 
+.. note::
+   Regridding cannot be used with explicit water transfers (:nml:mem:`JULES_WATER_RESOURCES::l_water_transfers` = TRUE).
+
 .. warning::
    Currently, regridding between land and river routing grids must only be used with regular lat/lon grids.
 
@@ -1536,6 +1539,28 @@ The following table summarises river routing properties required to run RFM or T
 |                            |                                                                                                           |
 |                            | This is only used if :nml:mem:`JULES_RIVERS::l_reservoirs` = TRUE.                                        |
 |                            |                                                                                                           |
++----------------------------+-----------------------------------------------------------------------------------------------------------+
+| ``transfers_direction``    | Flow direction for each point on the explicit water transfer network, defining the next grid box into     |
+|                            | which water in the transfer channel will be routed.                                                       |
+|                            |                                                                                                           |
+|                            | This is required (and only used) if :nml:mem:`JULES_WATER_RESOURCES::l_water_transfers` = TRUE.           |
+|                            |                                                                                                           |
+|                            | Directions 1-8 use the same encoding as ``direction``. Additionally,                                      |
+|                            |                                                                                                           |
+|                            | 9: transfer outlet (water leaving this grid box is delivered to the river)                                |
+|                            |                                                                                                           |
+|                            | All other values mean that the grid box is not on a water transfer. A value of 10 (inland drainage) is    |
+|                            | not allowed.                                                                                              |
+|                            |                                                                                                           |
+|                            | Every point on a transfer must also be a river routing point. Transfer water that flows to a point that   |
+|                            | is not a river routing point, or out of the river routing domain, is lost.                                |
++----------------------------+-----------------------------------------------------------------------------------------------------------+
+| ``transfers_sequence``     | Explicit water transfer network pathway number.                                                           |
+|                            |                                                                                                           |
+|                            | This is required (and only used) if :nml:mem:`JULES_WATER_RESOURCES::l_water_transfers` = TRUE.           |
+|                            |                                                                                                           |
+|                            | This is the equivalent of ``sequence`` for the transfer network. It must be >= 1 at every point on a      |
+|                            | transfer, and must increase downstream along each transfer.                                               |
 +----------------------------+-----------------------------------------------------------------------------------------------------------+
 
 

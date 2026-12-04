@@ -125,13 +125,14 @@ This file sets options for water resource modelling. It contains a single nameli
       Switch for modelling of water for transfers.
 
       TRUE
-          Consider demand for water for transfers. This requires that the demand for transfers is prescribed as an input to the model (see :doc:`prescribed_data.nml`). This option is not allowed until further developments are complete.
+          Consider demand for water for transfers. This requires that the demand for transfers is prescribed as an input to the model (see :doc:`prescribed_data.nml`).
+
+          Water supplied to meet the demand for transfers is abstracted from the river and passed into an explicit network of transfer channels. It is routed along this network using the TRIP algorithm, and delivered back to the river at the transfer outlet. The transfer network is defined by the ``transfers_direction`` and ``transfers_sequence`` ancillary fields in :nml:lst:`JULES_RIVERS_PROPS` (see :ref:`list-of-rivers-params`). Water flows along the transfer channels at a fixed effective speed of 1 m s\ :sup:`-1`.
+
+          This requires :nml:mem:`JULES_RIVERS::l_rivers` = TRUE, with either RFM or TRIP river routing (:nml:mem:`JULES_RIVERS::i_river_vn` = ``2`` or ``3``), latitude and longitude coordinates (:nml:mem:`JULES_LATLON::l_coord_latlon` = TRUE), and land and river grids that do not need regridding (:nml:mem:`JULES_RIVERS_PROPS::rivers_regrid` = FALSE).
 
       FALSE
           Do not consider transfers.
-
-      .. note::
-         At present :nml:mem:`l_water_transfers` must be FALSE as the parameterisation is not yet complete. In the meanwhile this switch is provided to allow the developers to test code.
 
 
 .. nml:group:: Switches that control prioritisation of demands.

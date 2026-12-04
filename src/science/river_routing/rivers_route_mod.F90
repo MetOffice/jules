@@ -30,7 +30,7 @@ CONTAINS
 
 SUBROUTINE rivers_route_rp( sw_river_source, abstracted_res_rp,                &
                             abstracted_minor_res_rp, net_abstracted_river_rp,  &
-                            rivers )
+                            transfers_inflow_rp, rivers )
 
 !------------------------------------------------------------------------------
 !
@@ -84,8 +84,11 @@ REAL(KIND=real_jlslsm), INTENT(IN) ::                                          &
   abstracted_minor_res_rp(:),                                                  &
     ! Water abstracted from minor reservoirs over river timestep, on river
     ! points (kg).
-  net_abstracted_river_rp(:)
+  net_abstracted_river_rp(:),                                                  &
     ! Water abstracted from rivers over river timestep, on river points (kg).
+  transfers_inflow_rp(:)
+    ! Water supplied to the explicit water transfer network over river
+    ! timestep, on river points (kg).
 
 !------------------------------------------------------------------------------
 ! Arguments with INTENT(IN OUT)

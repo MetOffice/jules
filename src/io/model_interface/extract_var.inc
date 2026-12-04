@@ -2664,6 +2664,15 @@ CASE ( 'grid_area_rp' )
 CASE ( 'rivers_sto_rp' )
   cube = cube_from_array(rivers%rivers_sto_rp)
 
+CASE ( 'transfers_sto_rp' )
+  cube = cube_from_array(rivers%transfers_sto_rp)
+
+CASE ( 'transfers_flow_rp' )
+  cube = cube_from_array(rivers%transfers_flow_rp)
+
+CASE ( 'transfers_outflow_rp' )
+  cube = cube_from_array(rivers%transfers_outflow_rp)
+
 CASE ( 'rfm_bflowin_rp' )
   ! Internal units are m3/timestep, convert to m3/s
   workspace_rivers = rivers%rfm_bflowin_rp * nstep_rivers * timestep

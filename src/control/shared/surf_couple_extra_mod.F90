@@ -883,7 +883,8 @@ CASE ( jules )
            water_resources%abstracted_river, water_resources%conveyance_loss,  &
            water_resources%demand_unmet, water_resources%gw_avail,             &
            water_resources%gw_nr_abstracted, water_resources%sw_abstracted,    &
-           water_resources%sw_avail_total, water_resources%water_removed )
+           water_resources%sw_avail_total, water_resources%water_removed,      &
+           water_resources%transfers_inflow_global )
   END IF
 #endif
 
@@ -895,6 +896,7 @@ CASE ( jules )
       water_resources%abstracted_res_global,                                   &
       water_resources%abstracted_minor_res_global,                             &
       water_resources%net_abstracted_river_global,                             &
+      water_resources%transfers_inflow_global,                                 &
       fluxes%sub_surf_roff_gb, fluxes%surf_roff_gb,                            &
       wtrac_jls%sub_surf_roff_gb,  wtrac_jls%surf_roff_gb,                     &
       !INTEGER, INTENT(INOUT)

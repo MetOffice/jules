@@ -440,6 +440,10 @@ The required variables for a particular configuration, along with their 'type' a
 +----------------------------------+-----------------------------------------------------------------------------------------+---------+
 | ``minor_res_storage``            | Water stored in minor reservoirs, on river routing points (kg).                         | none    |
 +----------------------------------+-----------------------------------------------------------------------------------------+---------+
+| Required if :nml:mem:`JULES_WATER_RESOURCES::l_water_transfers` = TRUE and :nml:mem:`JULES_INITIAL::dump_file` = TRUE                |
++----------------------------------+-----------------------------------------------------------------------------------------+---------+
+| ``transfers_sto_rp``             | Water storage in the explicit water transfer channels (kg)                              | none    |
++----------------------------------+-----------------------------------------------------------------------------------------+---------+
 | Required if :nml:mem:`JULES_VEGETATION::photo_acclim_model` = 2 or 3                                                                 |
 +----------------------------------+-----------------------------------------------------------------------------------------+---------+
 | ``t_growth_gb``                  | Running mean air temperature (K).                                                       | none    |
@@ -460,6 +464,10 @@ The required variables for a particular configuration, along with their 'type' a
 .. warning::
   if :nml:mem:`JULES_RIVERS::l_rivers` = TRUE, :nml:mem:`JULES_RIVERS::l_minor_reservoirs` = TRUE and :nml:mem:`JULES_INITIAL::dump_file` = FALSE,
     ``minor_res_storage`` is initialised to zero.
+
+.. warning::
+  if :nml:mem:`JULES_WATER_RESOURCES::l_water_transfers` = TRUE and :nml:mem:`JULES_INITIAL::dump_file` = FALSE,
+  ``transfers_sto_rp`` is initialised to zero.
 
 .. |mu| unicode:: &#x03BC; .. u
 

@@ -280,13 +280,6 @@ IF ( l_water_resources ) THEN
                    "are not available yet.")
   END IF
 
-  IF ( l_water_transfers ) THEN
-    ! These require extra i.o that is not yet coded.
-    CALL ereport ( RoutineName, error_status,                                  &
-                   "l_water_transfers: Water transfers are not available " //  &
-                   "yet.")
-  END IF
-
   !----------------------------------------------------------------------------
   ! Check that a timestep was provided and is reasonable.
   !----------------------------------------------------------------------------

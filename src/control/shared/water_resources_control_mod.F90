@@ -126,7 +126,8 @@ SUBROUTINE water_resources_control( global_land_pts,                           &
              gw_abstracted, irrig_water_gb, abstracted_minor_res,              &
              abstracted_res, abstracted_river,                                 &
              conveyance_loss, demand_unmet, gw_avail_start, gw_nr_abstracted,  &
-             sw_abstracted, sw_avail_total, water_removed )
+             sw_abstracted, sw_avail_total, water_removed,                     &
+             transfers_inflow_global )
 
 !------------------------------------------------------------------------------
 ! Description:
@@ -159,7 +160,7 @@ USE jules_surface_types_mod, ONLY: ncpft, ntype
 
 USE jules_water_resources_mod, ONLY:                                           &
   l_have_groundwater, l_have_surface_water, l_water_irrigation,                &
-  nstep_water_res, n_sw_source, nwater_use, sw_res_source,                     &
+  l_water_transfers, nstep_water_res, n_sw_source, nwater_use, sw_res_source,  &
   sw_minor_res_source, sw_river_source, use_irrigation, water_res_count
 
 USE parallel_mod, ONLY: is_master_task
@@ -309,6 +310,10 @@ REAL(KIND=real_jlslsm), INTENT(OUT) ::                                         &
   net_abstracted_river_global(global_land_pts),                                &
     ! Net abstraction from river, on global land points (kg).
     ! Note that this has reduced size if it is not required.
+  transfers_inflow_global(global_land_pts),                                    &
+    ! Water supplied to the explicit water transfer network, on global land
+    ! points (kg). This is used to couple to the transfer network.
+    ! Note that this has reduced size if it is not required.
   !----------------------------------------------------------------------------
   ! Variables that are passed out for diagnostic purposes.
   !----------------------------------------------------------------------------
@@ -426,6 +431,9 @@ IF ( is_master_task() ) THEN
   END IF
   IF ( sw_river_source > 0 ) THEN
     net_abstracted_river_global(:) = 0.0
+  END IF
+  IF ( l_water_transfers ) THEN
+    transfers_inflow_global(:) = 0.0
   END IF
 END IF
 ! Initialise abstractions.
@@ -557,7 +565,8 @@ IF ( l_water_res_call ) THEN
            gw_nr_abstracted_global, sfc_water_frac_global,                     &
            sw_abstracted_global, sw_avail_global, water_removed_global,        &
            conveyance_loss_global, return_flow_gw_global,                      &
-           return_flow_river_global, supply_irrig_global )
+           return_flow_river_global, supply_irrig_global,                      &
+           transfers_inflow_global )
 
     ! If reservoirs are modelled, save abstraction in a new variable.
     IF ( sw_res_source > 0 ) THEN

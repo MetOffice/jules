@@ -80,6 +80,9 @@ TYPE :: water_resources_data_type
       ! Water abstracted from minor reservoirs, on global land points (kg).
     net_abstracted_river_global(:),                                            &
       ! Net abstraction from river, on global land points (kg).
+    transfers_inflow_global(:),                                                &
+      ! Water supplied to the explicit water transfer network, on global land
+      ! points (kg).
     !--------------------------------------------------------------------------
     ! Internal/work variables (some of which are also used as diagnostics).
     ! All abstractions are gross fluxes (not net of returns) unless stated
@@ -137,6 +140,7 @@ TYPE :: water_resources_type
   REAL(KIND=real_jlslsm), POINTER :: abstracted_res_global(:)
   REAL(KIND=real_jlslsm), POINTER :: abstracted_minor_res_global(:)
   REAL(KIND=real_jlslsm), POINTER :: net_abstracted_river_global(:)
+  REAL(KIND=real_jlslsm), POINTER :: transfers_inflow_global(:)
   REAL(KIND=real_jlslsm), POINTER :: demand_accum(:,:)
   REAL(KIND=real_jlslsm), POINTER :: demand_unmet(:,:)
   REAL(KIND=real_jlslsm), POINTER :: gw_abstracted(:)
@@ -223,6 +227,7 @@ TYPE(water_resources_data_type), INTENT(IN OUT) :: water_resources_data
 !------------------------------------------------------------------------------
 INTEGER ::                                                                     &
   global_land_pts_res, global_land_pts_minor_res, global_land_pts_rivers,      &
+  global_land_pts_transfers,                                                   &
   land_pts_dim, land_pts_gw, land_pts_res, land_pts_minor_res, land_pts_sw,    &
   land_pts_rivers, n_sw_source_dim, nwater_use_dim
 
@@ -248,6 +253,7 @@ IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
 global_land_pts_res = 1
 global_land_pts_minor_res = 1
 global_land_pts_rivers    = 1
+global_land_pts_transfers = 1
 land_pts_res       = 1
 land_pts_minor_res = 1
 land_pts_dim       = 1
@@ -271,6 +277,12 @@ IF ( l_water_resources ) THEN
     ! The "global" variable only needs to be full size on master task.
     IF ( l_is_master_task ) THEN
       global_land_pts_rivers = global_land_pts
+    END IF
+  END IF
+  IF ( l_water_transfers ) THEN
+    ! The "global" variable only needs to be full size on master task.
+    IF ( l_is_master_task ) THEN
+      global_land_pts_transfers = global_land_pts
     END IF
   END IF
   IF ( l_reservoirs ) THEN
@@ -358,6 +370,13 @@ ALLOCATE( water_resources_data                                                 &
             %net_abstracted_river_global(global_land_pts_rivers) )
 
 !------------------------------------------------------------------------------
+! Coupling to the explicit water transfer network.
+! Only allocated at full size if water transfers are modelled.
+!------------------------------------------------------------------------------
+ALLOCATE( water_resources_data                                                 &
+            %transfers_inflow_global(global_land_pts_transfers) )
+
+!------------------------------------------------------------------------------
 ! Other variables.
 !------------------------------------------------------------------------------
 ALLOCATE( water_resources_data%demand_accum(land_pts_dim,nwater_use_dim) )
@@ -389,6 +408,7 @@ water_resources_data%demand_rate_transfers(:) = 0.0
 water_resources_data%abstracted_res_global(:)       = 0.0
 water_resources_data%abstracted_minor_res_global(:) = 0.0
 water_resources_data%net_abstracted_river_global(:) = 0.0
+water_resources_data%transfers_inflow_global(:)     = 0.0
 water_resources_data%demand_accum(:,:)        = 0.0
 water_resources_data%demand_unmet(:,:)        = 0.0
 water_resources_data%gw_abstracted(:)         = 0.0
@@ -449,6 +469,7 @@ DEALLOCATE( water_resources_data%gw_avail )
 DEALLOCATE( water_resources_data%demand_unmet )
 DEALLOCATE( water_resources_data%gw_abstracted )
 DEALLOCATE( water_resources_data%demand_accum )
+DEALLOCATE( water_resources_data%transfers_inflow_global )
 DEALLOCATE( water_resources_data%net_abstracted_river_global )
 DEALLOCATE( water_resources_data%abstracted_res_global )
 DEALLOCATE( water_resources_data%abstracted_minor_res_global )
@@ -521,6 +542,8 @@ water_resources%abstracted_minor_res_global                                    &
                 => water_resources_data%abstracted_minor_res_global
 water_resources%net_abstracted_river_global                                    &
                 => water_resources_data%net_abstracted_river_global
+water_resources%transfers_inflow_global                                        &
+                => water_resources_data%transfers_inflow_global
 water_resources%demand_accum     => water_resources_data%demand_accum
 water_resources%demand_unmet     => water_resources_data%demand_unmet
 water_resources%gw_abstracted    => water_resources_data%gw_abstracted
@@ -576,6 +599,7 @@ NULLIFY( water_resources%demand_rate_transfers )
 NULLIFY( water_resources%abstracted_res_global )
 NULLIFY( water_resources%abstracted_minor_res_global )
 NULLIFY( water_resources%net_abstracted_river_global )
+NULLIFY( water_resources%transfers_inflow_global )
 NULLIFY( water_resources%demand_accum )
 NULLIFY( water_resources%demand_unmet )
 NULLIFY( water_resources%gw_abstracted )

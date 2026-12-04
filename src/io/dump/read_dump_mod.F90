@@ -989,7 +989,7 @@ DO i = 1,nvars
          'rfm_substore_rp', 'rfm_surfstore_rp', 'river_channel_storage',       &
          'river_channel_flow', 'river_depth_prev', 'river_flow_prev',          &
          'rivers_outflow_rp', 'rivers_sto_rp', 'inland_outflow_rp',            &
-         'res_storage' )
+         'res_storage', 'transfers_sto_rp' )
     ! nothing to do
 
     !-------------------------------------------------------------------------
