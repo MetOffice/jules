@@ -13,3 +13,4 @@
 | Pierre-siddall  | Pierre Siddall   | Met Office  | 2026-08-26 |
 | nicgedney       | Nic Gedney       | Met Office  | 2026-09-01 |
 | mo-arthurargles | Arthur Argles    | Met Office  | 2026-09-04 |
+| MetBenjaminWent | Benjamin Went    | Met Office  | 2026-12-07 |
