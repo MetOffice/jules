@@ -24,7 +24,6 @@ USE nlsizes_namelist_mod, ONLY: land_pts => land_field
 
 USE jules_surface_mod, ONLY: l_urban2t, l_anthrop_heat_use_wrr
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

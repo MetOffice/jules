@@ -294,8 +294,7 @@ SUBROUTINE fluxes_alloc(land_pts, t_i_length, t_j_length,                      &
                   nice, nice_use,                                              &
                   fluxes_data)
 
-!No USE statements other than error reporting and Dr Hook
-USE parkind1,    ONLY: jprb, jpim
+! No additional USE statements are required.
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -429,8 +428,6 @@ END SUBROUTINE fluxes_alloc
 !===============================================================================
 SUBROUTINE fluxes_dealloc(fluxes_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -504,8 +501,6 @@ END SUBROUTINE fluxes_dealloc
 !==============================================================================
 SUBROUTINE fluxes_assoc(fluxes,fluxes_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -586,8 +581,6 @@ END SUBROUTINE fluxes_assoc
 
 SUBROUTINE fluxes_nullify(fluxes)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

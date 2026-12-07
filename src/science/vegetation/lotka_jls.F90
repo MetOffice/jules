@@ -33,7 +33,6 @@ USE jules_vegetation_mod, ONLY: frac_min, pow
 USE trif, ONLY: crop, g_area
 USE compete_mod, ONLY: compete
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -129,7 +128,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   g_dist(land_pts,nnpft)
     ! Area disturbance.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='LOTKA'

@@ -34,7 +34,6 @@ USE arealat1_mod, ONLY: arealat1
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 USE ereport_mod, ONLY: ereport
 USE jules_rivers_mod, ONLY: trip_globe_shape, globe_spherical, globe_ellipsoidal
 USE planet_constants_mod, ONLY: planet_radius

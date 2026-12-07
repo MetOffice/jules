@@ -29,7 +29,6 @@ USE ancil_info, ONLY:                                                          &
   ! imported scalars
   nsoilt, dim_soil_n_pool, dim_cs1, nz_soilc=>dim_cslayer
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -244,7 +243,6 @@ INTEGER ::                                                                     &
 LOGICAL ::                                                                     &
   l_run_model   ! .TRUE. on timesteps when the soil model is run.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 !-----------------------------------------------------------------------------
@@ -418,7 +416,6 @@ INTEGER ::                                                                     &
   j,l
     ! Indices.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_2
 
 !-----------------------------------------------------------------------------

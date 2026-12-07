@@ -51,7 +51,6 @@ USE atm_fields_bounds_mod,    ONLY: tdims
 USE theta_field_sizes,        ONLY: t_i_length
 USE jules_water_tracers_mod,  ONLY: min_q_ratio
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

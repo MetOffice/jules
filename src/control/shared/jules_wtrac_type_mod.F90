@@ -473,8 +473,6 @@ SUBROUTINE wtrac_jls_alloc(land_pts, t_i_length, t_j_length,                   &
                        river_row_length, river_rows, l_wtrac_jls,              &
                        wtrac_jls_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -684,8 +682,6 @@ END SUBROUTINE wtrac_jls_alloc
 ! =============================================================================
 SUBROUTINE wtrac_jls_dealloc(wtrac_jls_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -762,8 +758,6 @@ END SUBROUTINE wtrac_jls_dealloc
 !==============================================================================
 SUBROUTINE wtrac_jls_assoc(wtrac_jls,wtrac_jls_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -846,8 +840,6 @@ END SUBROUTINE wtrac_jls_assoc
 
 SUBROUTINE wtrac_jls_nullify(wtrac_jls)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

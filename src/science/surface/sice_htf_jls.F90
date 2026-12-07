@@ -35,7 +35,6 @@ USE c_sicehc, ONLY: ai
 USE c_kappai, ONLY: kappai
 USE water_constants_mod, ONLY: tm, tfs
 USE sf_diags_mod, ONLY: strnewsfdiag
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE timestep_mod, ONLY: timestep

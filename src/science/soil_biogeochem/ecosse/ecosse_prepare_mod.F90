@@ -16,7 +16,6 @@ USE ancil_info, ONLY:                                                          &
   ! imported scalars
   nz_soilc=>dim_cslayer
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -312,7 +311,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   f_root_pft_tmp(sm_levels)
     ! Temporary array for fraction of roots in each soil layer.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 !-----------------------------------------------------------------------------
@@ -640,7 +638,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   input_frac(npft,nz_soilc)
     ! The proportion of plant inputs going into each soil layer.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_2
 
 !-----------------------------------------------------------------------------
@@ -781,7 +778,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   zmid(nz_soilc)
     ! Depth (from surface) to mid-point of each ECOSSE soil layer (m).
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_3
 
 !-----------------------------------------------------------------------------
@@ -918,7 +914,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
     ! Ratio of C in CO2 produced during decomposition to C going to
     ! biomass+humus.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_4
 
 !-----------------------------------------------------------------------------
@@ -1011,7 +1006,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   max_minus_min_pH
     ! pH difference for max-min fraction of bacteria
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_5
 
 !-----------------------------------------------------------------------------

@@ -27,7 +27,6 @@ SUBROUTINE init_a2t_4a(a_realhd, xpa, xua, xva, ypa, yua, yva)
 !   This code is written to UMDP3 v8.3 programming standards.
 !  -------------------------------------------------------------------
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

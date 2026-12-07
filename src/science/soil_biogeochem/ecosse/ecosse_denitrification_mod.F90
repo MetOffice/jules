@@ -23,7 +23,6 @@ MODULE ecosse_denitrification_mod
 !   Language: Fortran 90.
 !-----------------------------------------------------------------------------
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -147,7 +146,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
 REAL(KIND=real_jlslsm) :: rate_factor(land_pts,nz_soilc)
     ! Overall (combined) rate modification factor.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'CALC_DENITRIFICATION'
@@ -314,7 +312,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   water_rate(land_pts,nlayer)
     ! Moisture rate modifier.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_2
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'RATE_MODIFIER_DENITRIFICATION'

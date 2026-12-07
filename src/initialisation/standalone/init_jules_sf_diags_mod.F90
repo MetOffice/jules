@@ -46,7 +46,6 @@ USE jules_vegetation_mod, ONLY: l_crop, l_fao_ref_evapotranspiration,          &
 USE sf_diags_mod, ONLY: sf_diag
 
 ! Non-science modules.
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -115,7 +114,6 @@ USE sf_diags_mod, ONLY: sf_diag
 USE theta_field_sizes, ONLY: t_i_length, t_j_length
 
 ! Non-science modules.
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE ereport_mod, ONLY: ereport

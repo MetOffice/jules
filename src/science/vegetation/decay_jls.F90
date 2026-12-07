@@ -26,7 +26,6 @@ SUBROUTINE decay (land_pts, trif_pts, trif_index, forw, r_gamma,               &
 USE descent, ONLY: denom_min
 USE jules_soil_mod, ONLY: cs_min
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

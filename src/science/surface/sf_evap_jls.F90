@@ -56,7 +56,6 @@ USE jules_science_fixes_mod, ONLY: l_fix_neg_snow
 
 USE sf_diags_mod, ONLY: strnewsfdiag
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 IMPLICIT NONE

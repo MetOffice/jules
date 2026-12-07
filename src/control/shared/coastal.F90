@@ -127,8 +127,6 @@ SUBROUTINE coastal_alloc(land_pts,t_i_length,t_j_length,                       &
 
 USE ancil_info, ONLY: stencil_i, stencil_j
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -228,8 +226,6 @@ END SUBROUTINE coastal_alloc
 !===============================================================================
 SUBROUTINE coastal_dealloc(coastal_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -277,8 +273,6 @@ END SUBROUTINE coastal_dealloc
 !===============================================================================
 SUBROUTINE coastal_assoc(coastal,coastal_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -329,8 +323,6 @@ END SUBROUTINE coastal_assoc
 !===============================================================================
 SUBROUTINE coastal_nullify(coastal)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

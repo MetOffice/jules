@@ -118,7 +118,6 @@ USE soil_ecosse_vars_mod, ONLY:                                                &
   ! Imprted Types
   soil_ecosse_vars_type
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -340,7 +339,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   veg_cover(land_pts)
     ! Indicator of vegetation coverage (0 to 1).
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'ECOSSE_CONTROL'

@@ -80,8 +80,6 @@ CONTAINS
 SUBROUTINE trif_alloc(npft,                                                    &
                 l_triffid, l_phenol)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

@@ -34,7 +34,6 @@ SUBROUTINE sugar(ft, leafc, leafc_bal, woodc, rootc, f_nsc, resp_l,            &
                  resp_w, resp_r, resp_p_m, resp_p_g,                           &
                  resp_p, growth, tstar, gpp)
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -138,7 +137,6 @@ USE pftparm, ONLY:                                                             &
 
 USE conversions_mod, ONLY: zerodegc
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -259,7 +257,6 @@ USE pftparm, ONLY:                                                             &
 
 USE conversions_mod, ONLY: zerodegc
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -395,7 +392,6 @@ USE conversions_mod, ONLY: zerodegc
 
 USE timestep_mod, ONLY: timestep
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

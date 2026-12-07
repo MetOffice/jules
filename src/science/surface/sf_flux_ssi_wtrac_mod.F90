@@ -36,7 +36,6 @@ SUBROUTINE sf_flux_ssi_wtrac (i_wt, ssi_pts, sea_pts, sea_index,               &
  sea_point,  salinityfactor, alpha1, rhokh_1, qstar,                           &
  dtstar, resf, r_sfc_wtrac, ssi_type, q_elev_wtrac, fqw_1_wtrac)
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

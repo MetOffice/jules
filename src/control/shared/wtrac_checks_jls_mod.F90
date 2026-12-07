@@ -53,7 +53,6 @@ SUBROUTINE wtrac_checks_sno(land_pts, nsurft, nsmax, surft_pts, surft_index,   &
 
 ! Test snow prognostics
 
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -81,7 +80,6 @@ REAL(KIND=real_jlslsm), INTENT(IN) :: sliq_surft_wtrac(land_pts,nsurft,nsmax)
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='WTRAC_CHECKS_SNO'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 !End of header
@@ -122,7 +120,6 @@ SUBROUTINE wtrac_checks_hyd(land_pts, nsurft, nsoilt, sm_levels, soil_pts,     &
 ! Test hydrology prognostics
 ! (Note, this code is assuming that nsoilt=1.)
 
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -163,7 +160,6 @@ INTEGER :: soilt_index(land_pts,nsoilt)
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='WTRAC_CHECKS_HYD'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_2
 
 !End of header
@@ -220,7 +216,6 @@ USE jules_print_mgr,         ONLY: jules_message, jules_print, newline
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 IMPLICIT NONE
 
@@ -354,7 +349,6 @@ USE jules_print_mgr,         ONLY: jules_message, jules_print, newline
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 IMPLICIT NONE
 

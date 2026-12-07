@@ -17,7 +17,6 @@ USE model_grid_mod,     ONLY: longitude
 USE conversions_mod,    ONLY: rsec_per_day
 USE ancil_info,         ONLY: ainfo_type
 
-USE parkind1,           ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

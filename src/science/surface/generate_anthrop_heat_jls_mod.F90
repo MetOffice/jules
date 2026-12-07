@@ -54,7 +54,6 @@ USE jules_surface_mod, ONLY: l_urban2t, l_anthrop_heat_use_wrr,                &
 
 USE conversions_mod, ONLY: rsec_per_day, pi
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

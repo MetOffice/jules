@@ -26,7 +26,6 @@ USE update_irrig_variables_mod, ONLY: update_irrig_variables
 
 USE jules_soil_mod, ONLY: sm_levels
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

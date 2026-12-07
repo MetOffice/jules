@@ -73,7 +73,6 @@ acc_lake_evap_wtrac, smcl_wtrac, sthu_wtrac)
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 USE ereport_mod, ONLY: ereport
 USE UM_ParVars,   ONLY: lasize, glsize, gc_all_proc_group
 USE UM_ParParams, ONLY: halo_type_no_halo

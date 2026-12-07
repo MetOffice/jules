@@ -34,7 +34,6 @@ USE conversions_mod, ONLY: rc => rsec_per_day
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 IMPLICIT NONE
 !
 !     convert rin [mm/day] fo din [kg] using area [m^2]

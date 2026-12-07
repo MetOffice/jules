@@ -54,7 +54,6 @@ USE theta_field_sizes,    ONLY: t_i_length
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 USE ancil_info, ONLY: ainfo_type
 USE prognostics, ONLY: progs_type
@@ -108,7 +107,6 @@ INTEGER                              :: j    ! work variable
 
 CHARACTER(LEN=*), PARAMETER  :: RoutineName='FLAKE_INIT'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 !-----------------------------------------------------------------------------

@@ -42,7 +42,6 @@ USE jules_vegetation_mod, ONLY: can_rad_mod
 
 USE ancil_info, ONLY: rad_nband
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

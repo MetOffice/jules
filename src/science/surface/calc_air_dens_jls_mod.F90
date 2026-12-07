@@ -19,7 +19,6 @@ SUBROUTINE calc_air_dens(l_mr_physics,qv_star,rhostar,rhostar_mom)
 
 USE atm_fields_bounds_mod, ONLY: tdims
 USE planet_constants_mod, ONLY: repsilon
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

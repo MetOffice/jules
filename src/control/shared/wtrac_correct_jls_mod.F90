@@ -45,7 +45,6 @@ SUBROUTINE wtrac_correct_sno(land_pts, nsurft, nsmax, n_wtrac_jls,             &
 ! Description:
 !   Wrapper routine to correct snow stores.
 
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -77,7 +76,6 @@ REAL(KIND=real_jlslsm), INTENT(IN OUT) :: sliq_surft_wtrac                     &
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='WTRAC_CORRECT_SNO'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 !End of header
@@ -119,7 +117,6 @@ SUBROUTINE wtrac_correct_hyd(land_pts, nsurft, nsoilt, sm_levels, n_wtrac_jls, &
 !  Wrapper routine to correct hydrological stores.
 ! (Note, this code is assuming that nsoilt=1.)
 
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -163,7 +160,6 @@ INTEGER :: soilt_index(land_pts,nsoilt)
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='WTRAC_CORRECT_HYD'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_2
 
 !End of header
@@ -214,7 +210,6 @@ SUBROUTINE wtrac_correct_tiles(land_pts, nsurft, nlayer, n_wtrac_jls,          &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 IMPLICIT NONE
 
@@ -319,7 +314,6 @@ USE missing_data_mod, ONLY: rmdi
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 IMPLICIT NONE
 

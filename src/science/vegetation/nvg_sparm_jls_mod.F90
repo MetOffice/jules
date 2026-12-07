@@ -23,7 +23,6 @@ USE jules_surface_mod,        ONLY: l_vary_z0m_soil
 USE jules_urban_mod,          ONLY: l_moruses
 USE dust_param,               ONLY: z0_soil
 
-USE parkind1,                 ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

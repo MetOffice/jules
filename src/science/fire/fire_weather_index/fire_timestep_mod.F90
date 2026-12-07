@@ -12,7 +12,6 @@ USE metstats_mod,   ONLY: metstats_prog_struct
 USE fire_mod,       ONLY: fire_prog_struct, fire_diag_struct
 USE fire_calc_daily_mod, ONLY: fire_calc_daily
 
-USE parkind1,       ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

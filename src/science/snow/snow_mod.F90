@@ -88,7 +88,6 @@ USE jules_water_tracers_mod, ONLY: l_wtrac_jls, wtrac_calc_ratio_fn_jules
 USE wtrac_snow_mod,          ONLY: wtrac_sn_type, wtrac_alloc_snow,            &
                                    wtrac_dealloc_snow
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

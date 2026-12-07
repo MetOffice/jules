@@ -33,7 +33,6 @@ USE jules_surface_types_mod, ONLY:                                             &
 USE trif, ONLY: crop, g_area
 USE jules_vegetation_mod, ONLY: frac_min
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -109,7 +108,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   temp_ht(nnpft)
     ! Store height for assigning dominance (m).
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='LOTKA_EQ'

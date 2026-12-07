@@ -276,8 +276,6 @@ SUBROUTINE prognostics_alloc(land_pts, t_i_length, t_j_length,                 &
                        l_layeredc, l_triffid, l_phenol, l_bedrock, l_red,      &
                        nmasst, nnpft, l_acclim, l_sugar, progs_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -504,8 +502,6 @@ END SUBROUTINE prognostics_alloc
 !==============================================================================
 SUBROUTINE prognostics_dealloc(progs_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -607,8 +603,6 @@ END SUBROUTINE prognostics_dealloc
 !==============================================================================
 SUBROUTINE prognostics_assoc(progs,progs_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -701,8 +695,6 @@ END SUBROUTINE prognostics_assoc
 
 SUBROUTINE prognostics_nullify(progs)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

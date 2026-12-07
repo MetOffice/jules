@@ -19,7 +19,6 @@ SUBROUTINE root_frac (ft,nlayer,dz,rootd,f_root)
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 USE pftparm, ONLY: fsmc_mod
 IMPLICIT NONE
 

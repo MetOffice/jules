@@ -46,7 +46,6 @@ USE deposition_species_mod,  ONLY: dep_species_name
 
 USE jules_surface_types_mod, ONLY: ntype
 
-USE parkind1,                ONLY: jprb, jpim
 
 USE copydiag_mod,            ONLY: copydiag
 

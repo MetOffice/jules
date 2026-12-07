@@ -121,7 +121,6 @@ USE check_iostat_mod, ONLY: check_iostat
 USE UM_parcore,       ONLY: mype
 USE errormessagelength_mod, ONLY: errormessagelength
 
-USE parkind1,         ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

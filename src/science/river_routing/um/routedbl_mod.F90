@@ -29,7 +29,6 @@ SUBROUTINE routedbl(runoff, ru, ratmed, ndev, dt, nx, ny                       &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 USE mpl, ONLY: mpl_integer, mpl_max, mpl_real, mpl_sum
 USE global_2d_sums_mod, ONLY: global_2d_sums
 USE UM_ParVars,   ONLY: neighbour, g_blsize

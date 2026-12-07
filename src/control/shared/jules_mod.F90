@@ -223,8 +223,6 @@ SUBROUTINE jules_vars_alloc(land_pts,ntype,nsurft,rad_nband,nsoilt,sm_levels,  &
 
 USE atm_fields_bounds_mod, ONLY: array_dims
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -330,8 +328,6 @@ END SUBROUTINE jules_vars_alloc
 !===============================================================================
 SUBROUTINE jules_vars_dealloc(jules_vars_data)
 
-  !No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -381,8 +377,6 @@ END SUBROUTINE jules_vars_dealloc
 !===============================================================================
 SUBROUTINE jules_vars_assoc(jules_vars,jules_vars_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -436,8 +430,6 @@ END SUBROUTINE jules_vars_assoc
 !===============================================================================
 SUBROUTINE jules_vars_nullify(jules_vars)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

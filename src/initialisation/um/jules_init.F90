@@ -64,7 +64,6 @@ USE jules_snow_mod,           ONLY: nsmax
 USE lake_mod,                 ONLY: nusselt_0
 USE ancil_info,               ONLY: nsoilt, ainfo_type
 
-USE parkind1,                 ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

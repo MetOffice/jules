@@ -70,7 +70,6 @@ USE fluxes_mod,           ONLY: fluxes_data_type
 USE jules_rivers_mod,     ONLY: rivers_data_type
 USE jules_wtrac_type_mod, ONLY: jls_wtrac_data_type
 
-USE parkind1,      ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

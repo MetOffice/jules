@@ -71,7 +71,6 @@ SUBROUTINE wtrac_alloc_hyd(land_pts, nsoilt, sm_levels, n_wtrac_jls, wtrac_hy)
 
 USE jules_water_tracers_mod, ONLY: l_wtrac_jls
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -171,7 +170,6 @@ SUBROUTINE wtrac_dealloc_hyd(wtrac_hy)
 !  Deallocate arrays used by water tracers in hydrology scheme
 !
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

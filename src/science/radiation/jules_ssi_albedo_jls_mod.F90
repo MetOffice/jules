@@ -73,7 +73,6 @@ USE calc_direct_albsoil_mod,  ONLY: calc_direct_albsoil
 USE theta_field_sizes,        ONLY: t_i_length, t_j_length
 USE water_constants_mod, ONLY: tm, tfs
 USE c_kappai, ONLY: kappai,kappai_snow,rhosnow
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE Jin11_osa_mod, ONLY: Jin11_osa

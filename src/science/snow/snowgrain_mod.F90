@@ -45,7 +45,6 @@ USE jules_snow_mod, ONLY:                                                      &
   ip_grain_growth_marshall89, ip_grain_growth_taillandier_et
     ! Option for rate of growth of snow grains and permitted values.
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

@@ -27,7 +27,6 @@ USE hyd_con_ch_mod, ONLY: hyd_con_ch
 !Use in relevant variables
 USE jules_soil_mod, ONLY: l_vg_soil
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

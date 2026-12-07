@@ -229,8 +229,6 @@ SUBROUTINE crop_vars_alloc(land_pts, t_i_length, t_j_length,                   &
                      nsurft,ncpft,nsoilt,sm_levels, l_crop, irr_crop,          &
                      irr_crop_doell, crop_vars_data )
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -383,8 +381,6 @@ END SUBROUTINE crop_vars_alloc
 !===============================================================================
 SUBROUTINE crop_vars_dealloc( crop_vars_data )
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -453,8 +449,6 @@ END SUBROUTINE crop_vars_dealloc
 !===============================================================================
 SUBROUTINE crop_vars_assoc(crop_vars, crop_vars_data )
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -525,8 +519,6 @@ END SUBROUTINE crop_vars_assoc
 !===============================================================================
 SUBROUTINE crop_vars_nullify(crop_vars)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

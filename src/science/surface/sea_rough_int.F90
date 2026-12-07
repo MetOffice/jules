@@ -55,7 +55,6 @@ USE jules_sea_seaice_mod, ONLY:                                                &
                     u_cdn_hw
 
 USE theta_field_sizes, ONLY: t_i_length
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

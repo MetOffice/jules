@@ -80,7 +80,6 @@ SUBROUTINE wtrac_alloc_snow(land_pts, nsurft, nsmax, n_wtrac_jls, wtrac_sn)
 
 USE jules_water_tracers_mod, ONLY: l_wtrac_jls
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -186,7 +185,6 @@ SUBROUTINE wtrac_dealloc_snow(wtrac_sn)
 !  Deallocate arrays used by water tracers in snow scheme
 !
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

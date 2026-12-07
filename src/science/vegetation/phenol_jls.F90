@@ -31,7 +31,6 @@ USE jules_vegetation_mod, ONLY: l_nitrogen,                                    &
                                 l_red
 USE pftparm, ONLY: a_wl, a_ws, b_wl, eta_sl, g_leaf_0
 USE trif, ONLY: g_grow
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -98,7 +97,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   phen(land_pts)
     ! Phenological state.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='PHENOL'

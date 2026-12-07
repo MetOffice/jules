@@ -161,8 +161,6 @@ SUBROUTINE water_resources_alloc( global_land_pts, land_pts, n_sw_source,      &
              l_water_livestock, l_water_resources, l_water_transfers,          &
              water_resources_data )
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -380,8 +378,6 @@ END SUBROUTINE water_resources_alloc
 
 SUBROUTINE water_resources_dealloc(water_resources_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -436,8 +432,6 @@ END SUBROUTINE water_resources_dealloc
 
 SUBROUTINE water_resources_assoc(water_resources,water_resources_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -506,8 +500,6 @@ END SUBROUTINE water_resources_assoc
 
 SUBROUTINE water_resources_nullify(water_resources)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

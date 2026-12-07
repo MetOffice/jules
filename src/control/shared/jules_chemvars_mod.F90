@@ -118,8 +118,6 @@ CONTAINS
 SUBROUTINE chemvars_alloc(land_pts, t_i_length, t_j_length, npft, ntype,       &
                           l_deposition, ndry_dep_species, chemvars_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -223,8 +221,6 @@ END SUBROUTINE chemvars_alloc
 !===============================================================================
 SUBROUTINE chemvars_dealloc(chemvars_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -288,8 +284,6 @@ END SUBROUTINE chemvars_dealloc
 !===============================================================================
 SUBROUTINE chemvars_assoc(chemvars,chemvars_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -356,8 +350,6 @@ END SUBROUTINE chemvars_assoc
 !===============================================================================
 SUBROUTINE chemvars_nullify(chemvars)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

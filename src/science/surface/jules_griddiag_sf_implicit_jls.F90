@@ -78,9 +78,6 @@ USE timestep_mod,             ONLY:                                            &
 USE water_constants_mod,      ONLY:                                            &
   lc, lf
 
-USE parkind1,                 ONLY:                                            &
-  jprb, jpim
-
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

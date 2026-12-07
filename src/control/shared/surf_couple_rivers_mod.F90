@@ -106,7 +106,6 @@ USE diag_swchs,               ONLY: srflow, srrun
 USE overbank_inundation_mod,  ONLY: frac_fplain_lp, frac_fplain_rp
 #endif
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -282,7 +281,6 @@ CHARACTER(LEN=256)       :: message
 INTEGER                  :: errorstatus
 CHARACTER(LEN=*), PARAMETER  :: RoutineName = 'SURF_COUPLE_RIVERS'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 !-----------------------------------------------------------------------------
@@ -827,7 +825,6 @@ SUBROUTINE accumulate_runoff(npoints, surf_runoff, sub_runoff,                 &
 
 USE jules_rivers_mod, ONLY: nstep_rivers
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -855,7 +852,6 @@ INTEGER :: ip                    ! Loop counter
 
 CHARACTER(LEN=*), PARAMETER  :: RoutineName = 'ACCUMULATE_RUNOFF'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_2
 !end of header
 
@@ -885,7 +881,6 @@ SUBROUTINE accumulate_abstraction( npoints, abstracted, tot_abstracted )
 
 ! Accumulate an abstraction - essentially just adding to a sum.
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -920,7 +915,6 @@ INTEGER :: ip                    ! Loop counter
 !------------------------------------------------------------------------------
 CHARACTER(LEN=*), PARAMETER  :: RoutineName = 'ACCUMULATE_ABSTRACTION'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_3
 !end of header
 !------------------------------------------------------------------------------

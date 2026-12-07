@@ -30,7 +30,6 @@ USE jules_surface_types_mod, ONLY: nnpft, ncpft
 
 USE crop_utils_mod, ONLY: lma_from_prognostics
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

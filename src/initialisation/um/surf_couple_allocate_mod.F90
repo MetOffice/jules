@@ -174,7 +174,6 @@ USE atm_fields_mod, ONLY: crop_vars, crop_vars_data,                           &
 
 USE atm_land_sea_mask, ONLY: atmos_number_of_landpts
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

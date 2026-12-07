@@ -59,7 +59,6 @@ USE jules_water_tracers_mod, ONLY: l_wtrac_jls
 
 USE ancil_info,        ONLY: nsoilt
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

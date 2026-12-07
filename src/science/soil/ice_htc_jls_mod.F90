@@ -27,7 +27,6 @@ USE jules_snow_mod,     ONLY: snow_hcap,snow_hcon
 USE jules_surface_mod,  ONLY: l_land_ice_imp
 USE jules_soil_mod,     ONLY: gamma_t
 
-USE parkind1,           ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

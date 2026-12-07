@@ -25,7 +25,6 @@ MODULE water_resources_drive_mod
 
 USE um_types, ONLY: real_jlslsm
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -150,7 +149,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   demand_gw(global_land_pts,nwater_use)
     ! Demand for water from groundwater, for each water use (kg).
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 !------------------------------------------------------------------------------
@@ -315,7 +313,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   surface_water
     ! Available surface water, multiplied by weighting factor (kg).
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_2
 
 !------------------------------------------------------------------------------
@@ -401,7 +398,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   sw_frac(global_land_pts,nwater_use)
     ! Surface water fraction for each water use.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_3
 
 !------------------------------------------------------------------------------
@@ -533,7 +529,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   loss_frac(global_land_pts)
     ! Fraction of water that is lost during conveyance from source to user.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_4
 
 !------------------------------------------------------------------------------
@@ -645,7 +640,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   return_flow_frac_river
     ! Fraction of the water delivered that is then returned to rivers.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_5
 
 !------------------------------------------------------------------------------

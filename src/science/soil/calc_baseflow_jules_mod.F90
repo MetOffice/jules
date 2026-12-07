@@ -26,7 +26,6 @@ USE jules_hydrology_mod, ONLY:                                                 &
 USE jules_soil_mod, ONLY:                                                      &
   l_vg_soil
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE jules_print_mgr, ONLY:                                                     &

@@ -17,7 +17,6 @@
 MODULE inferno_mod
 
 USE conversions_mod, ONLY: s_in_day => rsec_per_day
-USE parkind1,                       ONLY: jpim
 
 USE um_types, ONLY: real_jlslsm
 
@@ -79,7 +78,6 @@ SUBROUTINE calc_ignitions(                                                     &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1,     ONLY: jprb
 USE jules_vegetation_mod, ONLY: ignition_constant, ignition_vary_natural,      &
                                 ignition_vary_natural_human
 
@@ -171,7 +169,6 @@ SUBROUTINE calc_flam(                                                          &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1,     ONLY: jprb
 
 IMPLICIT NONE
 !
@@ -308,7 +305,6 @@ SUBROUTINE calc_burnt_area(                                                    &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1,     ONLY: jprb
 
 IMPLICIT NONE
 
@@ -354,7 +350,6 @@ SUBROUTINE calc_emitted_carbon(                                                &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1,     ONLY: jprb
 
 IMPLICIT NONE
 
@@ -425,7 +420,6 @@ USE jules_inferno_mod, ONLY: ccdpm_min, ccdpm_max,                             &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1,     ONLY: jprb
 
 IMPLICIT NONE
 
@@ -493,7 +487,6 @@ SUBROUTINE calc_emission(                                                      &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1,     ONLY: jprb
 
 IMPLICIT NONE
 

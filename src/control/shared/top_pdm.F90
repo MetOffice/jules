@@ -124,8 +124,6 @@ CONTAINS
 
 SUBROUTINE top_pdm_alloc(land_pts,nsoilt, top_pdm_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -205,8 +203,6 @@ END SUBROUTINE top_pdm_alloc
 !===============================================================================
 SUBROUTINE top_pdm_dealloc(top_pdm_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -260,8 +256,6 @@ END SUBROUTINE top_pdm_dealloc
 !===============================================================================
 SUBROUTINE top_pdm_assoc(top_pdm,top_pdm_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -319,8 +313,6 @@ END SUBROUTINE top_pdm_assoc
 !===============================================================================
 SUBROUTINE top_pdm_nullify(top_pdm)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

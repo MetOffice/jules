@@ -102,8 +102,6 @@ SUBROUTINE forcing_alloc(t_i_length, t_j_length,                               &
                          u_i_length, u_j_length,                               &
                          v_i_length, v_j_length, forcing_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -163,8 +161,6 @@ END SUBROUTINE forcing_alloc
 !===============================================================================
 SUBROUTINE forcing_dealloc(forcing_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -203,8 +199,6 @@ END SUBROUTINE forcing_dealloc
 !===============================================================================
 SUBROUTINE forcing_assoc(forcing, forcing_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -246,8 +240,6 @@ END SUBROUTINE forcing_assoc
 !===============================================================================
 SUBROUTINE forcing_nullify(forcing)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

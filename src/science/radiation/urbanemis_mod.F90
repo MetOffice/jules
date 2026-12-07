@@ -15,7 +15,6 @@ USE matinv_mod,       ONLY: matinv
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1,         ONLY: jprb, jpim
 
 USE jules_print_mgr,  ONLY: jules_message, jules_print, PrNorm
 

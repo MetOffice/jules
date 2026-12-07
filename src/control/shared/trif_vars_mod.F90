@@ -573,8 +573,6 @@ SUBROUTINE trif_vars_alloc(land_pts,                                           &
                      l_triffid, l_phenol, trif_vars_data)
 
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -894,8 +892,6 @@ END SUBROUTINE trif_vars_alloc
 SUBROUTINE trif_vars_dealloc(trif_vars_data)
 
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -1057,8 +1053,6 @@ END SUBROUTINE trif_vars_dealloc
 SUBROUTINE trif_vars_assoc(trif_vars, trif_vars_data)
 
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -1224,8 +1218,6 @@ END SUBROUTINE trif_vars_assoc
 SUBROUTINE trif_vars_nullify(trif_vars)
 
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

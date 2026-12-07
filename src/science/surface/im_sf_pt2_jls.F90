@@ -49,7 +49,6 @@ USE jules_surface_mod, ONLY: ls, l_epot_corr
 USE jules_sea_seaice_mod, ONLY: l_use_dtstar_sea, beta_evap
 USE jules_science_fixes_mod, ONLY: l_dtcanfix
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 IMPLICIT NONE

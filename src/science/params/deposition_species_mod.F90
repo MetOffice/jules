@@ -141,7 +141,6 @@ CONTAINS
 SUBROUTINE deposition_species_alloc(ntype, ndry_dep_species, l_deposition)
 !-----------------------------------------------------------------------------
 
-USE parkind1,       ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

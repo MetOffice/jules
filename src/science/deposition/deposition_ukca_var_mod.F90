@@ -6,7 +6,6 @@
 
 MODULE deposition_ukca_var_mod
 
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE ereport_mod, ONLY: ereport

@@ -214,8 +214,6 @@ SUBROUTINE soil_ecosse_vars_alloc(land_pts,                                    &
                             soil_bgc_model,soil_model_ecosse,                  &
                             soil_ecosse_vars_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -341,8 +339,6 @@ END SUBROUTINE soil_ecosse_vars_alloc
 !===============================================================================
 SUBROUTINE soil_ecosse_vars_dealloc(soil_ecosse_vars_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -400,8 +396,6 @@ END SUBROUTINE soil_ecosse_vars_dealloc
 !===============================================================================
 SUBROUTINE soil_ecosse_vars_assoc(soil_ecosse_vars,soil_ecosse_vars_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -470,8 +464,6 @@ END SUBROUTINE soil_ecosse_vars_assoc
 !===============================================================================
 SUBROUTINE soil_ecosse_vars_nullify(soil_ecosse_vars)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

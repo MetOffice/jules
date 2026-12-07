@@ -94,7 +94,6 @@ SUBROUTINE can_drag_z0(points, surft_pts, surft_index,                         &
 USE jules_vegetation_mod, ONLY: l_rsl_scalar
 USE conversions_mod, ONLY: pi
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -215,7 +214,6 @@ USE theta_field_sizes, ONLY: t_i_length
 USE jules_surface_mod, ONLY: a,b,d,c_over_d
 USE jules_vegetation_mod, ONLY: l_rsl_scalar
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -427,7 +425,6 @@ USE planet_constants_mod, ONLY: vkman
 USE jules_surface_mod, ONLY: a,b,c,d,c_over_d
 USE jules_vegetation_mod, ONLY: l_rsl_scalar, stanton_leaf
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

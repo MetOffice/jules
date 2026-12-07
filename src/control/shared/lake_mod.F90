@@ -149,8 +149,6 @@ CONTAINS
 
 SUBROUTINE lake_alloc(land_pts, l_flake_model, lake_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -241,8 +239,6 @@ END SUBROUTINE lake_alloc
 !===============================================================================
 SUBROUTINE lake_dealloc(lake_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -294,8 +290,6 @@ END SUBROUTINE lake_dealloc
 !===============================================================================
 SUBROUTINE lake_assoc(lake_vars,lake_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -351,8 +345,6 @@ END SUBROUTINE lake_assoc
 !===============================================================================
 SUBROUTINE lake_nullify(lake_vars)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

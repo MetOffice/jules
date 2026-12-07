@@ -25,7 +25,6 @@ MODULE calc_avail_water_mod
 
 USE um_types, ONLY: real_jlslsm
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -203,7 +202,6 @@ REAL(KIND=real_jlslsm), INTENT(OUT) ::                                         &
 !------------------------------------------------------------------------------
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'CALC_AVAIL_SURFACE_WATER'
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 !------------------------------------------------------------------------------

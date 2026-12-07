@@ -37,7 +37,6 @@ USE conversions_mod,          ONLY: rsec_per_day
 
 USE phenol_mod,               ONLY: phenol
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -151,7 +150,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   dtime_phen
     ! The phenology timestep (yr).
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='VEG1'

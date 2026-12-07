@@ -56,7 +56,6 @@ USE deposition_initialisation_aerod_mod, ONLY:                                 &
 USE c_rmol,                  ONLY: rmol
 USE jules_surface_types_mod, ONLY: ntype, npft
 USE um_types,                ONLY: real_jlslsm
-USE parkind1,                ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE jules_print_mgr,         ONLY: jules_message, jules_print

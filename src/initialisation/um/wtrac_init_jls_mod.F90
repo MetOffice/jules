@@ -52,7 +52,6 @@ USE umPrintMgr,              ONLY: PrintStatus, PrStatus_Normal,               &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 IMPLICIT NONE
 
@@ -60,7 +59,6 @@ CHARACTER(LEN=*), PARAMETER  :: routinename='WTRAC_INIT_JLS'
 
 TYPE(wtrac_type), INTENT(IN) :: wtrac(n_wtrac)
 
-!DrHook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 INTEGER :: i_wt

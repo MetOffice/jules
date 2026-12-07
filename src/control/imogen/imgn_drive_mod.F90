@@ -141,7 +141,6 @@ USE imogen_time,       ONLY: nsdmax, mm, md
 USE imogen_run, ONLY: l_daily_metdata_climatol
 USE theta_field_sizes, ONLY: t_i_length, t_j_length
 
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -245,8 +244,6 @@ END SUBROUTINE imgn_drive_alloc
 !===============================================================================
 SUBROUTINE imgn_drive_dealloc(imgn_drive_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -304,8 +301,6 @@ END SUBROUTINE imgn_drive_dealloc
 !===============================================================================
 SUBROUTINE imgn_drive_assoc(imgn_drive, imgn_drive_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -366,8 +361,6 @@ END SUBROUTINE imgn_drive_assoc
 !===============================================================================
 SUBROUTINE imgn_drive_nullify(imgn_drive)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

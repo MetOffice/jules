@@ -79,7 +79,6 @@ SUBROUTINE alloc_work_vars_cbl(land_pts, nsurft, sm_levels, lsm_id, cable,     &
 !   Allocate the CABLE work data variables in the derived type structure
 
 !Common Non-science modules
-USE parkind1,                 ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE jules_print_mgr,          ONLY: jules_message, jules_print, PrNorm
@@ -173,7 +172,6 @@ SUBROUTINE dealloc_work_vars_cbl(work_data_cbl )
 !   Deallocate the CABLE work data variables in the derived type structure
 
 !Common Non-science modules
-USE parkind1,                 ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -210,8 +208,6 @@ SUBROUTINE assoc_work_vars_cbl(work_cbl, work_data_cbl )
 ! Description:
 !   Associate the CABLE work pointers in the derived type structure
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -247,8 +243,6 @@ SUBROUTINE nullify_assoc_work_vars_cbl(work_cbl)
 ! Description:
 !   Nullify the CABLE work pointers in the derived type structure
 
-  !No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

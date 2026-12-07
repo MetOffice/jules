@@ -22,7 +22,6 @@ USE water_constants_mod, ONLY: rho_water
 USE jules_soil_mod, ONLY:                                                      &
   zsmc ! Depth of layer for soil moisture diagnostic (m).
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

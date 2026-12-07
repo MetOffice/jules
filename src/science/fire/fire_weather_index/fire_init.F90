@@ -14,7 +14,6 @@ USE fire_mod,           ONLY: fire_cntl, l_fire_weather_index
 
 USE jules_soil_mod,     ONLY: zsmc !Depth of layer for soil moisture diag (m)
 
-USE parkind1,           ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

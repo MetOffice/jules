@@ -248,8 +248,6 @@ CONTAINS
 !===============================================================================
 SUBROUTINE fire_vars_alloc(land_pts,npft, fire_vars_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -412,8 +410,6 @@ END SUBROUTINE fire_vars_alloc
 !===============================================================================
 SUBROUTINE fire_vars_dealloc(fire_vars_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -507,8 +503,6 @@ END SUBROUTINE fire_vars_dealloc
 !===============================================================================
 SUBROUTINE fire_vars_assoc(fire_vars, fire_vars_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -602,8 +596,6 @@ END SUBROUTINE fire_vars_assoc
 !===============================================================================
 SUBROUTINE fire_vars_nullify(fire_vars)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

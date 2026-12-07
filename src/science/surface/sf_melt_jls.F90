@@ -41,7 +41,6 @@ USE jules_science_fixes_mod, ONLY: l_fix_snow_frac, l_fix_neg_snow
 USE water_constants_mod, ONLY:                                                 &
  lc, lf, rho_water, tm
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 IMPLICIT NONE

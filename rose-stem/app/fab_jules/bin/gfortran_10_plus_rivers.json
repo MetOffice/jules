@@ -153,7 +153,7 @@
             "/src/util/dictionary_mod.F90",
             "/src/util/shared/gridbox_mean_mod.F90",
             "/src/util/shared/metstats/metstats_mod.F90",
-            "/utils/drhook_dummy/",
+            "/utils/vernier_dummy/",
             "/src/initialisation/standalone/ancillaries/ancil_namelist_mod.F90",
             "/src/initialisation/standalone/ancillaries/init_ancillaries_coupling_mod.F90"
         ]

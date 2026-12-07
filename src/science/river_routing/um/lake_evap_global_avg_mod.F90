@@ -40,7 +40,6 @@ USE global_2d_sums_mod,  ONLY: global_2d_sums
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 IMPLICIT NONE
 

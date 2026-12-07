@@ -91,10 +91,8 @@ USE model_time_mod,               ONLY: timestep_len
 
 USE timestep_mod,                 ONLY: timestep
 
-!Dr Hook etc
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 USE errormessagelength_mod, ONLY: errormessagelength
 USE ereport_mod, ONLY: ereport
 

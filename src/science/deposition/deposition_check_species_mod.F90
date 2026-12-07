@@ -44,7 +44,6 @@ USE deposition_output_arrays_mod, ONLY: deposition_output_array_char,          &
 
 USE deposition_species_mod,  ONLY: dep_species_name
 
-USE parkind1,                ONLY: jprb, jpim
 
 USE jules_print_mgr,         ONLY: jules_print, jules_message
 

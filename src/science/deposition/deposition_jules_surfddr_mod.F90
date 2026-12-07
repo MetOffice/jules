@@ -92,7 +92,6 @@ USE deposition_ukca_h2dd_soil_mod, ONLY: deposition_ukca_h2dd_soil
 USE jules_print_mgr,         ONLY: jules_print, jules_message
 USE missing_data_mod,        ONLY: imdi
 USE c_rmol,                  ONLY: rmol       ! Universal gas constant
-USE parkind1,                ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE ereport_mod,             ONLY: ereport

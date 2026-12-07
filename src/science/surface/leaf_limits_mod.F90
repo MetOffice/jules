@@ -46,7 +46,6 @@ USE jules_vegetation_mod, ONLY:                                                &
     stomata_model
 
 USE ereport_mod, ONLY: ereport
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

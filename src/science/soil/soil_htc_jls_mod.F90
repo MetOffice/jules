@@ -41,7 +41,6 @@ USE jules_surface_mod,      ONLY: l_flake_model
 USE jules_surface_types_mod, ONLY: lake
 USE jules_irrig_mod,   ONLY: l_irrig_dmd
 
-USE parkind1,               ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

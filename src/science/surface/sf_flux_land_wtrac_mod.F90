@@ -60,7 +60,6 @@ USE jules_water_tracers_mod, ONLY: n_evap_srce, wtrac_lake_fixed_ratio,        &
                                     evap_srce_soil, evap_srce_lake,            &
                                     wtrac_calc_ratio_fn_jules
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -256,7 +255,6 @@ USE jules_print_mgr, ONLY: jules_message, jules_print, newline
 
 USE ereport_mod, ONLY: ereport
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

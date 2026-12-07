@@ -55,7 +55,6 @@ USE ereport_mod,             ONLY:                                             &
 
 USE c_rmol,                  ONLY: rmol       ! Universal gas constant
 USE um_types,                ONLY: real_jlslsm
-USE parkind1,                ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

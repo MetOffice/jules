@@ -27,7 +27,6 @@ USE jules_snow_mod, ONLY:                                                      &
   dzsnow
     ! Prescribed snow layer depths (m).
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

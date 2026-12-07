@@ -145,7 +145,6 @@ USE jules_vegetation_mod, ONLY: l_veg_compete, l_ht_compete,                   &
                                 l_trif_crop, frac_min, triffid_period,         &
                                 l_trif_biocrop
 
-USE parkind1, ONLY: jprb, jpim
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
@@ -527,7 +526,6 @@ INTEGER :: harvest_test
 LOGICAL :: harvest_switch(land_pts,npft)
     ! Switch to activate type 2 harvest
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='TRIFFID'

@@ -95,7 +95,6 @@ USE jules_surface_mod, ONLY:                                                   &
 ! imported scalar parameters
    iter,o2,cmass
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -1731,7 +1730,6 @@ USE jules_vegetation_mod, ONLY:                                                &
 
 USE pftparm, ONLY: fd, jv25_ratio, neff, vint, vsl
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -1945,7 +1943,6 @@ SUBROUTINE calc_electron_flux( land_pts, veg_pts, veg_index, i2, jmax, je )
 
 ! Calculate the electron flux for the Farquhar model.
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

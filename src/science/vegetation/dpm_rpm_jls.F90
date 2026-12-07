@@ -27,7 +27,6 @@ USE jules_surface_types_mod, ONLY: npft
 
 USE trif, ONLY: dpm_rpm_ratio
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -68,7 +67,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
 REAL(KIND=real_jlslsm) ::                                                      &
   dpm(land_pts)  ! Litter input to DPM (kg C/m2/360days).
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='DPM_RPM'

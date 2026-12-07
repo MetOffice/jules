@@ -104,10 +104,6 @@ USE cable_surface_types_mod,    ONLY: ICE_cable, lakes_cable
 
 USE jules_surface_types_mod,    ONLY: npft
 
-!Dr Hook
-USE parkind1,                 ONLY:                                            &
-  jprb, jpim
-
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -213,7 +209,6 @@ REAL(KIND=real_jlslsm) :: cosz_gb(land_pts)
 INTEGER :: i,j,l
 INTEGER :: errorstatus
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='SURF_COUPLE_RADIATION'

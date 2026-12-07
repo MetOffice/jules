@@ -9,7 +9,6 @@ SUBROUTINE n_leach(land_pts, asteps_since_triffid, dim_cslayer, timestep,      &
                    smcl_old_soilt, n_inorg_avail_pft, n_inorg_soilt_lyrs,      &
                    n_leach_gb_acc, n_leach_soilt)
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE jules_hydrology_mod, ONLY: l_top

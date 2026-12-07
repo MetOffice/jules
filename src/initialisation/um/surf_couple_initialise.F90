@@ -55,7 +55,6 @@ USE jules_soil_biogeochem_mod, ONLY: l_layeredC
 USE veg_param,                 ONLY: litc_norm
 
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

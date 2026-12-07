@@ -30,7 +30,6 @@ USE theta_field_sizes, ONLY: t_i_length
 
 USE jules_surface_mod, ONLY: a,b,d,c_over_d
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 IMPLICIT NONE

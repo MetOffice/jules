@@ -112,7 +112,6 @@ USE jules_sea_seaice_mod, ONLY: l_ctile, charnock,                             &
 USE jules_water_tracers_mod, ONLY: l_wtrac_jls
 USE sf_flux_ssi_wtrac_mod,   ONLY: sf_flux_ssi_wtrac
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

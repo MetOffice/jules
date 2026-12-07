@@ -72,7 +72,6 @@ USE UM_ParParams, ONLY: halo_type_no_halo
 USE Field_Types,  ONLY: fld_type_p
 USE scatter_field_mod, ONLY: scatter_field
 
-USE parkind1,     ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -98,7 +97,6 @@ INTEGER :: i,j   ! Loop counters
 
 CHARACTER(LEN=*), PARAMETER  :: RoutineName = 'UM_SCATTER_FIELD'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 IF (lprof_jules) CALL vernier_start(vnr_handle_1, ModuleName//':'//RoutineName)
@@ -131,7 +129,6 @@ USE atm_fields_mod, ONLY: ainfo
 USE theta_field_sizes, ONLY: t_i_length, t_j_length
 USE atm_land_sea_mask, ONLY: global_land_pts => atmos_number_of_landpts
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -170,7 +167,6 @@ INTEGER :: i,j,l  ! Indexing variables
 
 CHARACTER(LEN=*), PARAMETER  :: RoutineName = 'SCATTER_LAND_FIELD'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_2
 
 IF (lprof_jules) CALL vernier_start(vnr_handle_2, ModuleName//':'//RoutineName)
@@ -206,7 +202,6 @@ USE Field_Types,  ONLY: fld_type_p
 USE theta_field_sizes, ONLY: t_i_length, t_j_length
 USE atm_land_sea_mask, ONLY: global_land_pts => atmos_number_of_landpts
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -245,7 +240,6 @@ INTEGER :: i,j,l,gf  ! Indexing variables
 
 CHARACTER(LEN=*), PARAMETER  :: RoutineName = 'SCATTER_LAND2D_FIELD'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_3
 
 IF (lprof_jules) CALL vernier_start(vnr_handle_3, ModuleName//':'//RoutineName)
@@ -295,7 +289,6 @@ USE Field_Types,  ONLY: fld_type_p
 USE gather_field_mod, ONLY: gather_field
 USE theta_field_sizes, ONLY: t_i_length, t_j_length
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -319,7 +312,6 @@ INTEGER :: i  ! Loop counter
 
 CHARACTER(LEN=*), PARAMETER  :: RoutineName = 'UM_GATHER_FIELD'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_4
 
 IF (lprof_jules) CALL vernier_start(vnr_handle_4, ModuleName//':'//RoutineName)
@@ -351,7 +343,6 @@ USE atm_fields_mod, ONLY: ainfo
 USE atm_land_sea_mask, ONLY: global_land_pts => atmos_number_of_landpts
 USE theta_field_sizes, ONLY: t_i_length, t_j_length
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -391,7 +382,6 @@ INTEGER :: i,j,l  ! Indexing variables
 
 CHARACTER(LEN=*), PARAMETER  :: RoutineName = 'GATHER_LAND_FIELD'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_5
 
 IF (lprof_jules) CALL vernier_start(vnr_handle_5, ModuleName//':'//RoutineName)
@@ -435,7 +425,6 @@ USE Field_Types,  ONLY: fld_type_p
 USE theta_field_sizes, ONLY: t_i_length, t_j_length
 USE atm_land_sea_mask, ONLY: global_land_pts => atmos_number_of_landpts
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -474,7 +463,6 @@ INTEGER :: i,j,l,gf  ! Indexing variables
 
 CHARACTER(LEN=*), PARAMETER  :: RoutineName = 'GATHER_LAND2D_FIELD'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_6
 
 IF (lprof_jules) CALL vernier_start(vnr_handle_6, ModuleName//':'//RoutineName)

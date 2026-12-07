@@ -48,7 +48,6 @@ USE diagnostics_dep_mod, ONLY: diagnostics_dep
 USE jules_deposition_mod, ONLY: ndry_dep_species
 
 USE um_types, ONLY: real_jlslsm
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

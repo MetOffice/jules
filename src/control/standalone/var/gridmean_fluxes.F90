@@ -41,8 +41,6 @@ CONTAINS
 
 SUBROUTINE gridmean_fluxes_alloc(t_i_length,t_j_length)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

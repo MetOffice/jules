@@ -17,7 +17,7 @@
             ],
         "include": [
             "bin",
-            "utils/drhook_dummy",
+            "utils/vernier_dummy",
             "utils/netcdf_dummy",
             "utils/mpi_dummy"]},
 

@@ -33,7 +33,6 @@ USE jules_hydrology_mod,  ONLY: zw_max
 USE water_constants_mod,  ONLY: rho_water  !  density of pure water (kg/m3)
 USE jules_soil_mod,       ONLY: gamma_w, l_holdwater
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

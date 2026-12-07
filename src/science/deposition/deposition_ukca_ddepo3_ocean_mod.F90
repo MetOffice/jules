@@ -51,7 +51,6 @@ USE planet_constants_mod,    ONLY: vkman, rgas => r
 USE water_constants_mod,     ONLY: rhosea
 USE conversions_mod,         ONLY: pi
 USE um_types,                ONLY: real_jlslsm
-USE parkind1,                ONLY: jpim, jprb
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

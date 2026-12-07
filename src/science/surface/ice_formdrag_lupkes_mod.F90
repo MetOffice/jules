@@ -29,7 +29,6 @@ USE jules_sea_seaice_mod, ONLY:                                                &
 USE planet_constants_mod, ONLY: vkman
 USE jules_surface_mod, ONLY: i_modiscopt, on
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

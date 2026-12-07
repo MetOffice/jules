@@ -42,7 +42,6 @@ SUBROUTINE soil_hyd_wtrac (npnts, nshyd, soil_pts, i_wt, timestep, l_top,      &
 
 USE jules_water_tracers_mod, ONLY: wtrac_calc_ratio_fn_jules
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

@@ -30,7 +30,6 @@ USE missing_data_mod,        ONLY: rmdi, imdi
 USE ereport_mod,             ONLY: ereport
 USE jules_print_mgr,         ONLY: jules_print
 USE um_types,                ONLY: real_jlslsm
-USE parkind1,                ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

@@ -26,7 +26,6 @@ SUBROUTINE soilcarb_tracer_age(land_pts, trif_pts, trif_index, mix_s, resp_s,  &
 
 USE ancil_info, ONLY: dim_cslayer, dim_cs1
 USE jules_soil_mod, ONLY: dzsoil
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -116,7 +115,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
     ! layer thicknesses for this calculation
     ! will change when l_accumulate_soilc is added later
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='SOILCARB_TRACER_AGE'

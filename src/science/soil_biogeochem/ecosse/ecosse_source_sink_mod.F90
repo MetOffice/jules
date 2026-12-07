@@ -36,7 +36,6 @@ USE jules_soil_ecosse_mod, ONLY:                                               &
   ! imported scalars
   l_soil_N
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -175,7 +174,6 @@ INTEGER ::                                                                     &
   errorstatus
     ! Value used for error.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 !-----------------------------------------------------------------------------
@@ -327,7 +325,6 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName = 'REMOVE_PLANT_UPTAKE'
 
 INTEGER :: i,l      !  work
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_2
 
 !-----------------------------------------------------------------------------
@@ -461,7 +458,6 @@ REAL ::                                                                        &
   wt_no3
     ! Fraction of uptake that is from soil nitrate.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_3
 
 !-----------------------------------------------------------------------------
@@ -591,7 +587,6 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName = 'ADD_N_FIX'
 !-----------------------------------------------------------------------------
 INTEGER :: i, l  !  Indices.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_4
 
 !-----------------------------------------------------------------------------
@@ -662,7 +657,6 @@ INTEGER :: i, l  !  Indices.
 REAL ::                                                                        &
   amm_fac, nit_fac  ! Work.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_5
 
 !-----------------------------------------------------------------------------
@@ -741,7 +735,6 @@ INTEGER :: i,l   ! Work.
 REAL ::                                                                        &
   amm_fac, nit_fac  ! Work.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_6
 !-----------------------------------------------------------------------------
 !end of header
@@ -826,7 +819,6 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName = 'ADD_PLANT_INPUTS'
 !-----------------------------------------------------------------------------
 INTEGER :: i, j   ! work
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_7
 
 !-----------------------------------------------------------------------------

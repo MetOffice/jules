@@ -47,7 +47,6 @@ USE jules_water_tracers_mod, ONLY: n_evap_srce, evap_srce_snow,                &
                                    evap_srce_lake
 USE jules_vegetation_mod,    ONLY: can_model
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

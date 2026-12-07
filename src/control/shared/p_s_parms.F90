@@ -138,8 +138,6 @@ SUBROUTINE psparms_alloc(land_pts,t_i_length,t_j_length,                       &
                      soil_bgc_model,soil_model_ecosse,l_use_pft_psi,           &
                      psparms_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -240,8 +238,6 @@ END SUBROUTINE psparms_alloc
 !===============================================================================
 SUBROUTINE psparms_dealloc(psparms_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -292,8 +288,6 @@ END SUBROUTINE psparms_dealloc
 !==============================================================================
 SUBROUTINE psparms_assoc(psparms,psparms_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -351,8 +345,6 @@ END SUBROUTINE psparms_assoc
 
 SUBROUTINE psparms_nullify(psparms)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

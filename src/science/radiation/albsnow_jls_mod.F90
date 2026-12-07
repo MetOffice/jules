@@ -20,7 +20,6 @@ USE jules_surface_types_mod,  ONLY: ntype
 USE jules_snow_mod,           ONLY: r0, amax
 USE jules_surface_mod,        ONLY: l_aggregate
 
-USE parkind1,                 ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

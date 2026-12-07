@@ -63,7 +63,6 @@ USE pftparm,                  ONLY: a_ws, eta_sl, a_wl, b_wl
 USE umPrintMgr,               ONLY: umPrint, umMessage
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1,                 ONLY: jprb, jpim
 
 IMPLICIT NONE
 

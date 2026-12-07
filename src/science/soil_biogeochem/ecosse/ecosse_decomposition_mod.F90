@@ -24,7 +24,6 @@ MODULE ecosse_decomposition_mod
 !   Language: Fortran 90.
 !-----------------------------------------------------------------------------
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -254,7 +253,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   total_n_avail(land_pts,nz_soilc)
     ! Total N available for immobilisation (kg m-2).
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'CALC_SOIL_DECOMPOSITION'
@@ -608,7 +606,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   water_rate(land_pts,nlayer)
     ! Moisture rate modifier.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_2
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'RATE_MODIFIER_DECOMPOSITION'

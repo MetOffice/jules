@@ -52,7 +52,6 @@ USE jules_inferno_mod, ONLY: ccdpm_min, ccdpm_max,                             &
 USE dpm_rpm_mod, ONLY: dpm_rpm
 USE decay_mod, ONLY: decay
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -174,7 +173,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   cn(land_pts,dim_cslayer,5)
     ! C:N ratios of pools.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='SOILCARB'

@@ -48,7 +48,6 @@ USE conversions_mod, ONLY: pi
 USE planet_constants_mod, ONLY: g
 USE jules_science_fixes_mod, ONLY: l_fix_ustar_dust
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 IMPLICIT NONE

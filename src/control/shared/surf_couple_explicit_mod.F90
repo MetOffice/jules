@@ -179,8 +179,6 @@ USE jules_model_environment_mod, ONLY: lsm_id, jules, cable
 ! for testing lsm switch
 USE jules_print_mgr,             ONLY: jules_message, jules_print
 
-!Dr Hook
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -479,7 +477,6 @@ LOGICAL ::                                                                     &
 ! Having a parameter until then should hopefully help the compiler eliminate
 ! dead code
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='SURF_COUPLE_EXPLICIT'

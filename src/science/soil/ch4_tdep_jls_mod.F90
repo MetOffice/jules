@@ -25,7 +25,6 @@ USE water_constants_mod,  ONLY:                                                &
 USE jules_soil_biogeochem_mod, ONLY:                                           &
    const_ch4_cs, const_ch4_npp, const_ch4_resps
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

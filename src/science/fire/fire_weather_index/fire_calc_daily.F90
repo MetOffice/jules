@@ -21,7 +21,6 @@ USE nesterov,         ONLY: nesterov_calc
 USE metstats_mod,     ONLY: metstats_prog_struct
 USE fire_mod,         ONLY: fire_prog_struct, fire_diag_struct, fire_cntl
 
-USE parkind1,         ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -36,11 +35,6 @@ IMPLICIT NONE
 ! Conditionally calls the individual fire models, giving them input variables
 ! with the units they require.
 !
-! NOTE regarding logging via dr_hook
-! Logging for the individual fire models has been set up with the calls
-! to dr_hook straddling the CALLs in this subroutine. This helps preserve
-! the portability of these codes as they'll get used outside JULES/UM
-! The fire code as a whole is logged in fire_timestep (and metstats_timestep)
 !
 ! Code Owner: Please refer to ModuleLeaders.txt
 !

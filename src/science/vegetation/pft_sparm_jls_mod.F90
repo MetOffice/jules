@@ -28,7 +28,6 @@ USE jules_vegetation_mod, ONLY: l_vegdrag_pft, l_spec_veg_z0
 
 USE pftparm,  ONLY: dz0v_dh, z0v, catch0, dcatch_dlai
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

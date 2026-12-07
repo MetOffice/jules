@@ -27,7 +27,6 @@ USE planet_constants_mod, ONLY: repsilon, rv
 
 USE qsat_mod, ONLY: qsat_wat
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 IMPLICIT NONE

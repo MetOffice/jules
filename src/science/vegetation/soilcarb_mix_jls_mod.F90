@@ -21,7 +21,6 @@ USE ancil_info, ONLY: dim_cslayer, nsoilt
 USE conversions_mod, ONLY: zerodegc
 USE jules_soil_mod, ONLY: dzsoil, sm_levels
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -86,7 +85,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   acc_rates(4)
     ! Acceleration rates for quick pool spinup not here yet.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='SOILCARB_MIX'

@@ -118,7 +118,6 @@ SUBROUTINE diagnostics_hyd(                                                    &
 USE mask_compression, ONLY:  expand_from_mask
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 USE stash_array_mod, ONLY:                                                     &
     sf, si, stlist, stindex, len_stlist, stash_pseudo_levels,                  &

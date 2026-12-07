@@ -44,7 +44,6 @@ USE planet_constants_mod, ONLY:                                                &
   g
     !  Mean acceleration due to gravity at earth's surface (m s-2).
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

@@ -24,7 +24,6 @@ MODULE water_resources_control_mod
 !   This code is written to JULES coding standards v1.
 !------------------------------------------------------------------------------
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -94,7 +93,6 @@ REAL(KIND=real_jlslsm), ALLOCATABLE ::                                         &
     ! Water that is removed from the system during use, e.g. incorporated into
     ! manufactured goods (kg).
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CONTAINS
@@ -377,7 +375,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   supply_irrig(land_pts)
     ! Water supplied for irrigation (kg).
 
-! Dr Hook variables
 
 !------------------------------------------------------------------------------
 !end of header
@@ -663,7 +660,6 @@ INTEGER ::                                                                     &
   i
     ! Loop counter.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_2
 
 !------------------------------------------------------------------------------
@@ -756,7 +752,6 @@ REAL(KIND=real_jlslsm), INTENT(IN OUT) ::                                      &
 !------------------------------------------------------------------------------
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'ACCUMULATE_DEMAND'
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_3
 
 !------------------------------------------------------------------------------
@@ -829,7 +824,6 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName = 'ADD_CONVEYANCE_LOSS'
 INTEGER :: i
   !  Loop counter.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_4
 
 !------------------------------------------------------------------------------
@@ -912,7 +906,6 @@ INTEGER ::                                                                     &
   land_size_sw
     ! Size for surface water arrays.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_5
 
 !------------------------------------------------------------------------------
@@ -1136,7 +1129,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   rland_global(global_land_pts)
     ! Workspace for a field on global_land_pts.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_6
 
 !------------------------------------------------------------------------------
@@ -1244,7 +1236,6 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName = 'SCATTER_GLOBAL_WATER'
 !------------------------------------------------------------------------------
 INTEGER :: i  !  loop counter
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_7
 
 !------------------------------------------------------------------------------
@@ -1377,7 +1368,6 @@ INTEGER ::                                                                     &
   errorstatus
     ! Error value.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_8
 
 !------------------------------------------------------------------------------
@@ -1483,7 +1473,6 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName = 'REDIRECT_RETURN_FLOWS'
 INTEGER ::                                                                     &
   l ! Loop counter.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_9
 
 !------------------------------------------------------------------------------
@@ -1572,7 +1561,6 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName = 'CALC_NET_RIVER_ABSTRACTION'
 INTEGER ::                                                                     &
   l ! Loop counter.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_10
 
 !------------------------------------------------------------------------------

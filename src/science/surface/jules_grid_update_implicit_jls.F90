@@ -52,9 +52,6 @@ USE planet_constants_mod,     ONLY: cp
 USE atm_fields_bounds_mod,    ONLY:                                            &
   tdims, udims, vdims, pdims, udims_s, vdims_s
 
-USE parkind1,                 ONLY:                                            &
-  jprb, jpim
-
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

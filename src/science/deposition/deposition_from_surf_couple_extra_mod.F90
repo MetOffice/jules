@@ -50,7 +50,6 @@ USE jules_surface_types_mod, ONLY: ntype, npft
 ! Used for relative humidity calculation
 USE qsat_mod,                ONLY: qsat_wat_mix
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

@@ -85,7 +85,6 @@ USE descent, ONLY: gamma_eq, iter_eq
 
 USE ancil_info, ONLY: nsoilt
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -376,7 +375,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   mix_term(land_pts,dim_cslayer,4)
     ! Mixing term for calculating respiration correction (kgC/m^2/360days)
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='VEG2'

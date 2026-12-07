@@ -24,7 +24,6 @@ MODULE ecosse_utils_mod
 !   This code is written to JULES coding standards v1.
 !-----------------------------------------------------------------------------
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -131,7 +130,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   zOut(nzOut)
     ! Depths at which output values apply (m).
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 !-----------------------------------------------------------------------------
 !end of header
@@ -239,7 +237,6 @@ REAL(KIND=real_jlslsm) :: z1, z2
 REAL(KIND=real_jlslsm) :: sumVal(np)
    ! Accumulating sum of weighted values.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_2
 
 !-----------------------------------------------------------------------------
@@ -336,7 +333,6 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName = 'LINEAR_INTERP'
 INTEGER :: i, izIn, izOut, j, jz
    ! Loop counters/indices.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_3
 
 !-----------------------------------------------------------------------------
@@ -443,7 +439,6 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName = 'GET_RESIDUAL_N'
 !-----------------------------------------------------------------------------
 INTEGER :: i, j    ! Loop counters/indices.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_4
 
 !-----------------------------------------------------------------------------
@@ -564,7 +559,6 @@ INTEGER :: i, iz, l  ! Indices.
 
 REAL(KIND=real_jlslsm) :: dpool  ! Amount added to a pool (kg m-2).
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_5
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName = 'ADJUST_SOIL'

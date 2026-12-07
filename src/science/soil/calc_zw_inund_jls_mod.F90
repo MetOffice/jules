@@ -23,7 +23,6 @@ SUBROUTINE calc_zw_inund(npnts, nshyd, soil_pts, soil_index, zdepth,           &
 
 USE jules_hydrology_mod,  ONLY: zw_max
 
-USE parkind1,             ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

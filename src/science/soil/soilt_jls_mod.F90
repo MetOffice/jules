@@ -20,7 +20,6 @@ SUBROUTINE soilt(npnts, nshyd, soil_pts, soil_index, dz, tsoil, tsoil_d )
 USE jules_soil_mod, ONLY:                                                      &
   zst  ! Depth of layer for soil moisture diagnostic (m).
 
-USE parkind1,       ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

@@ -28,7 +28,6 @@ USE jules_soil_biogeochem_mod, ONLY:                                           &
   l_ch4_interactive, tau_ch4, l_layeredC,                                      &
   const_ch4_cs, const_ch4_npp, const_ch4_resps, ch4_cpow
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

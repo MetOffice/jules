@@ -34,7 +34,6 @@ USE jules_surface_types_mod, ONLY:                                             &
 USE trif, ONLY: crop, g_area, ag_expand
 USE jules_vegetation_mod, ONLY: frac_min, frac_seed, l_ag_expand
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -137,7 +136,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   g_dist(land_pts,npft)
     ! Area disturbance.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='LOTKA_NOEQ_SUBSET'

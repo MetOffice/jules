@@ -12,7 +12,6 @@ SUBROUTINE bedrock (npnts,soil_pts,dzsoil,timestep,soil_index,                 &
 USE jules_soil_mod,   ONLY: ns_deep, hcapdeep, hcondeep, dzdeep
 USE conversions_mod,  ONLY: zerodegc
 
-USE parkind1,       ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

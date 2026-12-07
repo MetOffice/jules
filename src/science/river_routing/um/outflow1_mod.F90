@@ -40,7 +40,6 @@ SUBROUTINE outflow1(sto, drunin, rc, dt                                        &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 USE Field_Types, ONLY: fld_type_r
 
 IMPLICIT NONE

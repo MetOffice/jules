@@ -33,7 +33,6 @@ USE jules_vegetation_mod, ONLY: l_trait_phys,l_nitrogen,l_trif_crop
 USE jules_surface_mod, ONLY: cmass
 USE CN_utils_mod, ONLY: calc_n_comps_triffid
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -173,7 +172,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   n_veg_old(land_pts)
     ! Vegetation N content (kg n/m2).
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='PLANT_GROWTH_N'

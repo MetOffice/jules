@@ -31,7 +31,6 @@ USE um_types, ONLY: real_jlslsm
 USE jules_radiation_mod,      ONLY:                                            &
   l_partition_albsoil, ratio_albsoil, swdn_frac_albsoil, l_hapke_soil
 
-USE parkind1,                 ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

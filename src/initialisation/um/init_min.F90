@@ -17,7 +17,6 @@ SUBROUTINE init_min(land_pts,frac,cs)
 USE jules_surface_types_mod, ONLY: ntype, npft, soil
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 USE jules_soil_mod, ONLY: cs_min
 USE jules_vegetation_mod, ONLY: frac_min
 USE um_types, ONLY: real_jlslsm

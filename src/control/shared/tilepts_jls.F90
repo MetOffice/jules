@@ -20,7 +20,6 @@ USE jules_surface_mod, ONLY: all_tiles, l_elev_land_ice
 
 USE jules_surface_types_mod, ONLY: ntype, ice, elev_ice, elev_rock
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE um_types, ONLY: real_jlslsm

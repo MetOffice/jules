@@ -45,7 +45,6 @@ USE riv_rout_mod_1A, ONLY: riv_rout_1a
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 IMPLICIT NONE
 

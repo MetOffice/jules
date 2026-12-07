@@ -25,7 +25,6 @@ SUBROUTINE gauss (nlevs, npnts, soil_pts, use_lims, soil_index, a, b, c, d,    &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 USE um_types, ONLY: real_jlslsm
 

@@ -57,7 +57,6 @@ SUBROUTINE wtrac_alloc_extra(land_pts, nsurft, n_wtrac_jls, wtrac_ex)
 
 USE jules_water_tracers_mod, ONLY: l_wtrac_jls
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -120,7 +119,6 @@ SUBROUTINE wtrac_dealloc_extra(wtrac_ex)
 !  Deallocate working arrays used by water tracers in surf_couple_extra
 !
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

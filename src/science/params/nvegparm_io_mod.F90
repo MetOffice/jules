@@ -65,7 +65,6 @@ USE check_iostat_mod, ONLY: check_iostat
 USE UM_parcore,       ONLY: mype
 USE errormessagelength_mod, ONLY: errormessagelength
 
-USE parkind1,         ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -161,8 +160,6 @@ END SUBROUTINE read_nml_jules_nvegparm
 
 SUBROUTINE init_nvegparm_allocated()
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

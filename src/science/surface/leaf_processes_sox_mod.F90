@@ -59,7 +59,6 @@ USE ccarbon, ONLY: m_air, m_water
 USE jules_vegetation_mod, ONLY: l_o3_damage
 
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -554,7 +553,6 @@ SUBROUTINE w_rates_ci (land_field, veg_pts, veg_index, clos_pts, open_pts,     &
 USE pftparm, ONLY: alpha, c3
 USE jules_surface_mod, ONLY: fwe_c3, fwe_c4
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -664,7 +662,6 @@ SUBROUTINE colim (land_field,veg_pts,veg_index, clos_pts, open_pts,            &
 
 USE jules_surface_mod, ONLY: beta1,beta2
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

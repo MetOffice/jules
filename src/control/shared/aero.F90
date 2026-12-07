@@ -84,8 +84,6 @@ CONTAINS
 SUBROUTINE aero_alloc(land_pts,t_i_length,t_j_length,                          &
                       nsurft,ndiv, aero_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -137,8 +135,6 @@ END SUBROUTINE aero_alloc
 !===============================================================================
 SUBROUTINE aero_dealloc(aero_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -178,8 +174,6 @@ END SUBROUTINE aero_dealloc
 !===============================================================================
 SUBROUTINE aero_assoc(aero,aero_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -223,8 +217,6 @@ END SUBROUTINE aero_assoc
 !===============================================================================
 SUBROUTINE aero_nullify(aero)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

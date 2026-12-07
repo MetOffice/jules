@@ -51,7 +51,6 @@ USE jules_surface_mod, ONLY: on
 
 USE sf_diags_mod, ONLY: strnewsfdiag
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

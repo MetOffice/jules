@@ -42,7 +42,6 @@ SUBROUTINE diagnostics_riv(                                                    &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 USE stash_array_mod, ONLY: sf, si, si_last
 USE copydiag_mod, ONLY: copydiag

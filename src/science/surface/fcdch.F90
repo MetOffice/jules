@@ -60,7 +60,6 @@ USE jules_sea_seaice_mod, ONLY:                                                &
 USE can_drag_mod, ONLY:                                                        &
   can_drag_z0, can_drag_phi_m_h, can_drag_phi_m_h_vol
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

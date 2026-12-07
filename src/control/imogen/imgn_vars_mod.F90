@@ -114,7 +114,6 @@ SUBROUTINE imgn_vars_alloc(land_pts, imgn_vars_data)
 
 USE imogen_constants, ONLY: n_olevs, nfarray
 
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -177,8 +176,6 @@ END SUBROUTINE imgn_vars_alloc
 !===============================================================================
 SUBROUTINE imgn_vars_dealloc(imgn_vars_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -219,8 +216,6 @@ END SUBROUTINE imgn_vars_dealloc
 !===============================================================================
 SUBROUTINE imgn_vars_assoc(imgn_vars, imgn_vars_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -264,8 +259,6 @@ END SUBROUTINE imgn_vars_assoc
 !===============================================================================
 SUBROUTINE imgn_vars_nullify(imgn_vars)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

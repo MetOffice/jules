@@ -210,7 +210,6 @@ SUBROUTINE read_nml_jules_pftparm (unitnumber)
 USE setup_namelist, ONLY: setup_nml_type
 USE check_iostat_mod, ONLY:  check_iostat
 USE UM_parcore,       ONLY:  mype
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE errormessagelength_mod, ONLY: errormessagelength
@@ -603,8 +602,6 @@ END SUBROUTINE read_nml_jules_pftparm
 
 SUBROUTINE init_pftparm_allocated()
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

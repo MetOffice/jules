@@ -130,7 +130,6 @@ USE aero, ONLY:                                                                &
 USE jules_model_environment_mod, ONLY:                                         &
   lsm_id, jules, cable
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -390,7 +389,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
 ! Local variables
 !-----------------------------------------------------------------------------
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='SURF_COUPLE_IMPLICIT'

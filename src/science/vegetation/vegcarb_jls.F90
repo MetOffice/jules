@@ -42,7 +42,6 @@ USE jules_surface_types_mod, ONLY: npft
 
 USE CN_utils_mod, ONLY: calc_n_comps_triffid
 USE plant_growth_n_mod, ONLY: plant_growth_n
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -185,7 +184,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   dphen(land_pts)
     ! Change in Phen due to phenology since last TRIFFID call.
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='VEGCARB'

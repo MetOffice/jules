@@ -35,7 +35,6 @@ USE chemistry_constants_mod, ONLY: mfp_ref, tref_mfp, pref_mfp
 USE conversions_mod, ONLY: zerodegc
 USE planet_constants_mod, ONLY: g
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE um_types, ONLY: real_jlslsm

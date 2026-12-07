@@ -137,8 +137,6 @@ CONTAINS
 
 SUBROUTINE trifctl_alloc(land_pts,npft,dim_cslayer,dim_cs1,nsoilt, trifctl_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -228,8 +226,6 @@ END SUBROUTINE trifctl_alloc
 !===============================================================================
 SUBROUTINE trifctl_dealloc(trifctl_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -288,8 +284,6 @@ END SUBROUTINE trifctl_dealloc
 !===============================================================================
 SUBROUTINE trifctl_assoc(trifctl,trifctl_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -352,8 +346,6 @@ END SUBROUTINE trifctl_assoc
 !===============================================================================
 SUBROUTINE trifctl_nullify(trifctl)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

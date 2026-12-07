@@ -82,8 +82,6 @@ CONTAINS
 
 SUBROUTINE cropparm_alloc(ncpft,l_crop)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

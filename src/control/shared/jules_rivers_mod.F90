@@ -715,8 +715,6 @@ CONTAINS
 
 SUBROUTINE jules_rivers_alloc(land_pts, t_i_length, t_j_length, rivers_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -1337,7 +1335,6 @@ SUBROUTINE read_nml_jules_rivers(unit_in)
 USE setup_namelist,   ONLY: setup_nml_type
 USE check_iostat_mod, ONLY: check_iostat
 USE UM_parcore,       ONLY: mype
-USE parkind1,         ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE errormessagelength_mod, ONLY: errormessagelength
@@ -1466,8 +1463,6 @@ END SUBROUTINE read_nml_jules_rivers
 SUBROUTINE rivers_dealloc(rivers_data)
 
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -1535,8 +1530,6 @@ END SUBROUTINE rivers_dealloc
 SUBROUTINE rivers_assoc(rivers, rivers_data)
 
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -1608,8 +1601,6 @@ END SUBROUTINE rivers_assoc
 SUBROUTINE rivers_nullify(rivers)
 
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

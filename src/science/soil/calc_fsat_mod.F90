@@ -20,7 +20,6 @@ SUBROUTINE calc_fsat( npnts, soil_pts, l_gamtot, soil_index,                   &
 USE c_topog,              ONLY: dti, sigma_logk
 USE jules_hydrology_mod,  ONLY: ti_wetl
 
-USE parkind1,             ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

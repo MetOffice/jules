@@ -33,7 +33,6 @@ SUBROUTINE setcoef(nx, ny, rlen, rvel, ratmed, rc, jmax)
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 IMPLICIT NONE
 !
 !     calculate coefficient 'c' in the routing model

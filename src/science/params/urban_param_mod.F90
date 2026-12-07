@@ -127,8 +127,6 @@ CONTAINS
 SUBROUTINE urban_param_alloc(land_pts,                                         &
                        l_urban2t, l_moruses, urban_param_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -187,8 +185,6 @@ END SUBROUTINE urban_param_alloc
 !===============================================================================
 SUBROUTINE urban_param_dealloc(urban_param_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -223,8 +219,6 @@ END SUBROUTINE urban_param_dealloc
 !===============================================================================
 SUBROUTINE urban_param_assoc(urban_param, urban_param_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -262,8 +256,6 @@ END SUBROUTINE urban_param_assoc
 !===============================================================================
 SUBROUTINE urban_param_nullify(urban_param)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

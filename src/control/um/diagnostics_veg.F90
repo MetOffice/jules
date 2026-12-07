@@ -47,7 +47,6 @@ USE stash_array_mod, ONLY:                                                     &
     num_stash_pseudo, stash_levels, num_stash_levels, si_last
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 USE missing_data_mod, ONLY: rmdi
 
 USE jules_vegetation_mod, ONLY: triffid_period

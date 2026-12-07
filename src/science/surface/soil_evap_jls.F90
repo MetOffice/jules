@@ -29,7 +29,6 @@ SUBROUTINE soil_evap (npnts,nshyd,surft_pts,surft_index,                       &
 USE jules_irrig_mod, ONLY: l_irrig_dmd, l_soil_evap_irrig_separate
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 IMPLICIT NONE
 
 INTEGER, INTENT(IN) ::                                                         &

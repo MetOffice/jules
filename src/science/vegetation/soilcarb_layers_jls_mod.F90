@@ -53,7 +53,6 @@ USE soilcarb_mix_mod, ONLY: soilcarb_mix
 USE dpm_rpm_mod, ONLY: dpm_rpm
 USE decay_mod, ONLY: decay
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -213,7 +212,6 @@ REAL(KIND=real_jlslsm) ::                                                      &
   burnt_carbon_layer_rpm(land_pts, dim_cslayer)
    ! RPM burnt carbon in each soil layer due to fire (kg m-2 per 360days)
 
-! Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 CHARACTER(LEN=*), PARAMETER :: RoutineName='SOILCARB_LAYERS'

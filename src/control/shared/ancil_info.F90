@@ -230,8 +230,6 @@ SUBROUTINE ancil_info_alloc(land_pts,t_i_length,t_j_length,                    &
                       nice,nsoilt,ntype,                                       &
                       ainfo_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -325,8 +323,6 @@ END SUBROUTINE ancil_info_alloc
 !===============================================================================
 SUBROUTINE ancil_info_dealloc(ainfo_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -385,8 +381,6 @@ END SUBROUTINE ancil_info_dealloc
 !==============================================================================
 SUBROUTINE ancil_info_assoc(ainfo,ainfo_data)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -452,8 +446,6 @@ END SUBROUTINE ancil_info_assoc
 
 SUBROUTINE ancil_info_nullify(ainfo)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

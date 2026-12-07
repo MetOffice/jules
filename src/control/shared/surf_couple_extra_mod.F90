@@ -279,7 +279,6 @@ USE theta_field_sizes,        ONLY: t_i_length, t_j_length
 #endif
 
 !Technical modules
-USE parkind1,                    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE ereport_mod,                 ONLY: ereport
@@ -506,7 +505,6 @@ REAL(KIND=real_jlslsm), ALLOCATABLE ::                                         &
 INTEGER                      :: errorstatus
 CHARACTER(LEN=*), PARAMETER  :: RoutineName = 'SURF_COUPLE_EXTRA'
 
-!Dr Hook variables
 INTEGER(KIND=vik) :: vnr_handle_1
 
 !===============================================================================

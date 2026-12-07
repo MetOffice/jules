@@ -254,7 +254,6 @@ USE nlsizes_namelist_mod, ONLY: ntiles
 USE stash_array_mod, ONLY: sf
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 IMPLICIT NONE
 
@@ -626,7 +625,6 @@ USE nlsizes_namelist_mod, ONLY: ntiles
 USE stash_array_mod, ONLY: sf
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 IMPLICIT NONE
 

@@ -85,7 +85,6 @@ SUBROUTINE progs_cbl_vars_alloc(land_pts, nsurft, sm_levels, lsm_id, cable,    &
 !   Allocate the CABLE prognostic data variables in the derived type structure
 
 !Common Non-science modules
-USE parkind1,                 ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE jules_print_mgr,          ONLY: jules_message, jules_print, PrNorm
@@ -247,7 +246,6 @@ SUBROUTINE progs_cbl_vars_dealloc(progs_cbl_vars_data )
 !   Deallocate the CABLE prognostic data variables in the derived type structure
 
   !Common Non-science modules
-USE parkind1,                 ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -291,8 +289,6 @@ SUBROUTINE progs_cbl_vars_assoc(progs_cbl_vars, progs_cbl_vars_data )
 ! Description:
 !   Associate the CABLE prognostic pointers in the derived type structure
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -339,8 +335,6 @@ SUBROUTINE progs_cbl_vars_nullify(progs_cbl_vars)
 ! Description:
 !   Nullify the CABLE prognostic pointers in the derived type structure
 
-  !No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

@@ -65,7 +65,6 @@ USE jules_water_tracers_mod, ONLY: evap_srce_snow, evap_srce_cano,             &
 USE jules_surface_mod,       ONLY: l_flake_model
 USE jules_surface_types_mod, ONLY: lake
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

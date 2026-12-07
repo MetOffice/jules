@@ -21,7 +21,6 @@ USE jules_vegetation_mod, ONLY: n_day_photo_acclim
 
 USE qsat_mod, ONLY: qsat_wat
 
-USE parkind1,           ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

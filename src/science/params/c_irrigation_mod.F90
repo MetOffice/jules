@@ -29,8 +29,6 @@ CONTAINS
 
 SUBROUTINE c_irrigation_alloc(ntype)
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE missing_data_mod, ONLY: imdi

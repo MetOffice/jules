@@ -180,8 +180,6 @@ SUBROUTINE params_io_assoc_cbl(pars_io, pars_io_data)
 ! Description:
 !   Associate veg. and soil parameters pointer types
 
-  !No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -190,7 +188,6 @@ IMPLICIT NONE
 !Arguments
 TYPE(params_io_type), INTENT(IN OUT)              :: pars_io
 TYPE(params_io_data_type), INTENT(IN OUT), TARGET :: pars_io_data
-!local:needed by dr_hook
 INTEGER(KIND=vik) :: vnr_handle_1
 CHARACTER(LEN=*), PARAMETER :: RoutineName='PARAMS_IO_ASSOC_CBL'
 !End of header
@@ -266,8 +263,6 @@ SUBROUTINE params_io_nullify_cbl(pars_io)
 ! Description:
 !   Nullify veg. and soil parameters pointer types
 
-!No USE statements other than Dr Hook
-USE parkind1,    ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 
@@ -275,7 +270,6 @@ IMPLICIT NONE
 
 !Arguments
 TYPE(params_io_type), INTENT(IN OUT) :: pars_io
-!local:needed by dr_hook
 INTEGER(KIND=vik) :: vnr_handle_2
 CHARACTER(LEN=*), PARAMETER :: RoutineName='PARAMS_IO_NULLIFY_CBL'
 !End of header

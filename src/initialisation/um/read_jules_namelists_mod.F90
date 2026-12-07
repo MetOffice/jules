@@ -35,7 +35,6 @@ USE umPrintMgr     ,  ONLY:                                                    &
 USE UM_ParCore,       ONLY:                                                    &
   mype
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 

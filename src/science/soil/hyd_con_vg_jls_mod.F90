@@ -18,7 +18,6 @@ SUBROUTINE hyd_con_vg(npnts, soil_pts, soil_index, b, ks, thetak, k, dk_dthk)
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 
 USE um_types, ONLY: real_jlslsm
 

@@ -37,7 +37,6 @@ SUBROUTINE riv_rout_1a(global_row_length, global_rows,                         &
 
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
-USE parkind1, ONLY: jprb, jpim
 USE conversions_mod, ONLY: rsec_per_day
 USE riv_directions, ONLY: open_sea_dirs, river_outflow_dir,                    &
      inland_outflow_dir

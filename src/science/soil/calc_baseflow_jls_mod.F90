@@ -24,7 +24,6 @@ SUBROUTINE calc_baseflow( npnts, nshyd, soil_pts, soil_index,                  &
 
 USE jules_hydrology_mod, ONLY: ti_max, zw_max
 
-USE parkind1, ONLY: jprb, jpim
 USE vernier_mod, ONLY: vernier_start, vernier_stop, vik
 USE vernier_timing_mod, ONLY: lprof_jules
 USE jules_print_mgr, ONLY:                                                     &
