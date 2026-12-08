@@ -286,10 +286,7 @@ NAMELIST  / jules_soil_biogeochem/                                             &
     q10_ch4_npp, q10_ch4_resps, tau_ch4, ch4_cpow, k2_ch4, kd_ch4, rho_ch4,    &
     q10_mic_ch4, cue_ch4, mu_ch4, alpha_ch4, frz_ch4, ev_ch4, q10_ev_ch4,      &
     l_label_frac_cs, z_burn_max, l_bgc_heat, heat_of_respiration,              &
-    fsthsat_cs_decomp_opt1,                                                     &
-! Phosphorus parameters
-    bio_hum_CP, l_cp_r, w_cp_r, r_cp_r, ps_in_max, ps_or_max, npr_soil,       &
-    a_root, fpl, k_org_sorp, k_org_desorp, k_in_sorp, k_in_desorp, sorp_pl
+    fsthsat_cs_decomp_opt1
 
 CHARACTER(LEN=*), PARAMETER, PRIVATE ::                                        &
   ModuleName = 'JULES_SOIL_BIOGEOCHEM_MOD'
@@ -718,21 +715,6 @@ IF ( soil_bgc_model == soil_model_ecosse ) THEN
                 "ECOSSE soil model not allowed with UM." )
 END IF
 #endif
-
-! Initialize C:P ratio parameters if they haven't been set via namelist.
-! These are based on literature values documented in CN_utils_mod.F90
-! Leaf P: 0.5 g/kg, C: 491 mg/g → C:P = 982
-! Wood P: 0.06 g/kg, C: 440 mg/g → C:P = 7333.33
-! Root P: 0.4 g/kg, C: 450 mg/g → C:P = 1125
-IF ( ABS( l_cp_r(1) - rmdi ) < EPSILON(1.0) ) THEN
-  l_cp_r(:) = 982.0_real_jlslsm
-END IF
-IF ( ABS( w_cp_r(1) - rmdi ) < EPSILON(1.0) ) THEN
-  w_cp_r(:) = 7333.33_real_jlslsm
-END IF
-IF ( ABS( r_cp_r(1) - rmdi ) < EPSILON(1.0) ) THEN
-  r_cp_r(:) = 1125.0_real_jlslsm
-END IF
 
 END SUBROUTINE check_jules_soil_biogeochem
 #endif
