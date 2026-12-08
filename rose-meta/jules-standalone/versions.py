@@ -59,12 +59,12 @@ class vn83_txxxx(MacroUpgrade):
         # Add settings
         return config, self.reports
 
-class vn82_t169(MacroUpgrade):
+class vn83_t169(MacroUpgrade):
 
     """Upgrade macro from JULES by Katie Blackford"""
 
-    BEFORE_TAG = "vn8.2_t167"
-    AFTER_TAG = "vn8.2_t169"
+    BEFORE_TAG = "vn8.3"
+    AFTER_TAG = "vn8.3_t169"
 
     def upgrade(self, config, meta_config=None):
         """Upgrade a JULES runtime app configuration."""
