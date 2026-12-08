@@ -17,7 +17,11 @@
     [[METO_EX1A_CCE_BUILD]]
         inherit = None, METO_EX1A_CCE_ENV, METO_EX1A_QUEUE, BUILD
         [[[directives]]]
-            -l select=1:ncpus=8:mem=4G
+{% if METO_CRAYHOST %}
+            -l select=1:ncpus=8:mem=4G:crayhost={{METO_CRAYHOST}}
+{% else %}
+            -l select=1:ncpus=8:mem=4G:
+{% endif %}
         [[[environment]]]
             ROSE_TASK_N_JOBS = 8
             JULES_PLATFORM = meto-ex1a-cce
@@ -25,7 +29,11 @@
     [[METO_EX1A_CCE_BUILD_RIVERS-ONLY]]
         inherit = None, METO_EX1A_CCE_ENV, METO_EX1A_QUEUE, BUILD_RIVER
         [[[directives]]]
+{% if METO_CRAYHOST %}
+            -l select=1:ncpus=8:mem=4G:crayhost={{METO_CRAYHOST}}
+{% else %}
             -l select=1:ncpus=8:mem=4G
+{% endif %}
         [[[environment]]]
             ROSE_TASK_N_JOBS = 8
             JULES_PLATFORM = meto-ex1a-cce

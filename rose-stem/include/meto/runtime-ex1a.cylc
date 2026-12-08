@@ -18,6 +18,9 @@
         [[[directives]]]
             -q = shared
             -l ncpus=1
+{% if METO_CRAYHOST %}
+            -l crayhost={{METO_CRAYHOST}}
+{% endif %}
 
     [[extract_source_ex1a]]
         inherit = SOURCE_SYNC
@@ -77,19 +80,31 @@
     [[METO_EX1A_CORES_1]]
         inherit = METO_EX1A_QUEUE
         [[[directives]]]
+{% if METO_CRAYHOST %}
+            -l select=1:ncpus=1:mem=2G:crayhost={{METO_CRAYHOST}}
+{% else %}
             -l select=1:ncpus=1:mem=2G
+{% endif %}
 
 # 8 physical cores == 1 Milan chiplet
     [[METO_EX1A_CORES_8]]
         inherit = METO_EX1A_QUEUE
         [[[directives]]]
+{% if METO_CRAYHOST %}
+            -l select=1:ncpus=8:mem=16G:crayhost={{METO_CRAYHOST}}
+{% else %}
             -l select=1:ncpus=8:mem=16G
+{% endif %}
 
 # 32 physical cores == 4 Milan chiplets
     [[METO_EX1A_CORES_32]]
         inherit = METO_EX1A_QUEUE
         [[[directives]]]
+{% if METO_CRAYHOST %}
+            -l select=1:ncpus=32:mem=64G:crayhost={{METO_CRAYHOST}}
+{% else %}
             -l select=1:ncpus=32:mem=64G
+{% endif %}
 
     [[METO_EX1A_OMPTHREADS_1]]
         [[[environment]]]

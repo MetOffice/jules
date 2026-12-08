@@ -10,7 +10,11 @@
     [[METO_EX1A_GFORTRAN_BUILD]]
         inherit = None, METO_EX1A_GFORTRAN_ENV, METO_EX1A_QUEUE, BUILD
         [[[directives]]]
+{% if METO_CRAYHOST %}
+            -l select=1:ncpus=8:mem=2G:crayhost={{METO_CRAYHOST}}
+{% else %}
             -l select=1:ncpus=8:mem=2G
+{% endif %}
         [[[environment]]]
             ROSE_TASK_N_JOBS = 8
             JULES_PLATFORM = meto-ex1a-gfortran

@@ -3,12 +3,25 @@
 ###############################################################################
 
 {# Determine EX Host #}
+{% set METO_CRAYHOST="" %}
 {% if USE_EXZ is defined and USE_EXZ %}
   {% set METO_HOST_EX = "exz" %}
 {% elif USE_EXAB is defined and USE_EXAB %}
   {% set METO_HOST_EX = "exab" %}
 {% elif USE_EXCD is defined and USE_EXCD %}
   {% set METO_HOST_EX = "excd" %}
+{% elif USE_EXA is defined and USE_EXA %}
+  {% set METO_HOST_EX = "exab" %}
+  {% set METO_CRAYHOST = "exa" %}
+{% elif USE_EXB is defined and USE_EXB %}
+  {% set METO_HOST_EX = "exab" %}
+  {% set METO_CRAYHOST = "exb" %}
+{% elif USE_EXC is defined and USE_EXC %}
+  {% set METO_HOST_EX = "excd" %}
+  {% set METO_CRAYHOST = "exc" %}
+{% elif USE_EXD is defined and USE_EXD %}
+  {% set METO_HOST_EX = "excd" %}
+  {% set METO_CRAYHOST = "exd" %}
 {% else %}
     {# randomly choose either ab or cd #}
     {% from "random" import randint %}
