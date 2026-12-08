@@ -489,7 +489,7 @@ DO l = 1, land_pts
   st_real = psparms%stype_soilt(l,1,1)
   st_int = INT(st_real)
   !!! GL CNP_PHOS This should be a warning but doing it to check everything else
-  IF (st_int < 1) THEN 
+  IF (st_int < 1) THEN
     st_int = 1
   END IF
 END DO

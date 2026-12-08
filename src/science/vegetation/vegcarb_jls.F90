@@ -234,7 +234,7 @@ DO t = 1,trif_pts
   ! leaf N after phenology
   CALL calc_n_comps_triffid(l, n, phen(l), lai(l), leaf(l), wood(l), root(l),  &
                             n_leaf, n_root, n_stem,                            &
-                            p_leaf, p_root, p_stem,                           &
+                            p_leaf, p_root, p_stem,                            &
                             dvi_cpft)
 
   root_cn  = root(l) / n_root

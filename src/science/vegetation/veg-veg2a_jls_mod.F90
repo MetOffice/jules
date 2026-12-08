@@ -751,7 +751,9 @@ IF (l_triffid .AND.                                                            &
                   !p_s_parms
                   sthu_soilt,                                                  &
                   ! soil_ecosse_vars_mod
-                  n_soil_pool_soilt, dim_soil_n_pool)
+                  n_soil_pool_soilt, dim_soil_n_pool,                          &
+                  trif_vars%p_leaf_trif_pft, trif_vars%p_root_trif_pft,        &
+                  trif_vars%p_stem_trif_pft)
   END DO
 
   !---------------------------------------------------------------------------

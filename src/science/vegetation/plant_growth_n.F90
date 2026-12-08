@@ -257,7 +257,7 @@ DO t = 1,trif_pts
   ELSE
     lai_pot = (leaf(l) + dleaf_pot) / sigl(n)
   END IF
-  CALL calc_n_comps_triffid(l, n,phen(l), lai_pot, leaf(l), wood(l) + dwood_pot,&
+  CALL calc_n_comps_triffid(l, n,phen(l), lai_pot, leaf(l), wood(l) + dwood_pot, &
                             root(l) + droot_pot, n_leaf_pot, n_root_pot,       &
                             n_stem_pot, p_leaf_pot, p_root_pot, p_stem_pot,    &
                             dvi_cpft)
@@ -329,9 +329,9 @@ DO t = 1,trif_pts
       droot(l) = dleaf(l)
 
       ! Calculate the nitrogen required to satisfy the demand in new growth.
-      CALL calc_n_comps_triffid(l, n, phen(l), lai_pot, leaf(l), wood(l) + dwood(l),&
+      CALL calc_n_comps_triffid(l, n, phen(l), lai_pot, leaf(l), wood(l) + dwood(l), &
                                 root(l) + droot(l), n_leaf_pot,                &
-                                n_root_pot, n_stem_pot, p_leaf_pot,          &
+                                n_root_pot, n_stem_pot, p_leaf_pot,            &
                                 p_root_pot, p_stem_pot, dvi_cpft)
 
       n_plant_pot = n_leaf_pot + n_root_pot + n_stem_pot

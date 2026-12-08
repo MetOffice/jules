@@ -256,7 +256,7 @@ IF (l_triffid) THEN
         END IF
 
         CALL calc_n_comps_triffid(l ,n, phen, trif_vars%lai_bal_pft(l,n),      &
-                                  trif_vars%leafC_pft(l,n), &
+                                  trif_vars%leafC_pft(l,n),                    &
                                   trif_vars%woodC_pft(l,n),                    &
                                   trif_vars%rootC_pft(l,n),                    &
                                   trif_vars%n_leaf_pft(l,n),                   &
@@ -269,7 +269,7 @@ IF (l_triffid) THEN
 
         trif_vars%n_veg_pft(l,n) = trif_vars%n_leaf_pft(l,n) +                 &
                       trif_vars%n_root_pft(l,n) + trif_vars%n_stem_pft(l,n)
-        
+
         trif_vars%p_veg_pft(l,n) = trif_vars%p_leaf_pft(l,n) +                 &
                       trif_vars%p_root_pft(l,n) + trif_vars%p_stem_pft(l,n)
 
@@ -278,7 +278,7 @@ IF (l_triffid) THEN
 
         trif_vars%n_veg_gb(l) = trif_vars%n_veg_gb(l) +                        &
                       ainfo%frac_surft(l,n) * trif_vars%n_veg_pft(l,n)
-        
+
         trif_vars%p_veg_gb(l) = trif_vars%p_veg_gb(l) +                        &
                       ainfo%frac_surft(l,n) * trif_vars%p_veg_pft(l,n)
       END IF

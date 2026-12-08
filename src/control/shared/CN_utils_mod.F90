@@ -30,7 +30,7 @@ PUBLIC calc_n_comps_triffid, get_can_ave_fac, nleaf_from_lai
 !-----------------------------------------------------------------------------
 CONTAINS
 
-SUBROUTINE calc_n_comps_triffid(l, n, phen, lai_bal, leaf, wood, root, n_leaf,       &
+SUBROUTINE calc_n_comps_triffid(l, n, phen, lai_bal, leaf, wood, root, n_leaf, &
                                 n_root, n_stem, p_leaf, p_root, p_stem, dvi_cpft)
 
 USE jules_vegetation_mod, ONLY:                                                &
@@ -120,7 +120,7 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName = 'CALC_N_COMPS_TRIFFID'
 st_real = psparms%stype_soilt(l,1,1)
 st_int = INT(st_real)
 !!! GL CNP_PHOS This should be a warning but doing it to check everything else
-IF (st_int < 1) THEN 
+IF (st_int < 1) THEN
   st_int = 1
 END IF
 ! Need the index to be an integer not a real?

@@ -135,6 +135,8 @@ LOGICAL ::                                                                     &
       ! Switch for landuse change that invokes wood product pools
   l_nitrogen = .FALSE.,                                                        &
       ! Switch for Nitrogen limiting NPP
+  l_phosphorus = .FALSE.,                                                      &
+      ! Switch for Phosphorus limiting NPP
   l_bvoc_emis = .FALSE.,                                                       &
       ! Switch to enable calculation of BVOC emissions
   l_o3_damage    = .FALSE.,                                                    &
@@ -343,7 +345,7 @@ NAMELIST  / jules_vegetation/                                                  &
     phenol_period, triffid_period, l_trait_phys, l_ht_compete,                 &
     l_bvoc_emis, l_o3_damage, can_model, can_rad_mod, ilayers,                 &
     frac_min, frac_seed, pow, l_landuse, l_leaf_n_resp_fix, l_stem_resp_fix,   &
-    l_nitrogen, l_vegcan_soilfx, l_trif_crop, l_trif_fire,                     &
+    l_nitrogen, l_phosphorus, l_vegcan_soilfx, l_trif_crop, l_trif_fire,       &
     l_inferno, ignition_method, l_vegdrag_pft, l_rsl_scalar,                   &
     cd_leaf, c1_usuh, c2_usuh, c3_usuh, dsj_coef, dsv_coef, jv25_coef,         &
     act_j_coef, act_v_coef,                                                    &
@@ -879,6 +881,9 @@ CALL jules_print('jules_vegetation_mod',lineBuffer)
 WRITE(lineBuffer,*)' l_nitrogen = ',l_nitrogen
 CALL jules_print('jules_vegetation_mod',lineBuffer)
 
+WRITE(lineBuffer,*)' l_phosphorus = ',l_phosphorus
+CALL jules_print('jules_vegetation_mod',lineBuffer)
+
 WRITE(lineBuffer,*)' l_vegcan_soilfx = ',l_vegcan_soilfx
 CALL jules_print('jules_vegetation_mod',lineBuffer)
 
@@ -1069,6 +1074,7 @@ TYPE :: my_namelist
   LOGICAL :: l_trif_fire
   LOGICAL :: l_landuse
   LOGICAL :: l_nitrogen
+  LOGICAL :: l_phosphorus
   LOGICAL :: l_recon
   LOGICAL :: l_leaf_n_resp_fix
   LOGICAL :: l_stem_resp_fix
@@ -1143,6 +1149,7 @@ IF (mype == 0) THEN
   my_nml % l_trif_fire     = l_trif_fire
   my_nml % l_landuse       = l_landuse
   my_nml % l_nitrogen      = l_nitrogen
+  my_nml % l_phosphorus    = l_phosphorus
   my_nml % l_recon         = l_recon
   my_nml % l_leaf_n_resp_fix = l_leaf_n_resp_fix
   my_nml % l_stem_resp_fix = l_stem_resp_fix
@@ -1206,6 +1213,7 @@ IF (mype /= 0) THEN
   l_trif_fire     = my_nml % l_trif_fire
   l_landuse       = my_nml % l_landuse
   l_nitrogen      = my_nml % l_nitrogen
+  l_phosphorus    = my_nml % l_phosphorus
   l_recon         = my_nml % l_recon
   l_leaf_n_resp_fix = my_nml % l_leaf_n_resp_fix
   l_stem_resp_fix = my_nml % l_stem_resp_fix

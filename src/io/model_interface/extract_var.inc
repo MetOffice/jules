@@ -1860,6 +1860,38 @@ CASE ( 'n_demand_spread' )
   cube_land = cube_from_array(trif_vars%n_demand_spread_pft)
   cube = map_from_land(cube_land)
 
+CASE ( 'p_uptake' )
+  cube_land = cube_from_array(trif_vars%p_uptake_pft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'p_uptake_gb' )
+  cube_land = cube_from_array(trif_vars%p_uptake_gb)
+  cube = map_from_land(cube_land)
+
+CASE ( 'p_uptake_growth' )
+  cube_land = cube_from_array(trif_vars%p_uptake_growth_pft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'p_demand' )
+  cube_land = cube_from_array(trif_vars%p_demand_pft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'p_demand_gb' )
+  cube_land = cube_from_array(trif_vars%p_demand_gb)
+  cube = map_from_land(cube_land)
+
+CASE ( 'p_demand_growth' )
+  cube_land = cube_from_array(trif_vars%p_demand_growth_pft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'p_demand_lit' )
+  cube_land = cube_from_array(trif_vars%p_demand_lit_pft)
+  cube = map_from_land(cube_land)
+
+CASE ( 'p_demand_spread' )
+  cube_land = cube_from_array(trif_vars%p_demand_spread_pft)
+  cube = map_from_land(cube_land)
+
 CASE ( 'n_veg' )
   cube_land = cube_from_array(trif_vars%n_veg_pft)
   cube = map_from_land(cube_land)

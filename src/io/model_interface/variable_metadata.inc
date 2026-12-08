@@ -9367,4 +9367,108 @@ DATA metadata(723) / var_metadata(                                             &
 ! Units
     "kg m-2 s-1"                                                               &
   ) /
+!-----------------------------------------------------------------------------
+! Metadata for p_demand_gb
+!-----------------------------------------------------------------------------
+DATA metadata(724) / var_metadata(                                             &
+! String identifier
+    'p_demand_gb',                                                             &
+! Variable type
+    var_type_surface,                                                          &
+! Long name
+    "Demand for P in total (GBM)",                                             &
+! Units
+    "kg/m2/360 DAYS"                                                           &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for p_demand
+!-----------------------------------------------------------------------------
+DATA metadata(725) / var_metadata(                                             &
+! String identifier
+    'p_demand',                                                                &
+! Variable type
+    var_type_pft,                                                              &
+! Long name
+    "Demand for P in total (PFTs)",                                            &
+! Units
+    "kg/m2/360 DAYS"                                                           &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for p_demand_growth
+!-----------------------------------------------------------------------------
+DATA metadata(726) / var_metadata(                                             &
+! String identifier
+    'p_demand_growth',                                                         &
+! Variable type
+    var_type_pft,                                                              &
+! Long name
+    "Demand for P for GROWTH of existing plant biomass",                       &
+! Units
+    "kg/m2/360 days"                                                           &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for p_demand_spread
+!-----------------------------------------------------------------------------
+DATA metadata(727) / var_metadata(                                             &
+! String identifier
+    'p_demand_spread',                                                         &
+! Variable type
+    var_type_pft,                                                              &
+! Long name
+    "Demand for P for SPREADING plant across gridbox",                         &
+! Units
+    "kg/m2/360 days"                                                           &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for p_demand_lit
+!-----------------------------------------------------------------------------
+DATA metadata(728) / var_metadata(                                             &
+! String identifier
+    'p_demand_lit',                                                            &
+! Variable type
+    var_type_pft,                                                              &
+! Long name
+    "P demand of litter: P lost in leaf, wood, root biomass",                  &
+! Units
+    "kg/m2/360 days"                                                           &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for p_uptake
+!-----------------------------------------------------------------------------
+DATA metadata(729) / var_metadata(                                             &
+! String identifier
+    'p_uptake',                                                                &
+! Variable type
+    var_type_pft,                                                              &
+! Long name
+    "Total PHOSPHORUS UPTAKE by plants (PFTs)",                                &
+! Units
+    "kg/m2/360 days"                                                           &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for p_uptake_gb
+!-----------------------------------------------------------------------------
+DATA metadata(730) / var_metadata(                                             &
+! String identifier
+    'p_uptake_gb',                                                             &
+! Variable type
+    var_type_surface,                                                          &
+! Long name
+    "Total PHOSPHORUS UPTAKE by plants (GBM)",                                 &
+! Units
+    "kg/m2/360 days"                                                           &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for p_uptake_growth
+!-----------------------------------------------------------------------------
+DATA metadata(731) / var_metadata(                                             &
+! String identifier
+    'p_uptake_growth',                                                         &
+! Variable type
+    var_type_pft,                                                              &
+! Long name
+    "P TAKEN UP FOR GROWTH of existing plant biomass",                         &
+! Units
+    "kg/m2/360 days"                                                           &
+  ) /
 #endif
