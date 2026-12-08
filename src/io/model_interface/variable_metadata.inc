@@ -9695,4 +9695,30 @@ DATA metadata(749) / var_metadata(                                             &
 ! Units
     "kg s-1"                                                                   &
   ) /
+!-----------------------------------------------------------------------------
+! Metadata for nonlocal_abstracted
+!-----------------------------------------------------------------------------
+DATA metadata(750) / var_metadata(                                             &
+! String identifier
+    'nonlocal_abstracted',                                                     &
+! Variable type
+    var_type_surface,                                                          &
+! Long name
+    "Water abstracted from non-local surface water",                           &
+! Units
+    "kg s-1"                                                                   &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for nonlocal_abstracted
+!-----------------------------------------------------------------------------
+DATA metadata(751) / var_metadata(                                             &
+! String identifier
+    'water_demand_nl',                                                         &
+! Variable type
+    var_type_surface,                                                          &
+! Long name
+    "Surface-water demand redirected to non-local sources",                    &
+! Units
+    "kg s-1"                                                                   &
+  ) /
 #endif

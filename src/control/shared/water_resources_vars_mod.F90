@@ -92,6 +92,9 @@ TYPE :: water_resources_data_type
       ! but this is not done yet.
     demand_unmet(:,:),                                                         &
       ! The part of the demand for water that is not satisfied (kg).
+    demand_nl(:,:),                                                            &
+      ! The part of the demand for surface water that is redirected to
+      ! non-local sources (kg)
     gw_abstracted(:),                                                          &
       ! Water abstracted from renewable groundwater (kg). This is for coupling
       ! to a groundwater model - though that is currently done internally to
@@ -103,6 +106,8 @@ TYPE :: water_resources_data_type
       ! Water that has been abstracted from non-renewable groundwater (kg).
     sw_abstracted(:,:),                                                        &
       ! Water abstracted from surface water sources (kg).
+    nonlocal_abstracted(:,:),                                                  &
+      ! Water abstracted from non-local surface water sources (kg).
     sw_avail_total(:),                                                         &
       ! Surface water that is available for abstraction at start of timestep,
       ! summed over sources (kg).
@@ -139,10 +144,12 @@ TYPE :: water_resources_type
   REAL(KIND=real_jlslsm), POINTER :: net_abstracted_river_global(:)
   REAL(KIND=real_jlslsm), POINTER :: demand_accum(:,:)
   REAL(KIND=real_jlslsm), POINTER :: demand_unmet(:,:)
+  REAL(KIND=real_jlslsm), POINTER :: demand_nl(:,:)
   REAL(KIND=real_jlslsm), POINTER :: gw_abstracted(:)
   REAL(KIND=real_jlslsm), POINTER :: gw_avail(:)
   REAL(KIND=real_jlslsm), POINTER :: gw_nr_abstracted(:)
   REAL(KIND=real_jlslsm), POINTER :: sw_abstracted(:,:)
+  REAL(KIND=real_jlslsm), POINTER :: nonlocal_abstracted(:,:)
   REAL(KIND=real_jlslsm), POINTER :: sw_avail_total(:)
   REAL(KIND=real_jlslsm), POINTER :: abstracted_res(:)
   REAL(KIND=real_jlslsm), POINTER :: abstracted_minor_res(:)
@@ -362,12 +369,14 @@ ALLOCATE( water_resources_data                                                 &
 !------------------------------------------------------------------------------
 ALLOCATE( water_resources_data%demand_accum(land_pts_dim,nwater_use_dim) )
 ALLOCATE( water_resources_data%demand_unmet(land_pts_dim,nwater_use_dim) )
+ALLOCATE( water_resources_data%demand_nl(land_pts_dim,nwater_use_dim) )
 ! Groundwater variables.
 ALLOCATE( water_resources_data%gw_abstracted(land_pts_gw) )
 ALLOCATE( water_resources_data%gw_avail(land_pts_gw) )
 ALLOCATE( water_resources_data%gw_nr_abstracted(land_pts_gw) )
 ! Surface water variables.
 ALLOCATE( water_resources_data%sw_abstracted(land_pts_sw,n_sw_source_dim) )
+ALLOCATE( water_resources_data%nonlocal_abstracted(land_pts_sw,n_sw_source_dim) )
 ALLOCATE( water_resources_data%sw_avail_total(land_pts_sw) )
 ! Diagnostics.
 ALLOCATE( water_resources_data%abstracted_res(land_pts_res) )
@@ -391,10 +400,12 @@ water_resources_data%abstracted_minor_res_global(:) = 0.0
 water_resources_data%net_abstracted_river_global(:) = 0.0
 water_resources_data%demand_accum(:,:)        = 0.0
 water_resources_data%demand_unmet(:,:)        = 0.0
+water_resources_data%demand_nl(:,:)           = 0.0
 water_resources_data%gw_abstracted(:)         = 0.0
 water_resources_data%gw_avail(:)              = 0.0
 water_resources_data%gw_nr_abstracted(:)      = 0.0
 water_resources_data%sw_abstracted(:,:)       = 0.0
+water_resources_data%nonlocal_abstracted(:,:) = 0.0
 water_resources_data%sw_avail_total(:)        = 0.0
 water_resources_data%abstracted_res(:)        = 0.0
 water_resources_data%abstracted_minor_res(:)  = 0.0
@@ -440,14 +451,16 @@ IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
 DEALLOCATE( water_resources_data%water_removed )
 DEALLOCATE( water_resources_data%conveyance_loss )
 DEALLOCATE( water_resources_data%abstracted_river )
-DEALLOCATE( water_resources_data%abstracted_res )
 DEALLOCATE( water_resources_data%abstracted_minor_res )
+DEALLOCATE( water_resources_data%abstracted_res )
 DEALLOCATE( water_resources_data%sw_avail_total )
+DEALLOCATE( water_resources_data%nonlocal_abstracted )
 DEALLOCATE( water_resources_data%sw_abstracted )
 DEALLOCATE( water_resources_data%gw_nr_abstracted )
 DEALLOCATE( water_resources_data%gw_avail )
-DEALLOCATE( water_resources_data%demand_unmet )
 DEALLOCATE( water_resources_data%gw_abstracted )
+DEALLOCATE( water_resources_data%demand_nl )
+DEALLOCATE( water_resources_data%demand_unmet )
 DEALLOCATE( water_resources_data%demand_accum )
 DEALLOCATE( water_resources_data%net_abstracted_river_global )
 DEALLOCATE( water_resources_data%abstracted_res_global )
@@ -523,10 +536,13 @@ water_resources%net_abstracted_river_global                                    &
                 => water_resources_data%net_abstracted_river_global
 water_resources%demand_accum     => water_resources_data%demand_accum
 water_resources%demand_unmet     => water_resources_data%demand_unmet
+water_resources%demand_nl        => water_resources_data%demand_nl
 water_resources%gw_abstracted    => water_resources_data%gw_abstracted
 water_resources%gw_avail         => water_resources_data%gw_avail
 water_resources%gw_nr_abstracted => water_resources_data%gw_nr_abstracted
 water_resources%sw_abstracted    => water_resources_data%sw_abstracted
+water_resources%nonlocal_abstracted                                            &
+                => water_resources_data%nonlocal_abstracted
 water_resources%sw_avail_total   => water_resources_data%sw_avail_total
 water_resources%abstracted_res   => water_resources_data%abstracted_res
 water_resources%abstracted_minor_res                                           &
@@ -578,10 +594,12 @@ NULLIFY( water_resources%abstracted_minor_res_global )
 NULLIFY( water_resources%net_abstracted_river_global )
 NULLIFY( water_resources%demand_accum )
 NULLIFY( water_resources%demand_unmet )
+NULLIFY( water_resources%demand_nl )
 NULLIFY( water_resources%gw_abstracted )
 NULLIFY( water_resources%gw_avail )
 NULLIFY( water_resources%gw_nr_abstracted )
 NULLIFY( water_resources%sw_abstracted )
+NULLIFY( water_resources%nonlocal_abstracted )
 NULLIFY( water_resources%sw_avail_total )
 NULLIFY( water_resources%abstracted_res )
 NULLIFY( water_resources%abstracted_minor_res )
