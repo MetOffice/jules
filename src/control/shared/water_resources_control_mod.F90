@@ -884,8 +884,8 @@ IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
 
 ! Include conveyance loss for all relevant sectors.
 DO i = 1, nwater_use
-  ! There is no conveyance loss for environmental use.
-  IF ( i == use_environment ) THEN
+  ! There is no conveyance loss for environmental use or transfers.
+  IF ( i == use_environment .OR. i == use_transfers ) THEN
     CYCLE
   END IF
   ! Include an allowance for conveyance loss for all other sectors.
