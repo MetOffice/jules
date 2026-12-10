@@ -392,13 +392,10 @@ INTEGER ::                                                                     &
 !------------------------------------------------------------------------------
 ! Parameters for explicit water transfers (l_water_transfers=T), which are
 ! routed using the TRIP algorithm whichever river routing model is selected.
+! The flow speed (transfers_speed) is set in namelist JULES_WATER_RESOURCES.
 !------------------------------------------------------------------------------
 REAL(KIND=real_jlslsm), PARAMETER ::                                           &
-   transfers_speed = 1.0                                                       &
-                            ! Effective flow speed in explicit water transfer
-                            ! channels (m s-1). Typical design velocities for
-                            ! lined canals and aqueducts are ~0.5-1.5 m s-1.
-   ,transfers_meander = 1.0
+   transfers_meander = 1.0
                             ! Meander ratio for water transfer channels - the
                             ! ratio of actual channel length to the calculated
                             ! length. Engineered channels are assumed to

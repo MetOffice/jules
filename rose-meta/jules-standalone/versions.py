@@ -57,4 +57,9 @@ class vn83_txxxx(MacroUpgrade):
         """Upgrade a JULES runtime app configuration."""
 
         # Add settings
+        # Flow speed in explicit water transfer channels, previously
+        # hard-coded as 1.0 m s-1. Only used if l_water_transfers=.true.
+        self.add_setting(
+            config, ["namelist:jules_water_resources", "transfers_speed"], "1.0"
+        )
         return config, self.reports

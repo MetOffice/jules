@@ -127,12 +127,23 @@ This file sets options for water resource modelling. It contains a single nameli
       TRUE
           Consider demand for water for transfers. This requires that the demand for transfers is prescribed as an input to the model (see :doc:`prescribed_data.nml`).
 
-          Water supplied to meet the demand for transfers is abstracted from the river and passed into an explicit network of transfer channels. It is routed along this network using the TRIP algorithm, and delivered back to the river at the transfer outlet. The transfer network is defined by the ``transfers_direction`` and ``transfers_sequence`` ancillary fields in :nml:lst:`JULES_RIVERS_PROPS` (see :ref:`list-of-rivers-params`). Water flows along the transfer channels at a fixed effective speed of 1 m s\ :sup:`-1`.
+          Water supplied to meet the demand for transfers is abstracted from the river and passed into an explicit network of transfer channels. It is routed along this network using the TRIP algorithm, and delivered back to the river at the transfer outlet. The transfer network is defined by the ``transfers_direction`` and ``transfers_sequence`` ancillary fields in :nml:lst:`JULES_RIVERS_PROPS` (see :ref:`list-of-rivers-params`). Water flows along the transfer channels at a fixed effective speed set by :nml:mem:`transfers_speed`.
 
-          This requires :nml:mem:`JULES_RIVERS::l_rivers` = TRUE, with either RFM or TRIP river routing (:nml:mem:`JULES_RIVERS::i_river_vn` = ``2`` or ``3``), latitude and longitude coordinates (:nml:mem:`JULES_LATLON::l_coord_latlon` = TRUE), and land and river grids that do not need regridding (:nml:mem:`JULES_RIVERS_PROPS::rivers_regrid` = FALSE).
+          This requires :nml:mem:`JULES_RIVERS::l_rivers` = TRUE, with either RFM or TRIP river routing (:nml:mem:`JULES_RIVERS::i_river_vn` = ``2`` or ``3``), latitude and longitude coordinates (:nml:mem:`JULES_LATLON::l_coord_latlon` = TRUE) due to inherent TRIP restrictions, and land and river grids that do not need regridding (:nml:mem:`JULES_RIVERS_PROPS::rivers_regrid` = FALSE).
 
       FALSE
           Do not consider transfers.
+
+
+   .. nml:member:: transfers_speed
+
+      :type: real
+      :permitted: > 0
+      :default: 1.0
+
+      Only used if :nml:mem:`l_water_transfers` = TRUE.
+
+      Effective flow speed in the explicit water transfer channels (m s\ :sup:`-1`). This is the speed used by the TRIP algorithm to route water along the transfer network. The transfer channels are assumed to follow a direct route (meander ratio of 1). Typical design velocities for lined canals and aqueducts are about 0.5-1.5 m s\ :sup:`-1`.
 
 
 .. nml:group:: Switches that control prioritisation of demands.

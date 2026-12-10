@@ -55,7 +55,6 @@ SUBROUTINE rivers_route_trip( sw_river_source, net_abstracted_river_rp,        &
                               res_storage )
 
 USE jules_rivers_mod, ONLY:                                                    &
-!  imported scalars with intent(in)
      inland_drainage, l_inland_outflow
 
 USE rivers_utils, ONLY:                                                        &
