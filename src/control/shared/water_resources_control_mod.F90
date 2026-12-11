@@ -440,9 +440,15 @@ IF ( is_master_task() ) THEN
   END IF
 END IF
 ! Initialise abstractions.
-gw_abstracted(:)    = 0.0
-gw_nr_abstracted(:) = 0.0
-sw_abstracted(:,:)  = 0.0
+! Groundwater and surface water arrays only have full size if those sources
+! are modelled (see water_resources_alloc).
+IF ( l_have_groundwater ) THEN
+  gw_abstracted(:)    = 0.0
+  gw_nr_abstracted(:) = 0.0
+END IF
+IF ( l_have_surface_water ) THEN
+  sw_abstracted(:,:)  = 0.0
+END IF
 ! Initialise other fluxes.
 conveyance_loss(:)  = 0.0
 demand_unmet(:,:)   = 0.0
