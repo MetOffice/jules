@@ -2324,6 +2324,20 @@ CASE ( 'sequence' )
     rivers%rivers_seq(:,:) = const_val
   END IF
 
+CASE ( 'transfers_direction' )
+  IF ( PRESENT(cube) ) THEN
+    CALL cube_get_data(cube, rivers%transfers_dir)
+  ELSE
+    rivers%transfers_dir(:,:) = const_val
+  END IF
+
+CASE ( 'transfers_sequence' )
+  IF ( PRESENT(cube) ) THEN
+    CALL cube_get_data(cube, rivers%transfers_seq)
+  ELSE
+    rivers%transfers_seq(:,:) = const_val
+  END IF
+
 CASE ( 'area' )
   IF ( PRESENT(cube) ) THEN
     CALL cube_get_data(cube, rivers%rivers_dra)
@@ -2433,6 +2447,14 @@ CASE ( 'rivers_sto_rp' )
     CALL cube_get_data(cube_land, rivers%rivers_sto_rp)
   ELSE
     rivers%rivers_sto_rp(:) = const_val
+  END IF
+
+CASE ( 'transfers_sto_rp' )
+  IF ( PRESENT(cube) ) THEN
+    cube_land = cube_create([ SIZE(cube%values) ])
+    CALL cube_get_data(cube_land, rivers%transfers_sto_rp)
+  ELSE
+    rivers%transfers_sto_rp(:) = const_val
   END IF
 
 CASE ( 'minor_res_storage' )

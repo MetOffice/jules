@@ -142,6 +142,8 @@ USE rivers_utils, ONLY: rivers_earth_area
 
 USE coastal, ONLY: flandg, l_use_land_fraction
 
+USE jules_water_resources_mod, ONLY: l_water_transfers
+
 IMPLICIT NONE
 
 !------------------------------------------------------------------------------
@@ -235,6 +237,8 @@ REAL(KIND=real_jlslsm) ::                                                      &
 ! 7. Call set_river_point_control to populate the river point arrays using
 !    values from the river input grid.
 ! 8. Call find_downstream_points to identify points downstream of others.
+!    If explicit water transfers are modelled, call find_transfer_points to
+!    set up the transfer network on river points.
 ! 9. Calculate river grid mappings.
 !
 ! Step 6 is done on all tasks (though only the master task allocates at full
@@ -409,6 +413,13 @@ IF ( is_master_task() ) THEN
   ! Note that the science code could use rivers%rivers_next_rp values in -8:-1
   ! to sum flow across the edge of the domain, e.g. to check conservation of
   ! mass. That is not currently coded.
+
+  !----------------------------------------------------------------------------
+  ! Set up the explicit water transfer network on river points.
+  !----------------------------------------------------------------------------
+  IF ( l_water_transfers ) THEN
+    CALL find_transfer_points( l_cyclic_x, grid_riv_pt_number, rivers )
+  END IF
 
   !----------------------------------------------------------------------------
   ! Calculate river length scale and gridbox areas.
@@ -1169,6 +1180,14 @@ CASE ( 'land_fraction_2d' )
 CASE ( 'sequence' )
   CALL remap_field( nx_rivers, ny_rivers, rivers_dx, l_shift_x, l_reverse_y,   &
                     rivers%rivers_xgrid, rivers%rivers_seq )
+
+CASE ( 'transfers_direction' )
+  CALL remap_field( nx_rivers, ny_rivers, rivers_dx, l_shift_x, l_reverse_y,   &
+                    rivers%rivers_xgrid, rivers%transfers_dir )
+
+CASE ( 'transfers_sequence' )
+  CALL remap_field( nx_rivers, ny_rivers, rivers_dx, l_shift_x, l_reverse_y,   &
+                    rivers%rivers_xgrid, rivers%transfers_seq )
 
   !----------------------------------------------------------------------------
   ! Cases for river overbank inundation variables.
@@ -2745,6 +2764,218 @@ IF ( n_flow_off > 0 ) THEN
 END IF  !  n_flow_off
 
 END SUBROUTINE find_downstream_points
+
+!##############################################################################
+
+SUBROUTINE find_transfer_points( l_cyclic_x, grid_riv_pt_number, rivers )
+
+!------------------------------------------------------------------------------
+! Description:
+!   Set up the explicit water transfer network on river points, from the 2-D
+!   transfer direction and sequence fields. Transfers are routed with TRIP on
+!   the river points, so each transfer point must also be a river point.
+
+!
+!   On return, transfers_next_rp is one of:
+!     >0          : the next downstream point on the transfer network
+!     river_mouth : a transfer outlet (water is delivered to the river here),
+!                   OR a point that is not on any transfer. The latter have
+!                   transfers_seq_rp=0 and so are never routed.
+!     -8:-1       : the transfer leaves the river domain (water is lost).
+!   transfers_seq_rp >= 1 for every point on a transfer, 0 otherwise.
+!------------------------------------------------------------------------------
+
+USE jules_rivers_mod, ONLY:                                                    &
+  np_rivers, nseqmax_transfers, nx_rivers, ny_rivers, rivers_type
+
+USE rivers_regrid_mod, ONLY: get_xy_pos
+
+IMPLICIT NONE
+
+!------------------------------------------------------------------------------
+! Scalar arguments with INTENT(IN)
+!------------------------------------------------------------------------------
+LOGICAL, INTENT(IN) ::                                                         &
+  l_cyclic_x
+    ! Flag indicating a river grid that is cyclic (global) in the x direction.
+
+!------------------------------------------------------------------------------
+! Array arguments with INTENT(IN)
+!------------------------------------------------------------------------------
+INTEGER, INTENT(IN) ::                                                         &
+  grid_riv_pt_number(nx_rivers,ny_rivers)
+    ! Map full river grid to river points. For each location on the grid, this
+    ! is the river point number.
+
+!------------------------------------------------------------------------------
+! Type arguments with INTENT(IN OUT)
+!------------------------------------------------------------------------------
+TYPE(rivers_type), INTENT(IN OUT) :: rivers
+
+!------------------------------------------------------------------------------
+! Local parameters.
+!------------------------------------------------------------------------------
+CHARACTER(LEN=*), PARAMETER :: RoutineName = 'FIND_TRANSFER_POINTS'
+
+!------------------------------------------------------------------------------
+! Local scalar variables.
+!------------------------------------------------------------------------------
+INTEGER ::                                                                     &
+  idir, inext, ip, ix, iy, jnext,                                              &
+    ! Counters and index variables.
+  n_flow_off,                                                                  &
+    ! Number of transfer points that flow out of the river domain.
+  n_outlet,                                                                    &
+    ! Number of transfer outlets.
+  n_transfer
+    ! Number of river points that are on a transfer.
+
+!------------------------------------------------------------------------------
+! Local array variables.
+!------------------------------------------------------------------------------
+INTEGER, ALLOCATABLE ::                                                        &
+  transfers_dir_int(:,:),                                                      &
+    ! Integer version of transfer direction index.
+  transfers_nextx(:,:),                                                        &
+    ! x index of the next downstream point on the transfer network.
+  transfers_nexty(:,:),                                                        &
+    ! y index of the next downstream point on the transfer network.
+  transfers_mask(:,:)
+    ! Indicates type of each point on the transfer network (not used).
+
+!end of header
+!------------------------------------------------------------------------------
+
+ALLOCATE( transfers_dir_int(nx_rivers,ny_rivers) )
+ALLOCATE( transfers_nextx(nx_rivers,ny_rivers) )
+ALLOCATE( transfers_nexty(nx_rivers,ny_rivers) )
+ALLOCATE( transfers_mask(nx_rivers,ny_rivers) )
+
+!------------------------------------------------------------------------------
+! Convert the transfer direction field into nextx and nexty fields.
+! As for the river direction field, any value that is not a flow direction,
+! outlet or inland drainage (e.g. a missing data value) indicates a point that
+! is not on a transfer.
+!------------------------------------------------------------------------------
+! The nextx and nexty inputs are not used when l_use_direction=T.
+CALL process_direction_fields( l_cyclic_x, .TRUE.,                             &
+                               rivers%transfers_dir, transfers_dir_int,        &
+                               rivers%transfers_dir, rivers%transfers_dir,     &
+                               transfers_nextx, transfers_nexty,               &
+                               transfers_mask )
+
+!------------------------------------------------------------------------------
+! Identify the next downstream point on the transfer network, and set and
+! check the sequence of transfer points.
+!------------------------------------------------------------------------------
+n_flow_off        = 0
+n_outlet          = 0
+n_transfer        = 0
+nseqmax_transfers = 0
+
+DO ip = 1,np_rivers
+
+  CALL get_xy_pos( rivers%rivers_index_rp(ip), nx_rivers, ny_rivers, ix, iy )
+  idir = transfers_dir_int(ix,iy)
+
+  IF ( ANY( idir == flow_dir_river(:) ) ) THEN
+    ! A point on a transfer with a flow direction.
+    inext = transfers_nextx(ix,iy)
+    jnext = transfers_nexty(ix,iy)
+    IF ( ANY( inext == flow_dir_river_edge(:) ) ) THEN
+      ! Flow across the edge of the grid.
+      rivers%transfers_next_rp(ip) = inext
+    ELSE IF ( grid_riv_pt_number(inext,jnext) > 0 ) THEN
+      ! The next location is a river point.
+      rivers%transfers_next_rp(ip) = grid_riv_pt_number(inext,jnext)
+    ELSE
+      ! The next location is not a river point.
+      rivers%transfers_next_rp(ip) = -idir
+    END IF
+    IF ( rivers%transfers_next_rp(ip) < 0 ) n_flow_off = n_flow_off + 1
+    n_transfer = n_transfer + 1
+
+  ELSE IF ( idir == dir_mouth ) THEN
+    ! A transfer outlet. Water leaving this point is delivered to the river.
+    rivers%transfers_next_rp(ip) = river_mouth
+    n_transfer = n_transfer + 1
+    n_outlet   = n_outlet + 1
+
+  ELSE IF ( idir == dir_inland_drainage ) THEN
+    CALL log_fatal( RoutineName,                                               &
+                    "transfers_direction cannot indicate inland drainage. " // &
+                    "Problem at river point " // TRIM(to_string(ip)) )
+
+  ELSE
+    ! Not on a transfer. Flag as a terminal point (this is required by
+    ! get_rivers_len_rp) with a sequence of zero so that it is never routed.
+    rivers%transfers_next_rp(ip) = river_mouth
+    rivers%transfers_seq_rp(ip)  = 0
+    CYCLE
+
+  END IF
+
+  rivers%transfers_seq_rp(ip) = NINT( rivers%transfers_seq(ix,iy) )
+  IF ( rivers%transfers_seq_rp(ip) < 1 ) THEN
+    CALL log_fatal( RoutineName,                                               &
+                    "Transfer point has invalid transfers_sequence " //        &
+                    "(must be >= 1) at river point " //                        &
+                    TRIM(to_string(ip)) )
+  END IF
+  nseqmax_transfers = MAX( nseqmax_transfers, rivers%transfers_seq_rp(ip) )
+
+END DO  !  ip
+
+!------------------------------------------------------------------------------
+! Check that the sequence increases downstream along each transfer, so that
+! TRIP processes every point before the point it flows into (and so that no
+! transfer flows into a point that is not on the transfer network).
+!------------------------------------------------------------------------------
+DO ip = 1,np_rivers
+  IF ( rivers%transfers_seq_rp(ip) >= 1 .AND.                                  &
+       rivers%transfers_next_rp(ip) > 0 ) THEN
+    IF ( rivers%transfers_seq_rp(rivers%transfers_next_rp(ip)) <=              &
+         rivers%transfers_seq_rp(ip) ) THEN
+      CALL log_fatal( RoutineName,                                             &
+                      "transfers_sequence must increase downstream along " //  &
+                      "each transfer. Problem at river point " //              &
+                      TRIM(to_string(ip)) )
+    END IF
+  END IF
+END DO
+
+!------------------------------------------------------------------------------
+! Report.
+!------------------------------------------------------------------------------
+CALL log_info( RoutineName,                                                    &
+               "Number of river points on water transfers = "               // &
+               TRIM(to_string(n_transfer)) )
+CALL log_info( RoutineName,                                                    &
+               "Number of water transfer outlets = "                        // &
+               TRIM(to_string(n_outlet)) )
+CALL log_info( RoutineName,                                                    &
+               "Maximum water transfer sequence = "                         // &
+               TRIM(to_string(nseqmax_transfers)) )
+
+IF ( n_transfer == 0 ) THEN
+  CALL log_warn( RoutineName,                                                  &
+                 "No water transfer points found. Check transfers_direction.")
+END IF
+
+IF ( n_flow_off > 0 ) THEN
+  CALL log_warn( RoutineName,                                                  &
+                 "Number of water transfer points that flow out of the "    // &
+                 "river domain (this water will be lost): "                 // &
+                 TRIM(to_string(n_flow_off)) )
+END IF
+
+DEALLOCATE( transfers_mask )
+DEALLOCATE( transfers_nexty )
+DEALLOCATE( transfers_nextx )
+DEALLOCATE( transfers_dir_int )
+
+RETURN
+END SUBROUTINE find_transfer_points
 
 !##############################################################################
 

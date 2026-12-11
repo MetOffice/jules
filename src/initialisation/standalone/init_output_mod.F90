@@ -701,7 +701,8 @@ DO j = 1,nvars_in
           'minor_res_capacity_grid', 'minor_res_frac_grid',                    &
           'river_distance_grid', 'river_elevation_grid', 'river_length_grid',  &
           'river_manning_grid', 'river_nextx_grid', 'river_nexty_grid',        &
-          'rivers_xgrid', 'rivers_ygrid', 'sequence' )
+          'rivers_xgrid', 'rivers_ygrid', 'sequence', 'transfers_direction',   &
+          'transfers_sequence' )
     remove_var = .TRUE.
     message    = 'Variables on the full river grid are not available ' //      &
                  'for output.'
@@ -788,7 +789,8 @@ DO j = 1,nvars_in
 
   IF ( .NOT. l_water_transfers ) THEN
     SELECT CASE ( var(j) )
-    CASE (  'demand_transfers', 'unmet_transfers' )
+    CASE (  'demand_transfers', 'demand_rate_transfers', 'unmet_transfers',    &
+            'transfers_flow_rp', 'transfers_outflow_rp', 'transfers_sto_rp' )
       remove_var = .TRUE.
       message    = 'l_water_transfers not selected.'
     END SELECT

@@ -126,7 +126,8 @@ SUBROUTINE water_resources_control( global_land_pts,                           &
              gw_abstracted, irrig_water_gb, abstracted_minor_res,              &
              abstracted_res, abstracted_river,                                 &
              conveyance_loss, demand_unmet, gw_avail_start, gw_nr_abstracted,  &
-             sw_abstracted, sw_avail_total, water_removed )
+             sw_abstracted, sw_avail_total, water_removed,                     &
+             transfers_inflow_global )
 
 !------------------------------------------------------------------------------
 ! Description:
@@ -159,7 +160,7 @@ USE jules_surface_types_mod, ONLY: ncpft, ntype
 
 USE jules_water_resources_mod, ONLY:                                           &
   l_have_groundwater, l_have_surface_water, l_water_irrigation,                &
-  nstep_water_res, n_sw_source, nwater_use, sw_res_source,                     &
+  l_water_transfers, nstep_water_res, n_sw_source, nwater_use, sw_res_source,  &
   sw_minor_res_source, sw_river_source, use_irrigation, water_res_count
 
 USE parallel_mod, ONLY: is_master_task
@@ -309,6 +310,10 @@ REAL(KIND=real_jlslsm), INTENT(OUT) ::                                         &
   net_abstracted_river_global(global_land_pts),                                &
     ! Net abstraction from river, on global land points (kg).
     ! Note that this has reduced size if it is not required.
+  transfers_inflow_global(global_land_pts),                                    &
+    ! Water supplied to the explicit water transfer network, on global land
+    ! points (kg). This is used to couple to the transfer network.
+    ! Note that this has reduced size if it is not required.
   !----------------------------------------------------------------------------
   ! Variables that are passed out for diagnostic purposes.
   !----------------------------------------------------------------------------
@@ -371,6 +376,9 @@ REAL(KIND=real_jlslsm) ::                                                      &
     ! This has sm_levels layers (though we only need nlayer_irrig) for ease of
     ! ensuring compatability with the code used with subroutine
     ! irrigation_demand when l_water_resources=F.
+  demand_irrig_gb(land_pts),                                                   &
+    ! Demand for water for irrigation (kg). Zero if irrigation is not
+    ! modelled.
   demand_irrig_soilt(land_pts,nsoilt),                                         &
     ! Demand for water for irrigation for each soil tile (kg m-2).
   gw_avail_start_soilt(land_pts,nsoilt),                                       &
@@ -427,11 +435,20 @@ IF ( is_master_task() ) THEN
   IF ( sw_river_source > 0 ) THEN
     net_abstracted_river_global(:) = 0.0
   END IF
+  IF ( l_water_transfers ) THEN
+    transfers_inflow_global(:) = 0.0
+  END IF
 END IF
 ! Initialise abstractions.
-gw_abstracted(:)    = 0.0
-gw_nr_abstracted(:) = 0.0
-sw_abstracted(:,:)  = 0.0
+! Groundwater and surface water arrays only have full size if those sources
+! are modelled (see water_resources_alloc).
+IF ( l_have_groundwater ) THEN
+  gw_abstracted(:)    = 0.0
+  gw_nr_abstracted(:) = 0.0
+END IF
+IF ( l_have_surface_water ) THEN
+  sw_abstracted(:,:)  = 0.0
+END IF
 ! Initialise other fluxes.
 conveyance_loss(:)  = 0.0
 demand_unmet(:,:)   = 0.0
@@ -557,7 +574,8 @@ IF ( l_water_res_call ) THEN
            gw_nr_abstracted_global, sfc_water_frac_global,                     &
            sw_abstracted_global, sw_avail_global, water_removed_global,        &
            conveyance_loss_global, return_flow_gw_global,                      &
-           return_flow_river_global, supply_irrig_global )
+           return_flow_river_global, supply_irrig_global,                      &
+           transfers_inflow_global )
 
     ! If reservoirs are modelled, save abstraction in a new variable.
     IF ( sw_res_source > 0 ) THEN
@@ -612,8 +630,15 @@ IF ( l_water_res_call ) THEN
 
   !----------------------------------------------------------------------------
   ! Update soil and groundwater stores.
+  ! demand_accum only has a column for irrigation if it is modelled
+  ! (use_irrigation=0 otherwise), so pass a separate array.
   !----------------------------------------------------------------------------
-  CALL update_soil_water( conveyance_loss, demand_accum(:,use_irrigation),     &
+  IF ( l_water_irrigation ) THEN
+    demand_irrig_gb(:) = demand_accum(:,use_irrigation)
+  ELSE
+    demand_irrig_gb(:) = 0.0
+  END IF
+  CALL update_soil_water( conveyance_loss, demand_irrig_gb,                    &
                           demand_irrig_soilt, demand_irrig_layer,              &
                           frac_irr_soilt, frac_soilt, gw_abstracted,           &
                           gw_avail_start_soilt, gw_avail_start, land_area,     &
@@ -865,8 +890,8 @@ IF (lhook) CALL dr_hook(ModuleName//':'//RoutineName,zhook_in,zhook_handle)
 
 ! Include conveyance loss for all relevant sectors.
 DO i = 1, nwater_use
-  ! There is no conveyance loss for environmental use.
-  IF ( i == use_environment ) THEN
+  ! There is no conveyance loss for environmental use or transfers.
+  IF ( i == use_environment .OR. i == use_transfers ) THEN
     CYCLE
   END IF
   ! Include an allowance for conveyance loss for all other sectors.

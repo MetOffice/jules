@@ -153,9 +153,13 @@ REAL(KIND=real_jlslsm) ::                                                      &
   rf_livestock = rmdi,                                                         &
     ! Fraction of water for livestock use that is returned after abstraction
     ! and use.
-  sfc_water_factor = rmdi
+  sfc_water_factor = rmdi,                                                     &
     ! The weight (a factor) applied to surface water when calculating the
     ! target for the fraction of demand that will be met from surface water.
+  transfers_speed = 1.0
+    ! Effective flow speed in explicit water transfer channels (m s-1).
+    ! Only used if l_water_transfers=T. Typical design velocities for lined
+    ! canals and aqueducts are ~0.5-1.5 m s-1.
 
 CHARACTER(LEN=name_len) ::                                                     &
   priority(nwater_use_max) = 'xxx'
@@ -171,7 +175,7 @@ NAMELIST  / jules_water_resources /                                            &
     l_water_irrigation, l_water_livestock, l_water_resources,                  &
     l_water_transfers, nr_gwater_model, nstep_water_res, priority,             &
     rf_domestic, rf_industry, rf_livestock, sfc_water_factor,                  &
-    partition_method
+    partition_method, transfers_speed
 
 !------------------------------------------------------------------------------
 ! Variables below here are not in the namelist.
@@ -280,13 +284,6 @@ IF ( l_water_resources ) THEN
                    "are not available yet.")
   END IF
 
-  IF ( l_water_transfers ) THEN
-    ! These require extra i.o that is not yet coded.
-    CALL ereport ( RoutineName, error_status,                                  &
-                   "l_water_transfers: Water transfers are not available " //  &
-                   "yet.")
-  END IF
-
   !----------------------------------------------------------------------------
   ! Check that a timestep was provided and is reasonable.
   !----------------------------------------------------------------------------
@@ -314,6 +311,14 @@ IF ( l_water_resources ) THEN
   IF ( nwater_use > nwater_use_max ) THEN
     CALL ereport ( RoutineName, error_status,                                  &
                    "Increase size of nwater_use_max." )
+  END IF
+
+  !----------------------------------------------------------------------------
+  ! Check the flow speed in water transfer channels.
+  !----------------------------------------------------------------------------
+  IF ( l_water_transfers .AND. transfers_speed <= 0.0 ) THEN
+    CALL ereport ( RoutineName, error_status,                                  &
+                   "transfers_speed must be > 0." )
   END IF
 
   !----------------------------------------------------------------------------
@@ -749,6 +754,9 @@ CALL jules_print('jules_water_resources_mod',lineBuffer)
 WRITE(lineBuffer,"(A,I0)") ' partition_method = ', partition_method
 CALL jules_print('jules_water_resources_mod',lineBuffer)
 
+WRITE(lineBuffer,"(A,G11.4E2)") ' transfers_speed = ', transfers_speed
+CALL jules_print('jules_water_resources_mod',lineBuffer)
+
 CALL jules_print('jules_water_resources_mod',                                  &
     '- - - - - - end of namelist - - - - - -')
 
@@ -792,7 +800,7 @@ CHARACTER(LEN=errormessagelength) :: iomessage
 ! set number of each type of variable in my_namelist type
 INTEGER, PARAMETER :: no_of_types = 4
 INTEGER, PARAMETER :: n_int = 3
-INTEGER, PARAMETER :: n_real = 4
+INTEGER, PARAMETER :: n_real = 5
 INTEGER, PARAMETER :: n_log = 8
 INTEGER, PARAMETER :: n_chars = nwater_use_max * name_len
 
@@ -805,6 +813,7 @@ TYPE :: my_namelist
   REAL(KIND=real_jlslsm) :: rf_livestock
   REAL(KIND=real_jlslsm) :: rf_industry
   REAL(KIND=real_jlslsm) :: sfc_water_factor
+  REAL(KIND=real_jlslsm) :: transfers_speed
   LOGICAL :: l_prioritise
   LOGICAL :: l_water_domestic
   LOGICAL :: l_water_environment
@@ -849,6 +858,7 @@ IF (mype == 0) THEN
   my_nml % rf_livestock        = rf_livestock
   my_nml % rf_industry         = rf_industry
   my_nml % sfc_water_factor    = sfc_water_factor
+  my_nml % transfers_speed     = transfers_speed
   my_nml % priority            = priority
 
 END IF
@@ -871,6 +881,7 @@ IF (mype /= 0) THEN
   rf_livestock        = my_nml % rf_livestock
   rf_industry         = my_nml % rf_industry
   sfc_water_factor    = my_nml % sfc_water_factor
+  transfers_speed     = my_nml % transfers_speed
   priority            = my_nml % priority
 END IF
 

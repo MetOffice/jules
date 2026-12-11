@@ -684,7 +684,8 @@ DO i = 1,nvars
          'inland_outflow_rp',                                                  &
          'flood_flow', 'flood_flow_prev', 'flood_storage',                     &
          'flood_storage_prev', 'river_channel_flow', 'river_channel_storage',  &
-         'river_depth_prev', 'river_flow_prev', 'res_storage' )
+         'river_depth_prev', 'river_flow_prev', 'res_storage',                 &
+         'transfers_sto_rp' )
     ! Rivers are run on a single task, hence nothing to do here.
 
     !-------------------------------------------------------------------------

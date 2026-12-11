@@ -63,7 +63,7 @@ USE jules_rivers_props_mod, ONLY:                                              &
    x_dim_name, y_dim_name, is_climatology
 
 USE jules_water_resources_mod, ONLY:                                           &
-  l_water_resources
+  l_water_resources, l_water_transfers
 
 USE logging_mod, ONLY: log_fatal, log_info
 USE jules_print_mgr,  ONLY: jules_message
@@ -188,6 +188,12 @@ IF ( i_river_vn == rivers_trip .AND. .NOT. l_coord_latlon ) THEN
   CALL log_fatal(RoutineName,                                                  &
                  'TRIP can only be used with coordinates of latitude and '  // &
                  'longitude.')
+END IF
+! Explicit water transfers also use TRIP, so have the same requirement.
+IF ( l_water_transfers .AND. .NOT. l_coord_latlon ) THEN
+  CALL log_fatal(RoutineName,                                                  &
+                 'Water transfers (l_water_transfers) can only be used '    // &
+                 'with coordinates of latitude and longitude.')
 END IF
 
 !------------------------------------------------------------------------------
@@ -346,6 +352,14 @@ IF ( is_master_task() ) THEN
 
   nvars_optional = nvars_optional + 1
   optional_vars(nvars_optional) = 'rivers_outflow_number'
+
+  ! Explicit water transfers need their own flow direction and routing
+  ! sequence, on the river grid.
+  IF ( l_water_transfers ) THEN
+    nvars_required = nvars_required + 2
+    required_vars(nvars_required-1:nvars_required) =                          &
+      [ 'transfers_direction', 'transfers_sequence ' ]
+  END IF
 
   !----------------------------------------------------------------------------
   ! Check that variables in the namelist have been provided and set up other

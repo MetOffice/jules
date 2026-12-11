@@ -19,7 +19,7 @@ SUBROUTINE surf_couple_rivers(                                                 &
    land_pts, n_wtrac_jls,                                                      &
    !REAL, INTENT(IN)
    abstracted_res_global, abstracted_minor_res_global,                         &
-   net_abstracted_river_global,                                                &
+   net_abstracted_river_global, transfers_inflow_global,                       &
    sub_surf_roff, surf_roff, sub_surf_roff_wtrac, surf_roff_wtrac,             &
    !INTEGER, INTENT(INOUT)
    a_steps_since_riv,                                                          &
@@ -84,7 +84,8 @@ USE jules_irrig_mod,          ONLY: l_irrig_limit !Used in ifdef
 
 USE rivers_regrid_mod,        ONLY: landpts_to_rivpts, rivpts_to_landpts
 
-USE jules_water_resources_mod, ONLY: l_water_resources, sw_river_source
+USE jules_water_resources_mod, ONLY: l_water_resources, l_water_transfers,    &
+                                     sw_river_source
 
 USE jules_water_tracers_mod,  ONLY: l_wtrac_jls
 
@@ -157,6 +158,8 @@ REAL(KIND=real_jlslsm), INTENT(IN) ::                                          &
     ! Water abstracted from minor reservoirs (kg).
   net_abstracted_river_global(global_land_pts),                                &
     ! Net abstraction from rivers (kg).
+  transfers_inflow_global(global_land_pts),                                    &
+    ! Water supplied to the explicit water transfer network (kg).
   surf_roff(land_pts),                                                         &
   ! Surface runoff (kg m-2 s-1)
   sub_surf_roff(land_pts),                                                     &
@@ -253,6 +256,9 @@ REAL(KIND=real_jlslsm), ALLOCATABLE :: abstracted_minor_res_rp(:)
   ! (kg).
 REAL(KIND=real_jlslsm), ALLOCATABLE :: net_abstracted_river_rp(:)
   ! Water abstracted from rivers over river timestep, on river points (kg).
+REAL(KIND=real_jlslsm), ALLOCATABLE :: transfers_inflow_rp(:)
+  ! Water supplied to the explicit water transfer network over river
+  ! timestep, on river points (kg).
 
 #if defined(UM_JULES)
 REAL(KIND=real_jlslsm) ::                                                      &
@@ -384,6 +390,11 @@ IF ( a_steps_since_riv == 0 ) THEN
     IF ( l_water_resources .AND. l_minor_reservoirs ) THEN
       rivers%tot_abstracted_minor_res_global(:) = 0.0
     END IF
+
+    ! Initialise the accumulated inflow to the water transfer network.
+    IF ( l_water_resources .AND. l_water_transfers ) THEN
+      rivers%tot_transfers_inflow_global(:) = 0.0
+    END IF
   END IF
 
 END IF  !  a_steps_since_riv == 0
@@ -444,6 +455,12 @@ ELSE
       CALL accumulate_abstraction( global_land_pts,                            &
                                    abstracted_minor_res_global,                &
                                    rivers%tot_abstracted_minor_res_global )
+    END IF
+
+    ! Accumulate inflow to the water transfer network.
+    IF ( l_water_resources .AND. l_water_transfers ) THEN
+      CALL accumulate_abstraction( global_land_pts, transfers_inflow_global,   &
+                                   rivers%tot_transfers_inflow_global )
     END IF
   END IF
 
@@ -625,6 +642,17 @@ IF ( rivers_call ) THEN
     ALLOCATE(abstracted_minor_res_rp(tmp_river_size), STAT = ERROR)
     error_sum = error_sum + ERROR
 
+    ! Allocate inflow to the water transfer network.
+    IF ( .NOT. l_oasis_rivers .AND. l_water_resources .AND. l_water_transfers  &
+         .AND. is_master_task() ) THEN
+      tmp_river_size = np_rivers
+    ELSE
+      ! Allocate at minimum size.
+      tmp_river_size = 1
+    END IF
+    ALLOCATE(transfers_inflow_rp(tmp_river_size), STAT = ERROR)
+    error_sum = error_sum + ERROR
+
     IF ( error_sum /= 0 ) THEN
       errorstatus = 10
       CALL ereport( RoutineName, errorstatus,                                  &
@@ -640,6 +668,8 @@ IF ( rivers_call ) THEN
       abstracted_minor_res_rp(:) = 0.0
       ! Initialise abstraction from rivers.
       net_abstracted_river_rp(:) = 0.0
+      ! Initialise inflow to the water transfer network.
+      transfers_inflow_rp(:) = 0.0
     END IF
 
     !--------------------------------------------------------------------------
@@ -669,7 +699,7 @@ IF ( rivers_call ) THEN
         ! is done by the OASIS coupler. Only the science routine needs calling.
         CALL rivers_route_rp( sw_river_source, abstracted_res_rp,              &
                               abstracted_minor_res_rp, net_abstracted_river_rp,&
-                              rivers )
+                              transfers_inflow_rp, rivers )
 
       ELSE
 
@@ -735,10 +765,20 @@ IF ( rivers_call ) THEN
                                   abstracted_minor_res_rp )
         END IF
 
+        ! Regrid inflow to the water transfer network (kg).
+        IF ( l_water_resources .AND. l_water_transfers ) THEN
+          CALL landpts_to_rivpts( global_land_pts, np_rivers,                  &
+                                  rivers%map_river_to_land_points,             &
+                                  rivers%global_land_index,                    &
+                                  rivers%rivers_index_rp,                      &
+                                  rivers%tot_transfers_inflow_global,          &
+                                  transfers_inflow_rp )
+        END IF
+
         ! Call the routing science routine.
         CALL rivers_route_rp( sw_river_source, abstracted_res_rp,              &
                               abstracted_minor_res_rp, net_abstracted_river_rp,&
-                              rivers )
+                              transfers_inflow_rp, rivers )
 
         ! Regrid selected outputs from rivers to land grid.
         CALL rivpts_to_landpts( global_land_pts, np_rivers,                    &
@@ -805,6 +845,7 @@ IF ( rivers_call ) THEN
 #endif
 
     ! Deallocate local variables (in reverse order to allocation).
+    DEALLOCATE(transfers_inflow_rp)
     DEALLOCATE(abstracted_res_rp)
     DEALLOCATE(abstracted_minor_res_rp)
     DEALLOCATE(net_abstracted_river_rp)
