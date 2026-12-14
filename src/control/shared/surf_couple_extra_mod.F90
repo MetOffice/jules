@@ -242,7 +242,9 @@ USE sf_diags_mod,             ONLY: sf_diag
 
 USE timestep_mod,             ONLY: timestep
 
-USE veg3_parm_mod,            ONLY: veg3_ctrl,litter_parms,red_parms,soil_parms
+USE veg3_parm_mod,            ONLY: veg3_ctrl,litter_parms,red_parms
+
+USE soil_bgc_4pool_param_mod, ONLY: soil_parms
 
 USE veg3_field_mod,           ONLY: veg_state,red_state
 

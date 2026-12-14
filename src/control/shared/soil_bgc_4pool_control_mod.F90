@@ -54,7 +54,8 @@ SUBROUTINE soil_bgc_4pool_control(                                             &
 ! veg3/RED.
 
 !Only get the data structures - the data comes through the calling tree
-USE veg3_parm_mod,                    ONLY: veg3_ctrl_type, soil_parm_type
+USE veg3_parm_mod,            ONLY: veg3_ctrl_type
+USE soil_bgc_4pool_param_mod, ONLY: soil_parm_type
 USE soil_bgc_4pool_field_mod,  ONLY: soil_state_type
 
 !Access subroutines

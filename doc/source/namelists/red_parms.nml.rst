@@ -6,6 +6,12 @@ parameters relevant to the Robust Ecosystem Demography submodel
 `(RED version 1.0) <https://gmd.copernicus.org/articles/13/4067/2020/>`_.
 Activate RED in the :nml:mem:`JULES_VEGETATION::l_red`.
 
+RED requires the 4-pool soil carbon model, with either layered or single-layer
+soil carbon. Its soil coupling parameters are held in
+``soil_bgc_4pool_param_mod`` and are allocated and initialised through the
+existing RED parameter setup. This separation does not change parameter values
+or the soil carbon calculations.
+
 ``RED_PARMS`` namelist members
 ------------------------------
 
