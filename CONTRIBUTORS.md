@@ -15,3 +15,4 @@
 | nicgedney       | Nic Gedney       | Met Office  | 2026-09-01 |
 | mo-arthurargles | Arthur Argles    | Met Office  | 2026-09-04 |
 | HEBaron         | Helen Baron      | UKCEH       | 2026-08-26 |
+| ericaneininger  | Erica Neininger  | Met Office  | 2026-11-30 |
