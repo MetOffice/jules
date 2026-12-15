@@ -3492,6 +3492,11 @@ CASE ( 'nonlocal_abstracted' )
                                / timestep )
   cube = map_from_land(cube_land)
 
+CASE ( 'nonlocal_received' )
+  ! Convert kg to kg s-1.
+  cube_land = cube_from_array( water_resources%nonlocal_received / timestep )
+  cube = map_from_land(cube_land)
+
 CASE ( 'sw_avail' )
   cube_land = cube_from_array( water_resources%sw_avail_total )
   cube = map_from_land(cube_land)

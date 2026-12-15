@@ -93,6 +93,8 @@ REAL(KIND=real_jlslsm), ALLOCATABLE ::                                         &
     ! Water that is abstracted from surface water sources (kg).
   nonlocal_abstracted_global(:,:),                                             &
     ! Water that is abstracted from nonlocal surface water sources (kg).
+  nonlocal_received_global(:),                                                 &
+    ! Water received from non-local gridboxes (kg).
   sw_avail_global(:,:),                                                        &
     ! Surface water that is available for abstraction from each source (kg).
   sw_avail_total_start_global(:),                                              &
@@ -134,7 +136,8 @@ SUBROUTINE water_resources_control( global_land_pts,                           &
              abstracted_res, abstracted_river,                                 &
              conveyance_loss, demand_unmet, gw_avail_start, gw_nr_abstracted,  &
              nonlocal_abstracted, demand_nl,                                   &
-             sw_abstracted, sw_avail_total, water_removed )
+             sw_abstracted, sw_avail_total, water_removed,                     &
+             nonlocal_received )
 
 !------------------------------------------------------------------------------
 ! Description:
@@ -359,9 +362,11 @@ REAL(KIND=real_jlslsm), INTENT(OUT) ::                                         &
   sw_avail_total(land_pts),                                                    &
     ! Surface water that is available for abstraction at start of timestep,    &
     ! summed over sources (kg).
-  water_removed(land_pts)
+  water_removed(land_pts),                                                     &
     ! Water that is removed from the system during use, e.g. incorporated into
     ! manufactured goods (kg).
+  nonlocal_received(land_pts)
+    ! Water received from non-local gridboxes (kg).
 
 !------------------------------------------------------------------------------
 ! Local parameters
@@ -465,6 +470,9 @@ sw_abstracted(:,:)  = 0.0
 conveyance_loss(:)  = 0.0
 demand_unmet(:,:)   = 0.0
 water_removed(:)    = 0.0
+demand_nl(:,:)           = 0.0
+nonlocal_abstracted(:,:) = 0.0
+nonlocal_received(:)     = 0.0
 ! Initialise diagnostics.
 IF ( l_reservoirs ) THEN
   abstracted_res(:) = 0.0
@@ -588,7 +596,8 @@ IF ( l_water_res_call ) THEN
            sw_abstracted_global, nonlocal_abstracted_global,                   &
            sw_avail_global, water_removed_global,                              &
            conveyance_loss_global, return_flow_gw_global,                      &
-           return_flow_river_global, supply_irrig_global )
+           return_flow_river_global, supply_irrig_global,                      &
+           nonlocal_received_global )
 
     ! If reservoirs are modelled, save abstraction in a new variable.
     IF ( sw_res_source > 0 ) THEN
@@ -633,7 +642,8 @@ IF ( l_water_res_call ) THEN
                              abstracted_river, gw_nr_abstracted,               &
                              return_flow_gw, return_flow_river, sfc_water_frac,&
                              supply_irrig, sw_abstracted, sw_avail_total,      &
-                             nonlocal_abstracted, demand_nl, water_removed )
+                             nonlocal_abstracted, demand_nl, water_removed,    &
+                             nonlocal_received )
 
   !----------------------------------------------------------------------------
   ! Deallocate global arrays.
@@ -1236,6 +1246,8 @@ IF ( l_allocate ) THEN
   error_sum = error_sum + ERROR
   ALLOCATE(nonlocal_abstracted_global(land_size_sw,n_sw_source), STAT = ERROR)
   error_sum = error_sum + ERROR
+  ALLOCATE(nonlocal_received_global(land_size_sw), STAT = ERROR)
+  error_sum = error_sum + ERROR
   ALLOCATE(sw_avail_global(land_size_sw,n_sw_source), STAT = ERROR)
   error_sum = error_sum + ERROR
   ALLOCATE(sw_avail_total_start_global(land_size_sw), STAT = ERROR)
@@ -1263,6 +1275,7 @@ IF ( l_allocate ) THEN
     supply_irrig_global(:)     = 0.0
     sw_abstracted_global(:,:)  = 0.0
     nonlocal_abstracted_global(:,:)  = 0.0
+    nonlocal_received_global(:)      = 0.0
     sw_avail_global(:,:)       = 0.0
     sw_avail_total_start_global(:) = 0.0
     water_removed_global(:)    = 0.0
@@ -1279,6 +1292,9 @@ ELSE
   ! Deallocate arrays, in opposite order to the allocation.
   !----------------------------------------------------------------------------
   IF ( ALLOCATED(water_removed_global) )  DEALLOCATE(water_removed_global)
+  IF ( ALLOCATED(nonlocal_received_global) ) THEN
+    DEALLOCATE(nonlocal_received_global)
+  END IF
   IF ( ALLOCATED(sw_avail_total_start_global) ) THEN
     DEALLOCATE(sw_avail_total_start_global)
   END IF
@@ -1422,7 +1438,8 @@ SUBROUTINE scatter_global_water( conveyance_loss, demand_unmet, gw_abstracted, &
                                  gw_nr_abstracted, return_flow_gw,             &
                                  return_flow_river, sfc_water_frac,            &
                                  supply_irrig, sw_abstracted, sw_avail_total,  &
-                                 nonlocal_abstracted, demand_nl, water_removed )
+                                 nonlocal_abstracted, demand_nl, water_removed,&
+                                 nonlocal_received )
 
 !------------------------------------------------------------------------------
 ! Description:
@@ -1480,9 +1497,11 @@ REAL(KIND=real_jlslsm), INTENT(OUT) ::                                         &
   sw_avail_total(land_pts),                                                    &
     ! Surface water that is available for abstraction at start of timestep,
     ! summed over sources (kg).
-  water_removed(land_pts)
+  water_removed(land_pts),                                                     &
     ! Water that is removed from the system during use, e.g. incorporated into
     ! manufactured goods (kg).
+  nonlocal_received(land_pts)
+    ! Water received from non-local gridboxes (kg).
 
 !------------------------------------------------------------------------------
 ! Local parameters
@@ -1547,6 +1566,7 @@ IF ( l_have_surface_water ) THEN
                              nonlocal_abstracted(:,i) )
   END DO
   CALL scatter_land_field( sw_avail_total_start_global, sw_avail_total )
+  CALL scatter_land_field( nonlocal_received_global, nonlocal_received )
 
   IF ( l_reservoirs ) THEN
     CALL scatter_land_field( sw_abstracted_global(:,sw_res_source),            &

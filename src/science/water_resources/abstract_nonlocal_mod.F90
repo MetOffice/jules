@@ -52,7 +52,8 @@ CONTAINS
 SUBROUTINE abstract_nonlocal( global_land_pts, priority_order,                 &
                               nonlocal_network, demand_nl,                     &
                               demand_unmet, sw_abstracted,                     &
-                              nonlocal_abstracted, sw_avail)
+                              nonlocal_abstracted, sw_avail,                 &
+                              nonlocal_received )
 
 USE jules_water_resources_mod, ONLY:                                           &
   nwater_use, l_prioritise, n_sw_source, n_nonlocal_max
@@ -101,6 +102,11 @@ REAL(KIND=real_jlslsm), INTENT(IN OUT) ::                                      &
   sw_avail(global_land_pts,n_sw_source)
     ! Surface water that is available for abstraction (kg).
 
+REAL(KIND=real_jlslsm), INTENT(IN OUT) ::                                      &
+  nonlocal_received(global_land_pts)
+    ! Water received from non-local gridboxes, recorded at the gridbox where
+    ! the demand originates (kg).
+
 !------------------------------------------------------------------------------
 ! Local parameters.
 !------------------------------------------------------------------------------
@@ -125,17 +131,11 @@ REAL(KIND=real_jlslsm) ::                                                      &
 ! Local array variables.
 !------------------------------------------------------------------------------
 REAL(KIND=real_jlslsm) ::                                                      &
-  sw_avail_start(global_land_pts,n_sw_source),                                 &
-    ! Surface water that is available for abstraction, at the start of this
-    ! call (kg).
   demand(nwater_use)
     ! Updating demand (kg).
 
 !------------------------------------------------------------------------------
 !end of header
-
-! Save the initial amounts of available water.
-sw_avail_start(:,:) = sw_avail(:,:)
 
 DO l = 1, global_land_pts
 
@@ -178,6 +178,10 @@ DO l = 1, global_land_pts
             END IF
             demand_unmet(l,k) = demand_unmet(l,k) - sw_abs
             sw_avail(i,s)     = sw_avail(i,s) - sw_abs
+            ! Record at the donor (i) and at the receiver (l).
+            sw_abstracted(i,s)       = sw_abstracted(i,s) + sw_abs
+            nonlocal_abstracted(i,s) = nonlocal_abstracted(i,s) + sw_abs
+            nonlocal_received(l)     = nonlocal_received(l) + sw_abs
           END DO  !  sources
 
         END DO  !  j (water uses)
@@ -203,6 +207,10 @@ DO l = 1, global_land_pts
               tot_sw_demand = tot_sw_demand - sw_abs
             END IF
             sw_avail(i,s) = sw_avail(i,s) - sw_abs
+            ! Record at the donor (i) and at the receiver (l).
+            sw_abstracted(i,s)       = sw_abstracted(i,s) + sw_abs
+            nonlocal_abstracted(i,s) = nonlocal_abstracted(i,s) + sw_abs
+            nonlocal_received(l)     = nonlocal_received(l) + sw_abs
           END DO  !  sources
 
         ELSE
@@ -212,7 +220,12 @@ DO l = 1, global_land_pts
                               tot_sw_avail / tot_sw_demand
           demand(:)  = demand(:) * (1.0 - tot_sw_avail / tot_sw_demand)
           ! All sources of water have been exhausted
-          sw_avail(i,:) = 0.0
+          DO s = 1, n_sw_source
+            sw_abstracted(i,s)       = sw_abstracted(i,s) + sw_avail(i,s)
+            nonlocal_abstracted(i,s) = nonlocal_abstracted(i,s) + sw_avail(i,s)
+            nonlocal_received(l)     = nonlocal_received(l) + sw_avail(i,s)
+            sw_avail(i,s)            = 0.0
+          END DO
 
         END IF  !  tot_sw_demand v. tot_sw_avail
 
@@ -223,10 +236,6 @@ DO l = 1, global_land_pts
   END DO  !  nonlocal_network loop
 
 END DO  !  global_land_pts loop
-
-! Calculate the abstraction from each surface water source
-sw_abstracted(:,:) = sw_abstracted(:,:) + sw_avail_start(:,:) - sw_avail(:,:)
-nonlocal_abstracted(:,:) = sw_avail_start(:,:) - sw_avail(:,:)
 
 RETURN
 END SUBROUTINE abstract_nonlocal

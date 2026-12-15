@@ -9721,4 +9721,17 @@ DATA metadata(751) / var_metadata(                                             &
 ! Units
     "kg s-1"                                                                   &
   ) /
+!-----------------------------------------------------------------------------
+! Metadata for nonlocal_received
+!-----------------------------------------------------------------------------
+DATA metadata(752) / var_metadata(                                             &
+! String identifier
+    'nonlocal_received',                                                       &
+! Variable type
+    var_type_surface,                                                          &
+! Long name
+    "Water received from non-local surface water",                             &
+! Units
+    "kg s-1"                                                                   &
+  ) /
 #endif

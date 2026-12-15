@@ -885,7 +885,8 @@ CASE ( jules )
            water_resources%gw_nr_abstracted,                                   &
            water_resources%nonlocal_abstracted, water_resources%demand_nl,     &
            water_resources%sw_abstracted,                                      &
-           water_resources%sw_avail_total, water_resources%water_removed )
+           water_resources%sw_avail_total, water_resources%water_removed,      &
+           water_resources%nonlocal_received )
   END IF
 #endif
 

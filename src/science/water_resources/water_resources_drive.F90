@@ -50,7 +50,8 @@ SUBROUTINE water_resources_drive( global_land_pts, priority_order,             &
                                   sw_abstracted, nonlocal_abstracted,          &
                                   sw_avail, water_removed,                     &
                                   conveyance_loss, return_flow_gw,             &
-                                  return_flow_river, supply_irrig )
+                                  return_flow_river, supply_irrig,             &
+                                  nonlocal_received )
 
 !------------------------------------------------------------------------------
 ! Description:
@@ -133,8 +134,10 @@ REAL(KIND=real_jlslsm), INTENT(OUT) ::                                         &
     ! Water that is returned to renewable groundwater after use (kg).
   return_flow_river(global_land_pts),                                          &
     ! Water that is returned to rivers after use (kg).
-  supply_irrig(global_land_pts)
+  supply_irrig(global_land_pts),                                               &
     ! Water supplied for irrigation (kg).
+  nonlocal_received(global_land_pts)
+    ! Water received from non-local gridboxes (kg).
 
 !------------------------------------------------------------------------------
 ! Local parameters
@@ -198,6 +201,7 @@ CALL split_demands( global_land_pts, demand_accum, sfc_water_frac, demand_sw,  &
 !------------------------------------------------------------------------------
 demand_nl(:,:)           = 0.0
 nonlocal_abstracted(:,:) = 0.0
+nonlocal_received(:)     = 0.0
 IF ( l_nonlocal_abstraction ) THEN
   CALL nonlocal_abstraction_frac( global_land_pts, nonlocal_network, sw_avail, &
                                   demand_sw, demand_nl )
@@ -223,7 +227,7 @@ IF ( l_nonlocal_abstraction ) THEN
 
   CALL abstract_nonlocal( global_land_pts, priority_order, nonlocal_network,   &
                          demand_nl, demand_unmet, sw_abstracted,               &
-                         nonlocal_abstracted, sw_avail )
+                         nonlocal_abstracted, sw_avail, nonlocal_received )
 END IF
 
 !------------------------------------------------------------------------------

@@ -108,6 +108,8 @@ TYPE :: water_resources_data_type
       ! Water abstracted from surface water sources (kg).
     nonlocal_abstracted(:,:),                                                  &
       ! Water abstracted from non-local surface water sources (kg).
+    nonlocal_received(:),                                                      &
+      ! Water received from non-local gridboxes (kg).
     sw_avail_total(:),                                                         &
       ! Surface water that is available for abstraction at start of timestep,
       ! summed over sources (kg).
@@ -150,6 +152,7 @@ TYPE :: water_resources_type
   REAL(KIND=real_jlslsm), POINTER :: gw_nr_abstracted(:)
   REAL(KIND=real_jlslsm), POINTER :: sw_abstracted(:,:)
   REAL(KIND=real_jlslsm), POINTER :: nonlocal_abstracted(:,:)
+  REAL(KIND=real_jlslsm), POINTER :: nonlocal_received(:)
   REAL(KIND=real_jlslsm), POINTER :: sw_avail_total(:)
   REAL(KIND=real_jlslsm), POINTER :: abstracted_res(:)
   REAL(KIND=real_jlslsm), POINTER :: abstracted_minor_res(:)
@@ -377,6 +380,7 @@ ALLOCATE( water_resources_data%gw_nr_abstracted(land_pts_gw) )
 ! Surface water variables.
 ALLOCATE( water_resources_data%sw_abstracted(land_pts_sw,n_sw_source_dim) )
 ALLOCATE( water_resources_data%nonlocal_abstracted(land_pts_sw,n_sw_source_dim) )
+ALLOCATE( water_resources_data%nonlocal_received(land_pts_sw) )
 ALLOCATE( water_resources_data%sw_avail_total(land_pts_sw) )
 ! Diagnostics.
 ALLOCATE( water_resources_data%abstracted_res(land_pts_res) )
@@ -406,6 +410,7 @@ water_resources_data%gw_avail(:)              = 0.0
 water_resources_data%gw_nr_abstracted(:)      = 0.0
 water_resources_data%sw_abstracted(:,:)       = 0.0
 water_resources_data%nonlocal_abstracted(:,:) = 0.0
+water_resources_data%nonlocal_received(:)     = 0.0
 water_resources_data%sw_avail_total(:)        = 0.0
 water_resources_data%abstracted_res(:)        = 0.0
 water_resources_data%abstracted_minor_res(:)  = 0.0
@@ -454,6 +459,7 @@ DEALLOCATE( water_resources_data%abstracted_river )
 DEALLOCATE( water_resources_data%abstracted_minor_res )
 DEALLOCATE( water_resources_data%abstracted_res )
 DEALLOCATE( water_resources_data%sw_avail_total )
+DEALLOCATE( water_resources_data%nonlocal_received )
 DEALLOCATE( water_resources_data%nonlocal_abstracted )
 DEALLOCATE( water_resources_data%sw_abstracted )
 DEALLOCATE( water_resources_data%gw_nr_abstracted )
@@ -543,6 +549,8 @@ water_resources%gw_nr_abstracted => water_resources_data%gw_nr_abstracted
 water_resources%sw_abstracted    => water_resources_data%sw_abstracted
 water_resources%nonlocal_abstracted                                            &
                 => water_resources_data%nonlocal_abstracted
+water_resources%nonlocal_received                                              &
+                 => water_resources_data%nonlocal_received
 water_resources%sw_avail_total   => water_resources_data%sw_avail_total
 water_resources%abstracted_res   => water_resources_data%abstracted_res
 water_resources%abstracted_minor_res                                           &
@@ -600,6 +608,7 @@ NULLIFY( water_resources%gw_avail )
 NULLIFY( water_resources%gw_nr_abstracted )
 NULLIFY( water_resources%sw_abstracted )
 NULLIFY( water_resources%nonlocal_abstracted )
+NULLIFY( water_resources%nonlocal_received )
 NULLIFY( water_resources%sw_avail_total )
 NULLIFY( water_resources%abstracted_res )
 NULLIFY( water_resources%abstracted_minor_res )
