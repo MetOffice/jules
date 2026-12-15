@@ -52,7 +52,7 @@ CONTAINS
 SUBROUTINE abstract_nonlocal( global_land_pts, priority_order,                 &
                               nonlocal_network, demand_nl,                     &
                               demand_unmet, sw_abstracted,                     &
-                              nonlocal_abstracted, sw_avail,                 &
+                              nonlocal_abstracted, sw_avail,                   &
                               nonlocal_received )
 
 USE jules_water_resources_mod, ONLY:                                           &
