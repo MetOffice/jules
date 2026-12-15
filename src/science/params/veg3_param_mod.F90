@@ -301,6 +301,7 @@ IMPLICIT NONE
 
 ! Work variables
 INTEGER :: error_sum
+INTEGER :: error_status
 CHARACTER(LEN=*), PARAMETER :: RoutineName='CHECK_JULES_RED_PARMS'
 
 !-----------------------------------------------------------------------------
@@ -311,7 +312,8 @@ error_sum = 0
 IF ( l_red ) THEN
 
 #if defined(UM_JULES)
-  CALL ereport(RoutineName, 1,                                                 &
+  error_status = 1
+  CALL ereport(RoutineName, error_status,                                      &
     "RED soil carbon coupling is not supported in UM_JULES")
 #endif
 
