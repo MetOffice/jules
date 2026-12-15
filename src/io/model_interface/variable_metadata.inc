@@ -5,6 +5,9 @@
 ! which you should have received as part of this distribution.
 ! *****************************COPYRIGHT**************************************
 
+! Some of the content of this file has been produced with the assistance of
+! Met Office Github Copilot Enterprise.
+
 !-----------------------------------------------------------------------------
 ! DATA statements for variable metadata
 !-----------------------------------------------------------------------------
@@ -9713,5 +9716,9 @@ DATA metadata(752) / var_metadata(                                             &
 DATA metadata(753) / var_metadata(                                             &
     'cnsrv_veg_veg3', var_type_surface,                                        &
     "Error in veg3 vegetation carbon conservation", "kg m-2"                   &
+  ) /
+DATA metadata(754) / var_metadata(                                             &
+    'nbp_gb', var_type_surface,                                                &
+    "Gridbox net biosphere productivity", "kg m-2 (360days)-1"                 &
   ) /
 #endif
