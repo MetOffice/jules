@@ -317,7 +317,7 @@ IF (asteps_since_triffid == veg3_ctrl%nstep_trif) THEN
                   )
 
   !Update Vegetation State
-  CALL red_veg3_couple(ainfo)
+  CALL red_veg3_couple(ainfo, l_dynamics=.TRUE.)
 
   !Partition Density Dependent Litter
 

@@ -73,6 +73,8 @@ dt_red
 !-----------------------------------------------------------------------------
 INTEGER                ::l,n,k,j
 
+REAL :: carbon_before ! Cohort carbon per gridbox area [kg C m-2].
+
 REAL                   ::                                                      &
 P_s(land_pts,nnpft),                                                           &
               !  Total gridbox carbon assimilate devoted to recruitment.
@@ -88,6 +90,7 @@ frac_shade(land_pts,nnpft)
 
 ! Initialise vars
 veg_state%mort_litC(:,:)    = 0.0
+veg_state%cnsrv_veg_red(:)  = 0.0
 P_s(:,:)                    = 0.0
 g0(:,:)                     = 0.0
 frac_shade(:,:)             = 0.0
@@ -118,6 +121,9 @@ DO l = 1,land_pts
     END DO
 
     ! Call to update the PFT number density.
+    k = red_parms%mclass(n)
+    carbon_before = DOT_PRODUCT(red_state%plantNumDensity(l,n,1:k),            &
+                                red_state%mass_cohort(n,1:k))
     CALL update_pft_size_structure(                                            &
       !IN sizing
       red_parms%mclass(n),                                                     &
@@ -138,6 +144,11 @@ DO l = 1,land_pts
       !OUT diagnostics
       veg_state%mort_litC(l,n)                                                 &
       )
+
+    veg_state%cnsrv_veg_red(l) = veg_state%cnsrv_veg_red(l) +                  &
+      (DOT_PRODUCT(red_state%plantNumDensity(l,n,1:k),                         &
+                   red_state%mass_cohort(n,1:k)) - carbon_before) -            &
+      (growth(l,n) * veg_state%frac(l,n) - veg_state%mort_litC(l,n)) * dt_red
 
       ! Divide mort_litC by the PFT fraction (not re-estimated yet)
     IF (veg_state%frac(l,n) > 0.0) THEN
@@ -246,7 +257,7 @@ IF (growth < 0.0) THEN
 
   ! Adjust g0 to account for the loss of recruitment
   IF (plantNumDensity_g_sum > 0) THEN
-    g0 = G_struct / plantNumDensity_g_sum
+    g0 = P_a / plantNumDensity_g_sum
   END IF
 
 END IF
@@ -351,19 +362,15 @@ frac_check
 ! Initialise vars
 mort_litC               = 0.0
 frac_check              = 0.0
-g_mass(:)               = 0.0
 dplantNumDensity_dt(:)  = 0.0
 flux_in(:)              = 0.0
 flux_out(:)             = 0.0
 
+! Precompute growth for every cohort so downward transfers can use the
+! metabolic scaling of the cohort above.
+g_mass(:) = g0 * g_mass_scale(:)
+
 DO k = 1, mclass
-
-  ! Metabolic (phi_g) scaling of growth across the mass classes. When growth
-  ! is negative, this represents the equivalent scaling of litterfall losses:
-  ! litter is dominated by leaf and fine root turnover, which scale with
-  ! metabolic rate (mass**phi_g) rather than with mass itself.
-  g_mass(k) = g0 * g_mass_scale(k)
-
   IF (growth < 0.0) THEN
     ! Negative growth is represented as a downward shrinkage flux of
     ! individuals through the mass classes.

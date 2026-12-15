@@ -9695,4 +9695,23 @@ DATA metadata(749) / var_metadata(                                             &
 ! Units
     "kg s-1"                                                                   &
   ) /
+!-----------------------------------------------------------------------------
+! RED/veg3 carbon conservation diagnostics
+!-----------------------------------------------------------------------------
+DATA metadata(750) / var_metadata(                                             &
+    'cnsrv_carbon_veg3', var_type_surface,                                     &
+    "Error in land carbon conservation in veg3 routine", "kg m-2"             &
+  ) /
+DATA metadata(751) / var_metadata(                                             &
+    'cnsrv_soil_4pool', var_type_surface,                                      &
+    "Error in four-pool soil carbon conservation", "kg m-2"                   &
+  ) /
+DATA metadata(752) / var_metadata(                                             &
+    'cnsrv_veg_red', var_type_surface,                                         &
+    "Error in RED cohort carbon conservation", "kg m-2"                       &
+  ) /
+DATA metadata(753) / var_metadata(                                             &
+    'cnsrv_veg_veg3', var_type_surface,                                        &
+    "Error in veg3 vegetation carbon conservation", "kg m-2"                  &
+  ) /
 #endif

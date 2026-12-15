@@ -246,7 +246,8 @@ USE veg3_parm_mod,            ONLY: veg3_ctrl,litter_parms,red_parms
 
 USE soil_bgc_4pool_param_mod, ONLY: soil_parms
 
-USE veg3_field_mod,           ONLY: veg_state,red_state
+USE veg3_field_mod,           ONLY: veg_state,red_state,                       &
+                                    veg3_land_carbon_diagnostics
 
 USE soil_bgc_4pool_field_mod, ONLY: soil_state
 
@@ -1129,8 +1130,11 @@ CASE ( jules )
         IF (veg_index_pts > 0 .AND. l_veg_step) THEN
           CALL soil_bgc_4pool_control(                                         &
                       veg_index_pts,veg_index,land_pts,nnpft,veg3_ctrl,        &
-                      soil_parms,veg_state%frac(:,1:nnpft),veg_state%litCpft,  &
+                      soil_parms,veg_state%litCpft_gb,                         &
                       veg_state%litC,soil_state)
+          CALL veg3_land_carbon_diagnostics(veg_index(1:veg_index_pts),        &
+                      soil_state%resp_s_to_atmos_gb,                           &
+                      soil_state%cnsrv_soil_4pool)
         END IF
 
         ! Update the physical state of the land

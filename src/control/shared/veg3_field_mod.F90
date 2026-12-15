@@ -103,6 +103,16 @@ TYPE :: veg_state_type
               ! Total litter carbon flux per gridbox. (kg C m-2 (360d)-1)
 
   REAL, ALLOCATABLE ::                                                         &
+        cnsrv_carbon_veg3(:),                                                  &
+              ! Coupled land carbon residual [kg C m-2].
+        cnsrv_veg_red(:),                                                      &
+              ! RED cohort carbon residual [kg C m-2].
+        cnsrv_veg_veg3(:),                                                     &
+              ! Vegetation-to-soil coupling carbon residual [kg C m-2].
+        nbp_gb(:),                                                             &
+              ! Net biosphere productivity [kg C m-2 (360d)-1].
+        litCpft_gb(:,:),                                                       &
+              ! Litter carbon from each PFT per gridbox area [kg C m-2 (360d)-1].
         mort_litC(:,:)
               ! Mortality/demographic litter carbon flux from vegetation
               ! dynamics, normalised per unit PFT canopy area (kg C m-2 s-1).
@@ -138,7 +148,7 @@ PRIVATE
 
 !Expose routines
 PUBLIC :: veg3_field_init, veg3_field_allocate, veg3_field_deallocate,         &
-          veg3_field_assoc, red_veg3_couple
+          veg3_field_assoc, red_veg3_couple, veg3_land_carbon_diagnostics
 
 !Expose data
 PUBLIC :: veg_state, red_state
@@ -187,6 +197,11 @@ ALLOCATE(veg_state%root_litC    ( land_pts, nnpft) )
 ALLOCATE(veg_state%wood_litC    ( land_pts, nnpft) )
 ALLOCATE(veg_state%litCpft     ( land_pts, nnpft) )
 ALLOCATE(veg_state%litC         ( land_pts) )
+ALLOCATE(veg_state%cnsrv_carbon_veg3(land_pts))
+ALLOCATE(veg_state%cnsrv_veg_red(land_pts))
+ALLOCATE(veg_state%cnsrv_veg_veg3(land_pts))
+ALLOCATE(veg_state%nbp_gb(land_pts))
+ALLOCATE(veg_state%litCpft_gb   ( land_pts, nnpft) )
 ALLOCATE(veg_state%mort_litC    ( land_pts, nnpft) )
 
 !Initialise
@@ -216,6 +231,11 @@ veg_state%root_litC(:,:)       = 0.0
 veg_state%wood_litC(:,:)       = 0.0
 veg_state%litCpft(:,:)         = 0.0
 veg_state%litC(:)              = 0.0
+veg_state%cnsrv_carbon_veg3(:) = 0.0
+veg_state%cnsrv_veg_red(:)     = 0.0
+veg_state%cnsrv_veg_veg3(:)    = 0.0
+veg_state%nbp_gb(:)            = 0.0
+veg_state%litCpft_gb(:,:)      = 0.0
 veg_state%mort_litC(:,:)       = 0.0
 
 ! RED
@@ -252,8 +272,8 @@ SUBROUTINE veg3_field_deallocate()
 ! done, otherwise the original local allocations become orphaned (leaked) -
 ! this can be a significant leak for red_state%plantNumDensity in particular.
 !
-! Note: veg_state%phen, veg_state%npp_acc, veg_state%mort_litC,
-! and the red_state ALLOCATABLE components (mass_cohort,
+! Note: the local veg_state carbon diagnostics, phen, npp_acc, litCpft_gb,
+! veg_state%mort_litC, and the red_state ALLOCATABLE components (mass_cohort,
 ! ht_mass, lai_bal_mass, crwn_area_mass, g_mass_scale, mort) are
 ! deliberately NOT included here. None of these are re-associated in
 ! veg3_field_assoc (the red_state ones are ALLOCATABLE rather than
@@ -458,7 +478,7 @@ IF (l_red .AND. l_triffid) THEN
   END DO
 
   ! Initialise veg state from red prognostic
-  CALL red_veg3_couple(ainfo)
+  CALL red_veg3_couple(ainfo, l_dynamics=.FALSE.)
 
   !-----------------------------------------------------------------------------
   ! AJW <<END
@@ -533,7 +553,7 @@ RETURN
 END SUBROUTINE veg3_field_init
 !-----------------------------------------------------------------------------
 
-SUBROUTINE red_veg3_couple(ainfo)
+SUBROUTINE red_veg3_couple(ainfo, l_dynamics)
 !-----------------------------------------------------------------------------
 ! Main coupling routine to aggregate between mass tiles to pft properties
 ! provides diagnostics and the main coupling fields back to JULES
@@ -550,6 +570,8 @@ USE conversions_mod, ONLY: rsec_per_day
 USE veg3_parm_mod, ONLY: veg3_ctrl
 
 IMPLICIT NONE
+
+LOGICAL, INTENT(IN) :: l_dynamics ! A vegetation dynamics step has completed.
 
 !-----------------------------------------------------------------------------
 ! Arguments with INTENT(INOUT).
@@ -574,6 +596,9 @@ REAL :: frac_flux(land_pts,nnpft)
 
 frac_old(:,:) = veg_state%frac(:,1:nnpft)
 vegCpft_old(:,:) = veg_state%vegCpft(:,:)
+
+! NPP accumulated over this coupling step used the old PFT area.
+veg_state%npp_n_gb(:) = SUM(veg_state%npp_dr_out * frac_old, DIM=2)
 
 veg_state%vegCpft(:,:)  = 0.0
 veg_state%lai_bal(:,:)  = 0.0
@@ -619,18 +644,15 @@ DO n = 1,nnpft
     ! TRIFFID's own frac_flux normalisation of lit_c).
     frac_flux(l,n) = 0.5 * (frac_old(l,n) + veg_state%frac(l,n))
 
-    ! Derive litCpft implicitly from carbon conservation (NPP minus the
-    ! change in standing PFT carbon), which guarantees the litter flux is
-    ! consistent with the actual change in vegetation carbon.
-    CALL litCpft_implicit(veg_state%npp_dr_out(l,n), frac_old(l,n),            &
-                           veg_state%frac(l,n), frac_flux(l,n),                &
-                           vegCpft_old(l,n), veg_state%vegCpft(l,n),           &
-                           veg3_ctrl%dt_red, veg_state%litCpft(l,n))
+    CALL litCpft_gridbox(veg_state%npp_dr_out(l,n), frac_old(l,n),             &
+                         veg_state%frac(l,n), vegCpft_old(l,n),                &
+                         veg_state%vegCpft(l,n), veg3_ctrl%dt_red,             &
+                         veg_state%litCpft_gb(l,n))
 
-    ! Rescale NPP and litterfall fluxes by frac_old/frac_flux so the total
-    ! gridbox flux is retained under the new PFT area. Left unchanged if
-    ! frac_flux is zero.
+    ! Normalise the per-PFT-area diagnostics using the same midpoint area.
+    veg_state%litCpft(l,n) = 0.0
     IF (frac_flux(l,n) > 0.0) THEN
+      veg_state%litCpft(l,n) = veg_state%litCpft_gb(l,n) / frac_flux(l,n)
       veg_state%npp_dr_out(l,n) = veg_state%npp_dr_out(l,n) * frac_old(l,n)    &
                                    / frac_flux(l,n)
       veg_state%leaf_litC(l,n)  = veg_state%leaf_litC(l,n)  * frac_old(l,n)    &
@@ -655,8 +677,9 @@ END DO
 ! would otherwise divide by zero when a point has no litter). If there is
 ! no litter, make it a very small positive value.
 DO l = 1,land_pts
-  IF (SUM(veg_state%litCpft(l,:)) == 0.0) THEN
+  IF (ALL(ABS(veg_state%litCpft_gb(l,:)) <= 0.0)) THEN
     veg_state%litCpft(l,1) = TINY(0.0)
+    veg_state%litCpft_gb(l,1) = veg_state%litCpft(l,1) * veg_state%frac(l,1)
   END IF
 END DO
 
@@ -665,20 +688,45 @@ veg_state%vegC = pfttiles_to_gbm(veg_state%vegCpft,ainfo,                      &
                               frac_surft_in = veg_state%frac)
 
 ! Aggregate the per-PFT litter contributions for the gridbox total
-veg_state%litC(:) = pfttiles_to_gbm(veg_state%litCpft,ainfo,                   &
-                  frac_surft_in = veg_state%frac)
+veg_state%litC(:) = SUM(veg_state%litCpft_gb, DIM=2)
 
-! Aggregate the per-PFT NPP driving RED to gridbox mean diagnostics.
+IF (l_dynamics) THEN
+  veg_state%cnsrv_veg_veg3(:) = SUM(veg_state%vegCpft *                        &
+    veg_state%frac(:,1:nnpft) - vegCpft_old * frac_old, DIM=2) -               &
+    (veg_state%npp_n_gb - veg_state%litC) *                                    &
+    (veg3_ctrl%dt_red / (rsec_per_day * 360.0))
+END IF
+
 ! npp_dr_out is in kg C m-2 (360d)-1, matching npp_n_gb's units directly.
 ! npp_gb instead uses kg C m-2 s-1, so is converted back from (360d)-1.
 ! Nitrogen is not yet coupled to veg3/RED, so npp_n_gb is currently just
 ! the (360d)-1 equivalent of npp_gb.
-veg_state%npp_n_gb(:) = pfttiles_to_gbm(veg_state%npp_dr_out,ainfo,            &
-                       frac_surft_in = veg_state%frac)
 veg_state%npp_gb(:) = veg_state%npp_n_gb(:) / (rsec_per_day * 360.0)
 
 RETURN
 END SUBROUTINE red_veg3_couple
+
+!-----------------------------------------------------------------------------
+SUBROUTINE veg3_land_carbon_diagnostics(veg_index, resp_to_atmos, cnsrv_soil)
+
+IMPLICIT NONE
+
+INTEGER, INTENT(IN) :: veg_index(:) ! Land indices updated by the soil model.
+REAL, INTENT(IN) :: resp_to_atmos(:,:) ! Soil respiration [kg C m-2 (360d)-1].
+REAL, INTENT(IN) :: cnsrv_soil(:) ! Soil carbon residual [kg C m-2].
+
+INTEGER :: k, l
+
+veg_state%cnsrv_carbon_veg3(:) = 0.0
+veg_state%nbp_gb(:) = 0.0
+DO k = 1, SIZE(veg_index)
+  l = veg_index(k)
+  ! The vegetation and soil residuals cancel the internal litter transfer.
+  veg_state%cnsrv_carbon_veg3(l) = veg_state%cnsrv_veg_veg3(l) + cnsrv_soil(l)
+  veg_state%nbp_gb(l) = veg_state%npp_n_gb(l) - SUM(resp_to_atmos(l,:))
+END DO
+
+END SUBROUTINE veg3_land_carbon_diagnostics
 
 !-----------------------------------------------------------------------------
 SUBROUTINE pft_mean_from_mass_class(                                           &
@@ -770,15 +818,11 @@ END IF
 END SUBROUTINE pft_mean_from_mass_class
 !-----------------------------------------------------------------------------
 
-SUBROUTINE litCpft_implicit(npp_dr, frac_old, frac_new, frac_flux,             &
-                             vegCpft_old, vegCpft_new, dt, litCpft)
+SUBROUTINE litCpft_gridbox(npp_dr, frac_old, frac_new, vegCpft_old,            &
+                          vegCpft_new, dt, litCpft_gb)
 !-----------------------------------------------------------------------------
-! Derives the PFT litter flux implicitly from carbon conservation (NPP minus
-! the change in standing PFT carbon), rather than summing the explicit
-! leaf/root/wood/mortality litter fluxes:
-!   litCpft = npp_dr - d(vegCpft*frac) / (frac_flux*dt) * rsec_per_day*360
-! frac_flux (the midpoint of frac_old and frac_new) normalises the fluxes,
-! mirroring TRIFFID's own frac_flux normalisation of lit_c.
+! Gridbox litter is NPP on the old PFT area minus the rate of change of the
+! gridbox vegetation carbon stock.
 !-----------------------------------------------------------------------------
 USE conversions_mod, ONLY: rsec_per_day
 
@@ -789,29 +833,21 @@ REAL, INTENT(IN)  :: npp_dr
               !  (kg C m-2 (360d)-1)
 REAL, INTENT(IN)  :: frac_old, frac_new
               !  PFT fraction before/after this call. (-)
-REAL, INTENT(IN)  :: frac_flux
-              !  Representative PFT fraction used to normalise the litter
-              !  flux, taken as the midpoint of frac_old and frac_new. (-)
 REAL, INTENT(IN)  :: vegCpft_old, vegCpft_new
               !  PFT carbon density per PFT area before/after this call.
               !  (kg C m-2)
 REAL, INTENT(IN)  :: dt
               !  Vegetation dynamics timestep over which growth was applied
               !  and vegCpft changed. (s)
-REAL, INTENT(OUT) :: litCpft
-              !  Implicit litter flux consistent with carbon conservation.
-              !  (kg C m-2 (360d)-1)
+REAL, INTENT(OUT) :: litCpft_gb
+              !  Litter flux per gridbox area [kg C m-2 (360d)-1].
 
 !End of header
 
-IF (frac_flux > 0.0) THEN
-  litCpft = npp_dr - (vegCpft_new * frac_new - vegCpft_old * frac_old)         &
-            / (frac_flux * dt) * rsec_per_day * 360.0
-ELSE
-  litCpft = 0.0
-END IF
+litCpft_gb = npp_dr * frac_old - (vegCpft_new * frac_new                       &
+             - vegCpft_old * frac_old) / dt * rsec_per_day * 360.0
 
-END SUBROUTINE litCpft_implicit
+END SUBROUTINE litCpft_gridbox
 !-----------------------------------------------------------------------------
 
 END MODULE veg3_field_mod

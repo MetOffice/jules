@@ -81,6 +81,9 @@ TYPE :: soil_state_type
               ! Gaseous N loss. (kg N m-2 (360d)-1)
       resp_s_to_atmos_gb(:,:)
               ! Soil-to-atmosphere respiration flux. (kg C m-2 (360d)-1)
+
+  REAL, ALLOCATABLE :: cnsrv_soil_4pool(:)
+              ! Four-pool carbon residual [kg C m-2]; currently used by RED.
 END TYPE soil_state_type
 
 TYPE(soil_state_type)  :: soil_state
@@ -139,6 +142,7 @@ ALLOCATE(soil_state%resp_s_pot_diag_gb     (land_pts,dim_cslayer,dim_cs1+1))
 ALLOCATE(soil_state%dpm_ratio_gb           (land_pts))
 ALLOCATE(soil_state%n_gas_gb               (land_pts,dim_cslayer))
 ALLOCATE(soil_state%resp_s_to_atmos_gb     (land_pts,dim_cslayer))
+ALLOCATE(soil_state%cnsrv_soil_4pool(land_pts))
 
 !Initialise
 soil_state%cs_pool_soilt(:,:,:,:)           = 0.0
@@ -164,6 +168,7 @@ soil_state%resp_s_pot_diag_gb(:,:,:)        = 0.0
 soil_state%dpm_ratio_gb(:)                  = 0.0
 soil_state%n_gas_gb(:,:)                    = 0.0
 soil_state%resp_s_to_atmos_gb(:,:)          = 0.0
+soil_state%cnsrv_soil_4pool(:)             = 0.0
 
 RETURN
 END SUBROUTINE soil_bgc_4pool_allocate

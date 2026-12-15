@@ -41,7 +41,7 @@ SUBROUTINE soil_bgc_4pool_control(                                             &
                 !IN vegetation-derived fluxes (plain arrays rather than the
                 ! veg_state derived type, so this routine has no dependency
                 ! on the choice of vegetation dynamics model)
-                frac,litCpft,litC,                                             &
+                lit_c_pft_gb,litC,                                             &
                 !INOUT state
                 soil_state                                                     &
                 )
@@ -85,11 +85,8 @@ TYPE(soil_parm_type),INTENT(IN)   :: soil_parms
 ! Reals with INTENT IN
 !-----------------------------------------------------------------------------
 REAL, INTENT(IN) ::                                                            &
-frac(land_pts,nnpft),                                                          &
-    ! PFT fractional coverage of the gridbox (-).
-litCpft(land_pts,nnpft),                                                       &
-    ! Litter carbon flux normalised per unit PFT canopy area.
-    ! (kg C m-2 (360d)-1)
+lit_c_pft_gb(land_pts,nnpft),                                                  &
+    ! Litter carbon flux from each PFT per gridbox area [kg C m-2 (360d)-1].
 litC(land_pts)
     ! Gridbox mean total litter carbon flux. (kg C m-2 (360d)-1)
 
@@ -116,11 +113,6 @@ resp_frac_cspool(land_pts,soil_parms%dim_cslayer,soil_parms%dim_cs1),          &
 resp_s_dr(land_pts,soil_parms%dim_cslayer,5),                                  &
     ! Mean soil respiration for driving the soil carbon update
     ! (kg C/m2/360days). NB 5=dim_cs1+1; the 5th element is workspace.
-lit_c_pft_gb(land_pts,nnpft),                                                  &
-    ! Litter carbon flux from each PFT normalised to gridbox area (i.e.
-    ! litCpft weighted by frac), as required by soilcarb/soilcarb_layers.
-    ! Held as a local copy so the litCpft argument is never modified.
-    ! (kg C/m2/360days)
 lit_n_t_gb(land_pts),                                                          &
     ! Total nitrogen litter (kg N/m2/360days). The nitrogen cycle is not
     ! yet coupled to veg3/RED, so this is always zero.
@@ -212,13 +204,6 @@ DO k = 1,veg_index_pts
 
   END DO
 
-  ! Convert the litter carbon from per-PFT-area to gridbox area units, as
-  ! required by soilcarb/soilcarb_layers. Held in a local array so the
-  ! litCpft argument itself is never modified.
-  DO n = 1,nnpft
-    lit_c_pft_gb(l,n) = litCpft(l,n) * frac(l,n)
-  END DO
-
 END DO
 
 ! Layered vs single-layer 4-pool soil carbon, as per triffid_jls.F90.
@@ -288,6 +273,12 @@ END IF
 
 DO k = 1,veg_index_pts
   l = veg_index(k)
+  ! Match TRIFFID's stock-minus-flux residual, excluding the implicit
+  ! solver correction. The gridbox sum needs no interlayer mixing term.
+  soil_state%cnsrv_soil_4pool(l) =                                             &
+    SUM(soil_state%cs_pool_soilt(l,1,:,1:4)) - SUM(dcs(l,:)) -                 &
+    (litC(l) - burnt_soil(l) - SUM(soil_state%resp_s_to_atmos_gb(l,:)))        &
+    / inv_timestep - implicit_resp_correction(l)
   DO n = 1,soil_parms%dim_cslayer
     cs_tot(l,n) = MAX(1.0e-10, SUM(soil_state%cs_pool_soilt(l,1,n,1:4)))
     denom_resp  = 1.0 / (cs_tot(l,n) * inv_timestep)

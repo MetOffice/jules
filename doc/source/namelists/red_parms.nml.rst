@@ -7,10 +7,10 @@ parameters relevant to the Robust Ecosystem Demography submodel
 Activate RED in the :nml:mem:`JULES_VEGETATION::l_red`.
 
 RED requires the 4-pool soil carbon model, with either layered or single-layer
-soil carbon. Its soil coupling parameters are held in
-``soil_bgc_4pool_param_mod`` and are allocated and initialised through the
-existing RED parameter setup. This separation does not change parameter values
-or the soil carbon calculations.
+soil carbon in standalone JULES. RED soil carbon coupling is not supported in
+the Unified Model (UM). For each PFT, gridbox litter is the NPP on the old PFT
+area minus the rate of change of gridbox vegetation carbon. Soil carbon and
+the gridbox litter diagnostic use the same contributions.
 
 ``RED_PARMS`` namelist members
 ------------------------------
