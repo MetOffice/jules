@@ -20,7 +20,7 @@
 {% if METO_CRAYHOST %}
             -l select=1:ncpus=8:mem=4G:crayhost={{METO_CRAYHOST}}
 {% else %}
-            -l select=1:ncpus=8:mem=4G:
+            -l select=1:ncpus=8:mem=4G
 {% endif %}
         [[[environment]]]
             ROSE_TASK_N_JOBS = 8
