@@ -63,6 +63,7 @@ USE soilcarb_layers_mod, ONLY: soilcarb_layers
 USE soilcarb_mod,        ONLY: soilcarb
 #if !defined(UM_JULES)
 USE soilcarb_mix_mod, ONLY: soilcarb_mix
+USE veg_param,        ONLY: litc_norm
 #endif
 
 !Access some parameters direct from module
@@ -255,14 +256,14 @@ lit_frac(:)     = 1.0
 ! single layer all litter reaches the one layer (lit_frac=1.0) and there is
 ! nothing to mix.
 IF (soil_parms%l_layeredc) THEN
-  ! Calculate vertical profile of litter inputs.
+  ! Use the litter normalisation set after parameter initialisation.
   lit_frac(1) = soil_parms%dzsoil(1) *                                         &
                 EXP( -soil_parms%tau_lit * 0.5 * soil_parms%dzsoil(1) ) /      &
-                soil_parms%litc_norm
+                litc_norm
   DO n = 2,soil_parms%dim_cslayer
     lit_frac(n) = soil_parms%dzsoil(n) * EXP( -soil_parms%tau_lit *            &
                   (SUM(soil_parms%dzsoil(1:n-1)) + 0.5 *                       &
-                  soil_parms%dzsoil(n)) ) / soil_parms%litc_norm
+                  soil_parms%dzsoil(n)) ) / litc_norm
   END DO
 
   ! Calculate the mixing term between soil layers.

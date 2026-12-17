@@ -37,8 +37,6 @@ TYPE :: soil_parm_type
   REAL    :: tau_lit
               ! Litter decomposition rate exponent for the vertical litter
               ! profile [m-1].
-  REAL    :: litc_norm
-              ! Normalisation for the vertical litter profile [m].
   REAL    :: resp_frac_a
   REAL    :: resp_frac_b
   REAL    :: resp_frac_c
@@ -74,7 +72,6 @@ USE jules_soil_biogeochem_mod, ONLY: l_layeredc, soil_bgc_model, tau_lit
 USE ancil_info,               ONLY: dim_cslayer, dim_cs1
 #if !defined(UM_JULES)
 USE jules_soil_mod,           ONLY: dzsoil
-USE veg_param,                ONLY: litc_norm
 #endif
 USE parkind1,                 ONLY: jpim, jprb
 USE yomhook,                  ONLY: lhook, dr_hook
@@ -103,10 +100,8 @@ soil_parms%resp_frac_a    = resp_frac_a_local
 soil_parms%resp_frac_b    = resp_frac_b_local
 soil_parms%resp_frac_c    = resp_frac_c_local
 #if !defined(UM_JULES)
-soil_parms%litc_norm      = litc_norm
 soil_parms%dzsoil(:)      = dzsoil(1:dim_cslayer)
 #else
-soil_parms%litc_norm      = 1.0
 soil_parms%dzsoil(:)      = 0.0
 #endif
 
