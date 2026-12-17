@@ -5,6 +5,9 @@
 ! which you should have received as part of this distribution.
 ! *****************************COPYRIGHT**************************************
 
+! Some of the content of this file has been produced with the assistance of
+! Met Office Github Copilot Enterprise.
+
 FUNCTION extract_var(var_id) RESULT(cube)
 
 USE jules_fields_mod, ONLY: crop_vars, psparms, toppdm, fire_vars, ainfo,      &
@@ -44,7 +47,10 @@ USE jules_radiation_mod, ONLY:                                                 &
   wght_alb
 
 USE jules_vegetation_mod, ONLY:                                                &
-  l_vegdrag_surft
+  l_vegdrag_surft, l_red
+
+USE veg3_field_mod, ONLY: veg_state
+USE soil_bgc_4pool_field_mod, ONLY: soil_state
 
 USE c_z0h_z0m, ONLY:                                                           &
   z0h_z0m
@@ -1604,6 +1610,21 @@ CASE ( 'cnsrv_soil_triffid' )
   cube_land = cube_from_array(REAL(trif_vars%cnsrv_soil_triffid_gb))
   cube = map_from_land(cube_land)
 
+CASE ('cnsrv_carbon_veg3', 'cnsrv_soil_4pool', 'cnsrv_veg_red', 'cnsrv_veg_veg3')
+  IF (.NOT. l_red) CALL log_fatal("extract_var",                               &
+    TRIM(get_string_identifier(var_id)) // " requires l_red=T")
+  SELECT CASE (get_string_identifier(var_id))
+  CASE ('cnsrv_carbon_veg3')
+    cube_land = cube_from_array(veg_state%cnsrv_carbon_veg3)
+  CASE ('cnsrv_soil_4pool')
+    cube_land = cube_from_array(soil_state%cnsrv_soil_4pool)
+  CASE ('cnsrv_veg_red')
+    cube_land = cube_from_array(veg_state%cnsrv_veg_red)
+  CASE ('cnsrv_veg_veg3')
+    cube_land = cube_from_array(veg_state%cnsrv_veg_veg3)
+  END SELECT
+  cube = map_from_land(cube_land)
+
 CASE ( 'cnsrv_prod_triffid' )
   cube_land = cube_from_array(REAL(trif_vars%cnsrv_prod_triffid_gb))
   cube = map_from_land(cube_land)
@@ -1786,7 +1807,10 @@ CASE ( 'npp_n_gb' )
   cube = map_from_land(cube_land)
 
 CASE ( 'nbp_gb' )
-  cube_land = cube_from_array(trif_vars%npp_n_gb                       -       &
+  IF (l_red) THEN
+    cube_land = cube_from_array(veg_state%nbp_gb)
+  ELSE
+    cube_land = cube_from_array(trif_vars%npp_n_gb                     -       &
                               SUM(trif_vars%resp_s_to_atmos_gb(:,:),2) -       &
                               trif_vars%wp_fast_out_gb                 -       &
                               trif_vars%wp_med_out_gb                  -       &
@@ -1795,6 +1819,7 @@ CASE ( 'nbp_gb' )
                               trif_vars%veg_c_fire_emission_gb         -       &
                               trif_vars%burnt_carbon_dpm               -       &
                               trif_vars%burnt_carbon_rpm )
+  END IF
   cube = map_from_land(cube_land)
 
 CASE ( 'n_demand' )

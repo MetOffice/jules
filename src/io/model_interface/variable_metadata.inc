@@ -5,6 +5,9 @@
 ! which you should have received as part of this distribution.
 ! *****************************COPYRIGHT**************************************
 
+! Some of the content of this file has been produced with the assistance of
+! Met Office Github Copilot Enterprise.
+
 !-----------------------------------------------------------------------------
 ! DATA statements for variable metadata
 !-----------------------------------------------------------------------------
@@ -9694,5 +9697,28 @@ DATA metadata(749) / var_metadata(                                             &
     "Water abstracted from reservoirs",                                        &
 ! Units
     "kg s-1"                                                                   &
+  ) /
+!-----------------------------------------------------------------------------
+! RED/veg3 carbon conservation diagnostics
+!-----------------------------------------------------------------------------
+DATA metadata(750) / var_metadata(                                             &
+    'cnsrv_carbon_veg3', var_type_surface,                                     &
+    "Error in land carbon conservation in veg3 routine", "kg m-2"              &
+  ) /
+DATA metadata(751) / var_metadata(                                             &
+    'cnsrv_soil_4pool', var_type_surface,                                      &
+    "Error in four-pool soil carbon conservation", "kg m-2"                    &
+  ) /
+DATA metadata(752) / var_metadata(                                             &
+    'cnsrv_veg_red', var_type_surface,                                         &
+    "Error in RED cohort carbon conservation", "kg m-2"                        &
+  ) /
+DATA metadata(753) / var_metadata(                                             &
+    'cnsrv_veg_veg3', var_type_surface,                                        &
+    "Error in veg3 vegetation carbon conservation", "kg m-2"                   &
+  ) /
+DATA metadata(754) / var_metadata(                                             &
+    'nbp_gb', var_type_surface,                                                &
+    "Gridbox net biosphere productivity", "kg m-2 (360days)-1"                 &
   ) /
 #endif

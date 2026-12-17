@@ -5,6 +5,8 @@
 ! which you should have received as part of this distribution.
 ! *****************************COPYRIGHT**************************************
 
+! Some of the content of this file has been produced with the assistance of
+! Met Office Github Copilot Enterprise.
 
 MODULE model_interface_mod
 
@@ -177,7 +179,7 @@ END TYPE var_metadata
 ! or output. The CABLE land surface model adds 10 prognostics for tiled
 ! soil/snow prognostics.
 
-INTEGER, PARAMETER :: n_vars = 749
+INTEGER, PARAMETER :: n_vars = 754
 TYPE(var_metadata) :: metadata(n_vars)
 
 ! Include the metadata DATA statement

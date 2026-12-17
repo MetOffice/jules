@@ -703,7 +703,8 @@ Vegetation carbon and related fluxes
 +--------------------------+---------------------------------------------------------------------------------------------------+------------+
 | ``nbp_gb``               | Gridbox mean net biosphere productivity. This is NPP minus the sum of all carbon fluxes out of    |            |
 |                          | land: soil respiration, exudates, harvest flux, wood product pool decay fluxes, and loss of       |            |
-|                          | carbon from vegetation and soil due to fire (kg C m\ :sup:`-2` (360days)\ :sup:`-1`)              |            |
+|                          | carbon from vegetation and soil due to fire (kg C m\ :sup:`-2` (360days)\ :sup:`-1`).             |            |
+|                          | In RED/veg3, NBP is NPP minus soil-to-atmosphere respiration; other losses are not yet coupled.   |            |
 +--------------------------+---------------------------------------------------------------------------------------------------+------------+
 | ``resp_p``               | PFT plant respiration carbon flux (kg m\ :sup:`-2` s\ :sup:`-1`).                                 | npft       |
 +--------------------------+---------------------------------------------------------------------------------------------------+------------+
@@ -797,6 +798,18 @@ Vegetation carbon and related fluxes
 | ``cnsrv_veg_triffid``    | Error in vegetation carbon conservation in triffid routine (kg m-2)                               |            |
 +--------------------------+---------------------------------------------------------------------------------------------------+------------+
 | ``cnsrv_soil_triffid``   | Error in soil carbon conservation in triffid routine (kg m-2)                                     |            |
++--------------------------+---------------------------------------------------------------------------------------------------+------------+
+| ``cnsrv_carbon_veg3``    | Error in land carbon conservation in veg3 routine (kg m-2). Sum of the veg3 vegetation and        |            |
+|                          | four-pool soil residuals for the last completed coupled step.                                     |            |
++--------------------------+---------------------------------------------------------------------------------------------------+------------+
+| ``cnsrv_soil_4pool``     | Four-pool soil stock change minus litter input plus atmospheric respiration and soil carbon       |            |
+|                          | losses, accounting for the implicit solver correction as in TRIFFID (kg m-2).                     |            |
+|                          | Currently available only with RED/veg3.                                                           |            |
++--------------------------+---------------------------------------------------------------------------------------------------+------------+
+| ``cnsrv_veg_red``        | RED cohort stock change minus net growth plus demographic litter over a dynamics step (kg m-2).   |            |
++--------------------------+---------------------------------------------------------------------------------------------------+------------+
+| ``cnsrv_veg_veg3``       | PFT stock change minus NPP plus litter sent to soil over a coupling step (kg m-2).                |            |
+|                          | Checks the coupling, not the independent RED cohort budget.                                       |            |
 +--------------------------+---------------------------------------------------------------------------------------------------+------------+
 | ``cnsrv_prod_triffid``   | Error in wood product carbon conservation in triffid routine (kg m-2)                             |            |
 +--------------------------+---------------------------------------------------------------------------------------------------+------------+

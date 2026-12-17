@@ -98,6 +98,7 @@ CONTAINS
 SUBROUTINE veg3_parm_allocate(land_pts,nsurft,nnpft,npft)
 
 USE missing_data_mod, ONLY: rmdi, imdi
+USE soil_bgc_4pool_param_mod, ONLY: soil_bgc_4pool_parm_allocate
 
 IMPLICIT NONE
 INTEGER, INTENT(IN) :: land_pts, nsurft, nnpft, npft
@@ -149,6 +150,8 @@ red_parms%frac_min           = rmdi
 red_parms%comp_coef          = rmdi
 red_parms%mclass_geom_mult   = rmdi
 
+CALL soil_bgc_4pool_parm_allocate()
+
 RETURN
 END SUBROUTINE veg3_parm_allocate
 
@@ -171,6 +174,8 @@ USE timestep_mod,             ONLY: timestep
 USE conversions_mod,          ONLY: rsec_per_day
 
 USE jules_surface_types_mod,  ONLY: soil
+
+USE soil_bgc_4pool_param_mod, ONLY: soil_bgc_4pool_parm_init
 
 IMPLICIT NONE
 
@@ -262,6 +267,8 @@ IF (l_red .AND. l_triffid) THEN
     END DO
   END DO
 
+  CALL soil_bgc_4pool_parm_init()
+
 END IF
 
 RETURN
@@ -288,11 +295,13 @@ SUBROUTINE check_jules_red_parms()
 
 USE ereport_mod,     ONLY: ereport
 USE jules_print_mgr, ONLY: jules_print, jules_message
+USE jules_soil_biogeochem_mod, ONLY: soil_model_4pool, soil_bgc_model
 
 IMPLICIT NONE
 
 ! Work variables
 INTEGER :: error_sum
+INTEGER :: error_status
 CHARACTER(LEN=*), PARAMETER :: RoutineName='CHECK_JULES_RED_PARMS'
 
 !-----------------------------------------------------------------------------
@@ -301,6 +310,21 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName='CHECK_JULES_RED_PARMS'
 !-----------------------------------------------------------------------------
 error_sum = 0
 IF ( l_red ) THEN
+
+#if defined(UM_JULES)
+  error_status = 1
+  CALL ereport(RoutineName, error_status,                                      &
+    "RED soil carbon coupling is not supported in UM_JULES")
+#endif
+
+  ! soil_bgc_4pool_control only supports the 4-pool soil carbon model
+  ! (layered or single-layer).
+  IF ( soil_bgc_model /= soil_model_4pool ) THEN
+    error_sum = error_sum + 1
+    CALL jules_print(RoutineName, "l_red requires soil_bgc_model=" //          &
+      "soil_model_4pool")
+  END IF
+
   IF ( ANY( red_parms%alpha_recrt(:) < 0 ) ) THEN
     error_sum = error_sum + 1
     CALL jules_print(RoutineName, "No value for alpha_recrt")

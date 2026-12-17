@@ -6,6 +6,12 @@ parameters relevant to the Robust Ecosystem Demography submodel
 `(RED version 1.0) <https://gmd.copernicus.org/articles/13/4067/2020/>`_.
 Activate RED in the :nml:mem:`JULES_VEGETATION::l_red`.
 
+RED requires the 4-pool soil carbon model, with either layered or single-layer
+soil carbon in standalone JULES. RED soil carbon coupling is not supported in
+the Unified Model (UM). For each PFT, gridbox litter is the NPP on the old PFT
+area minus the rate of change of gridbox vegetation carbon. Soil carbon and
+the gridbox litter diagnostic use the same contributions.
+
 ``RED_PARMS`` namelist members
 ------------------------------
 
