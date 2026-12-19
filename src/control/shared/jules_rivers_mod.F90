@@ -383,8 +383,23 @@ LOGICAL ::                                                                     &
 ! Further variables for TRIP.
 !------------------------------------------------------------------------------
 INTEGER ::                                                                     &
-   nseqmax   = imdi
+   nseqmax   = imdi                                                            &
                             ! Maximum value of routing grid sequence.
+   ,nseqmax_transfers = imdi
+                            ! Maximum value of the routing sequence of the
+                            ! (explicit) water transfer network.
+
+!------------------------------------------------------------------------------
+! Parameters for explicit water transfers (l_water_transfers=T), which are
+! routed using the TRIP algorithm whichever river routing model is selected.
+! The flow speed (transfers_speed) is set in namelist JULES_WATER_RESOURCES.
+!------------------------------------------------------------------------------
+REAL(KIND=real_jlslsm), PARAMETER ::                                           &
+   transfers_meander = 1.0
+                            ! Meander ratio for water transfer channels - the
+                            ! ratio of actual channel length to the calculated
+                            ! length. Engineered channels are assumed to
+                            ! follow a direct route.
 
 !------------------------------------------------------------------------------
 ! Declarations of 2D ancillary variables. These 2D variables are only used
@@ -693,6 +708,38 @@ TYPE :: rivers_data_type
   REAL, ALLOCATABLE :: tot_abstracted_res_global(:)
                            !  Water abstracted from reservoirs over river
                            !  timestep, on global land points (kg).
+
+  !----------------------------------------------------------------------------
+  ! Explicit water transfers (l_water_transfers=T), routed with TRIP on the
+  ! river points but using their own flow network.
+  !----------------------------------------------------------------------------
+  ! Ancillary arrays defined on full 2D rivers grid.
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: transfers_dir(:,:)
+                            ! Transfer routing direction index. Uses the same
+                            ! encoding as the river direction field: 1-8 are
+                            ! flow directions, 9 marks a transfer outlet
+                            ! (where water is delivered to the river). All
+                            ! other values mean the point is not on a transfer.
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: transfers_seq(:,:)
+                            ! Transfer routing pathway sequence.
+  ! Arrays defined on river points.
+  INTEGER, ALLOCATABLE :: transfers_next_rp(:)
+                            ! Index (river point number) of the next
+                            ! downstream point on the transfer network.
+  INTEGER, ALLOCATABLE :: transfers_seq_rp(:)
+                            ! Transfer routing pathway sequence. Values < 1
+                            ! indicate points that are not on a transfer.
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: transfers_sto_rp(:)
+                            ! Water storage in transfer channels (kg).
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: tot_transfers_inflow_global(:)
+                            ! Water supplied to the transfer network by the
+                            ! water resource model over the river timestep,
+                            ! on global land points (kg).
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: transfers_flow_rp(:)
+                            ! Flow rate in transfer channels (kg m-2 s-1).
+  REAL(KIND=real_jlslsm), ALLOCATABLE :: transfers_outflow_rp(:)
+                            ! Water delivered from the transfer network to
+                            ! the river at transfer outlets (kg s-1).
 END TYPE rivers_data_type
 
 TYPE :: rivers_type
@@ -777,6 +824,15 @@ TYPE :: rivers_type
   REAL(KIND=real_jlslsm), POINTER :: res_normal_release(:)
   REAL(KIND=real_jlslsm), POINTER :: res_flood_release(:)
   REAL(KIND=real_jlslsm), POINTER :: tot_abstracted_res_global(:)
+  ! Explicit water transfers.
+  REAL(KIND=real_jlslsm), POINTER :: transfers_dir(:,:)
+  REAL(KIND=real_jlslsm), POINTER :: transfers_seq(:,:)
+  INTEGER, POINTER :: transfers_next_rp(:)
+  INTEGER, POINTER :: transfers_seq_rp(:)
+  REAL(KIND=real_jlslsm), POINTER :: transfers_sto_rp(:)
+  REAL(KIND=real_jlslsm), POINTER :: tot_transfers_inflow_global(:)
+  REAL(KIND=real_jlslsm), POINTER :: transfers_flow_rp(:)
+  REAL(KIND=real_jlslsm), POINTER :: transfers_outflow_rp(:)
 END TYPE rivers_type
 
 CONTAINS

@@ -106,6 +106,9 @@ CASE ( 'inland_outflow_rp' )
 CASE ( 'res_storage' )
   CALL file_read_var(FILE, var_id, rivers%res_storage)
 
+CASE ( 'transfers_sto_rp' )
+  CALL file_read_var(FILE, var_id, rivers%transfers_sto_rp)
+
 CASE DEFAULT
   CALL log_fatal( RoutineName,                                                 &
                  "Unexpected variable in dump - " // TRIM(identifier) )

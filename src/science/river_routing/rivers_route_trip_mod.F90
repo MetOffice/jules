@@ -41,20 +41,21 @@ CONTAINS
 !-----------------------------------------------------------------------------
 
 SUBROUTINE rivers_route_trip( sw_river_source, net_abstracted_river_rp,        &
+                              np_rivers, nstep_rivers, nseqmax, river_mouth,   &
+                              rivers_meander, rivers_speed,                    &
                               sfc_runoff, sub_sfc_runoff, outflow, baseflow,   &
                               rivers_outflow_rp, rivers_next_rp,               &
                               rivers_seq_rp, rivers_sto_rp,                    &
                               rivers_boxareas_rp, rivers_lat_rp, rivers_lon_rp,&
                               inland_outflow_rp, land_fraction_rp,             &
+                              l_reservoirs,                                    &
                               abstracted_res_rp,res_cap_current, res_catch,    &
                               res_critical, res_flood,res_emergency,           &
                               res_normal_release, res_flood_release,           &
                               res_storage )
 
 USE jules_rivers_mod, ONLY:                                                    &
-!  imported scalars with intent(in)
-     np_rivers,nstep_rivers,nseqmax,river_mouth,rivers_meander,rivers_speed,   &
-     inland_drainage, l_inland_outflow, l_reservoirs
+     inland_drainage, l_inland_outflow
 
 USE rivers_utils, ONLY:                                                        &
 !  imported procedures
@@ -74,6 +75,31 @@ USE um_types, ONLY: real_jlslsm
 IMPLICIT NONE
 
 !-----------------------------------------------------------------------------
+
+INTEGER, INTENT(IN) ::                                                         &
+!  scalars with intent(in)
+     np_rivers                                                                 &
+     !  number of points in the rivers grid at which routing is calculated
+     ,nstep_rivers                                                             &
+     !  number of model timesteps between calls to river routing
+     ,nseqmax                                                                  &
+     !  maximum value of routing grid sequence
+     ,river_mouth
+     !  value of flow direction (rivers_next_rp) indicating a river mouth
+
+REAL(KIND=real_jlslsm), INTENT(IN) ::                                          &
+!  scalars with intent(in)
+     rivers_meander                                                            &
+     !  meander ratio for rivers - the ratio of actual river length to the
+     !  calculated length
+     ,rivers_speed
+     !  flow speed for rivers (m s-1)
+
+LOGICAL, INTENT(IN) ::                                                         &
+  l_reservoirs
+     ! Switch for reservoirs. If TRUE, flow is routed through reservoirs at
+     ! points where the current reservoir capacity is > 0.
+
 INTEGER, INTENT(IN) ::                                                         &
   sw_river_source
      ! A value > 0 indicates that rivers are used as a source of water for

@@ -19,6 +19,8 @@ USE jules_rivers_mod, ONLY: l_outflow_per_river, i_river_vn, rivers_camaflood, &
                             rivers_rfm, rivers_trip, l_init_storage,           &
                             l_inland_outflow, l_reservoirs, l_minor_reservoirs
 
+USE jules_water_resources_mod, ONLY: l_water_transfers
+
 USE logging_mod, ONLY: log_warn
 
 USE add_to_list_mod, ONLY: add_to_list
@@ -154,6 +156,16 @@ IF ( l_minor_reservoirs ) THEN
   ELSE
     CALL log_warn( RoutineName,                                                &
                   "Storage in minor reservoirs will be initialised to zero.")
+  END IF
+END IF
+
+! Explicit water transfers (routed with TRIP).
+IF ( l_water_transfers ) THEN
+  IF ( read_or_write_dump_local ) THEN
+    CALL add_to_list( 'transfers_sto_rp', nvars, identifiers )
+  ELSE
+    CALL log_warn( RoutineName,                                                &
+                  "Water transfer storage will be initialised to zero.")
   END IF
 END IF
 

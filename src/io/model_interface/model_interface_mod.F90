@@ -177,7 +177,7 @@ END TYPE var_metadata
 ! or output. The CABLE land surface model adds 10 prognostics for tiled
 ! soil/snow prognostics.
 
-INTEGER, PARAMETER :: n_vars = 749
+INTEGER, PARAMETER :: n_vars = 754
 TYPE(var_metadata) :: metadata(n_vars)
 
 ! Include the metadata DATA statement

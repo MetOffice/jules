@@ -48,13 +48,16 @@ from .version82_83 import *
 
 class vn83_txxxx(MacroUpgrade):
 
-    """Upgrade macro from JULES by Author"""
+    """Upgrade macro from JULES by Helen Baron"""
 
     BEFORE_TAG = "vn8.3"
-    AFTER_TAG = "vn8.3_txxxx"
+    AFTER_TAG = "vn8.3_t202"
 
     def upgrade(self, config, meta_config=None):
         """Upgrade a JULES runtime app configuration."""
 
         # Add settings
+        self.add_setting(
+            config, ["namelist:jules_water_resources", "transfers_speed"], "1.0"
+        )
         return config, self.reports

@@ -47,7 +47,8 @@ SUBROUTINE water_resources_drive( global_land_pts, priority_order,             &
                                   gw_nr_abstracted, sfc_water_frac,            &
                                   sw_abstracted, sw_avail, water_removed,      &
                                   conveyance_loss, return_flow_gw,             &
-                                  return_flow_river, supply_irrig )
+                                  return_flow_river, supply_irrig,             &
+                                  supply_transfers )
 
 !------------------------------------------------------------------------------
 ! Description:
@@ -57,8 +58,8 @@ SUBROUTINE water_resources_drive( global_land_pts, priority_order,             &
 USE abstract_local_mod, ONLY: abstract_local, abstract_local_gw
 
 USE jules_water_resources_mod, ONLY: l_have_groundwater, l_water_irrigation,   &
-      n_sw_source, nwater_use, partition_calc_from_stores, partition_method,   &
-      use_environment, use_irrigation
+      l_water_transfers, n_sw_source, nwater_use, partition_calc_from_stores,  &
+      partition_method, use_environment, use_irrigation, use_transfers
 
 IMPLICIT NONE
 
@@ -120,8 +121,10 @@ REAL(KIND=real_jlslsm), INTENT(OUT) ::                                         &
     ! Water that is returned to renewable groundwater after use (kg).
   return_flow_river(global_land_pts),                                          &
     ! Water that is returned to rivers after use (kg).
-  supply_irrig(global_land_pts)
+  supply_irrig(global_land_pts),                                               &
     ! Water supplied for irrigation (kg).
+  supply_transfers(global_land_pts)
+    ! Water supplied to the explicit water transfer network (kg).
 
 !------------------------------------------------------------------------------
 ! Local parameters
@@ -244,6 +247,16 @@ IF ( l_water_irrigation ) THEN
     ! Water supplied is the water abstracted, minus conveyance loss.
     supply_irrig(l) = abstracted_per_use(l,use_irrigation)                     &
                       - conveyance_loss_use(l,use_irrigation)
+  END DO
+END IF
+
+!------------------------------------------------------------------------------
+! Calculate the water supplied to the explicit water transfer network.
+!------------------------------------------------------------------------------
+IF ( l_water_transfers ) THEN
+  DO l = 1, global_land_pts
+    ! Water supplied is the water abstracted (no conveyance loss)
+    supply_transfers(l) = abstracted_per_use(l,use_transfers)
   END DO
 END IF
 
@@ -489,7 +502,7 @@ SUBROUTINE calc_conveyance_loss( global_land_pts, abstracted_per_use,          &
 !------------------------------------------------------------------------------
 
 USE jules_water_resources_mod, ONLY:                                           &
-  nwater_use, use_environment
+  nwater_use, use_environment, use_transfers
 
 IMPLICIT NONE
 
@@ -557,7 +570,7 @@ DO i = 1, nwater_use
   ! Set conveyance loss fraction for this water use, or cycle if conveyance
   ! loss is zero.
   !---------------------------------------------------------------------------
-  IF ( i == use_environment ) THEN
+  IF ( i == use_environment .OR. i == use_transfers ) THEN
     ! No conveyance loss. Nothing more to do for this water use.
     CYCLE
   ELSE

@@ -125,8 +125,10 @@ REAL ::                                                                        &
     ! Net abstraction from rivers (kg m-2)
   abstracted_res_global(land_pts),                                             &
     ! Water abstracted from reservoirs (kg).
-  abstracted_minor_res_global(land_pts)
+  abstracted_minor_res_global(land_pts),                                       &
     ! Water abstracted from minor reservoirs (kg).
+  transfers_inflow_global(land_pts)
+    ! Water supplied to the explicit water transfer network (kg).
 
 REAL(KIND=real_jlslsm) ::                                                      &
   !Passed between river routing and UM diagnostics_riv only
@@ -145,6 +147,7 @@ CHARACTER(LEN=*), PARAMETER  :: RoutineName = 'CONTROL'
 abstracted_res_global(:)           = 0.0
 abstracted_minor_res_global(:)     = 0.0
 net_abstracted_river_global(:)     = 0.0
+transfers_inflow_global(:)         = 0.0
 
 SELECT CASE ( lsm_id )
 CASE ( rivers )
@@ -153,7 +156,7 @@ CASE ( rivers )
      land_pts, n_wtrac_jls,                                                    &
      !REAL, INTENT(IN)
      abstracted_res_global, abstracted_minor_res_global,                       &
-     net_abstracted_river_global,                                              &
+     net_abstracted_river_global, transfers_inflow_global,                     &
      fluxes%sub_surf_roff_gb, fluxes%surf_roff_gb,                             &
      wtrac_jls%sub_surf_roff_gb,  wtrac_jls%surf_roff_gb,                      &
      !INTEGER, INTENT(INOUT)

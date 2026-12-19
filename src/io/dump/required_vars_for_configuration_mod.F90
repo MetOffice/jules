@@ -38,7 +38,7 @@ USE jules_vegetation_mod, ONLY: can_model, can_rad_mod,                        &
                                 photo_acclim, photo_adapt_acclim,              &
                                 l_croprotate, l_trif_biocrop, l_sugar, l_red
 
-USE jules_water_resources_mod, ONLY: l_water_irrigation, l_water_resources,    &
+USE jules_water_resources_mod, ONLY: l_water_resources,                        &
        nwater_use, partition_ancil, partition_method, use_environment
 
 USE jules_irrig_mod, ONLY: l_irrig_dmd
@@ -472,9 +472,9 @@ END IF
 !-----------------------------------------------------------------------------
 ! Set up read/write details for latlon ancil.
 ! Note that latitude and longitude (and projection coordinates) are not
-! handled here.
+! handled here. Gridbox area is needed by the water resource model.
 !-----------------------------------------------------------------------------
-IF ( l_water_irrigation ) THEN
+IF ( l_water_resources ) THEN
   CALL add_to_list( 'grid_area', nvars, identifiers )
 
   ! If not reading from dump, indicate variables come from an ancil file.

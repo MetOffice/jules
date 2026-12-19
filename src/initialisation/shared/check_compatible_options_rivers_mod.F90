@@ -28,7 +28,7 @@ USE jules_rivers_mod,            ONLY: i_river_vn, l_rivers, l_riv_overbank,   &
                                        rivers_rfm, rivers_trip,                &
                                        l_inland_outflow
 USE jules_model_environment_mod, ONLY: lsm_id, rivers
-USE jules_water_resources_mod,   ONLY: l_water_resources
+USE jules_water_resources_mod,   ONLY: l_water_resources, l_water_transfers
 USE overbank_inundation_mod,     ONLY: overbank_hypsometric, overbank_model,   &
                                        overbank_quantiles, overbank_simple,    &
                                        overbank_simple_rosgen
@@ -120,6 +120,19 @@ IF ( l_inland_outflow ) THEN
      "Inland outflow can only be calculated by TRIP; i_river_vn = ", i_river_vn
     CALL jules_print(routinename, jules_message)
   END SELECT
+END IF
+
+! Explicit water transfers are routed through their own channel network using
+! the TRIP algorithm on the river points. The rivers themselves can be routed
+! with standalone TRIP or RFM.
+IF ( l_water_resources .AND. l_water_transfers ) THEN
+  IF ( .NOT. l_rivers .OR.                                                     &
+       ( i_river_vn /= rivers_trip .AND. i_river_vn /= rivers_rfm ) ) THEN
+    ERROR = 1
+    CALL jules_print(routinename,                                              &
+                     "l_water_transfers requires l_rivers=T with TRIP or "  // &
+                     "RFM river routing.")
+  END IF
 END IF
 
 END SUBROUTINE check_compatible_options_rivers

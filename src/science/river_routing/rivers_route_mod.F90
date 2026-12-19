@@ -30,7 +30,7 @@ CONTAINS
 
 SUBROUTINE rivers_route_rp( sw_river_source, abstracted_res_rp,                &
                             abstracted_minor_res_rp, net_abstracted_river_rp,  &
-                            rivers )
+                            transfers_inflow_rp, rivers )
 
 !------------------------------------------------------------------------------
 !
@@ -45,6 +45,7 @@ SUBROUTINE rivers_route_rp( sw_river_source, abstracted_res_rp,                &
 USE jules_rivers_mod, ONLY:                                                    &
 !  imported scalars with intent(in)
      i_river_vn, l_reservoirs, l_minor_reservoirs, np_rivers, nstep_rivers,    &
+     nseqmax, river_mouth, rivers_meander, rivers_speed,                       &
      rivers_camaflood, rivers_rfm, rivers_trip, rivers_type
 
 USE rivers_route_camaflood_mod, ONLY:                                          &
@@ -61,6 +62,11 @@ USE rivers_route_trip_mod, ONLY:                                               &
 
 USE route_minor_reservoirs_mod, ONLY:                                          &
      route_minor_reservoirs
+
+USE route_transfers_mod, ONLY:                                                 &
+     route_transfers
+
+USE jules_water_resources_mod, ONLY: l_water_transfers
 
 USE jules_print_mgr, ONLY:                                                     &
   jules_message,                                                               &
@@ -83,12 +89,20 @@ REAL(KIND=real_jlslsm), INTENT(IN) ::                                          &
   abstracted_minor_res_rp(:),                                                  &
     ! Water abstracted from minor reservoirs over river timestep, on river
     ! points (kg).
-  net_abstracted_river_rp(:)
-    ! Water abstracted from rivers over river timestep, on river points (kg).
+  transfers_inflow_rp(:)
+    ! Water supplied to the explicit water transfer network over river
+    ! timestep, on river points (kg).
 
 !------------------------------------------------------------------------------
 ! Arguments with INTENT(IN OUT)
 !------------------------------------------------------------------------------
+REAL(KIND=real_jlslsm), INTENT(IN OUT) ::                                      &
+  net_abstracted_river_rp(:)
+    ! Net water abstracted from rivers over river timestep, on river points
+    ! (kg). On input this is the abstraction calculated by the water resource
+    ! model. If l_water_transfers=T, the water delivered to the river at
+    ! transfer outlets is subtracted here before river routing.
+
 TYPE(rivers_type), INTENT(IN OUT) :: rivers
 
 !------------------------------------------------------------------------------
@@ -134,6 +148,14 @@ IF ( l_reservoirs ) THEN
 END IF
 
 !------------------------------------------------------------------------------
+! Route water through the explicit water transfer network and deliver it to
+! the river at transfer outlets.
+!------------------------------------------------------------------------------
+IF ( l_water_transfers ) THEN
+  CALL route_transfers( transfers_inflow_rp, net_abstracted_river_rp, rivers )
+END IF
+
+!------------------------------------------------------------------------------
 ! Call the routing science routine.
 !------------------------------------------------------------------------------
 SELECT CASE ( i_river_vn )
@@ -156,12 +178,15 @@ CASE ( rivers_rfm )
                          rivers)
 CASE ( rivers_trip )
   CALL rivers_route_trip( sw_river_source, net_abstracted_river_rp,            &
+                          np_rivers, nstep_rivers, nseqmax, river_mouth,       &
+                          rivers_meander, rivers_speed,                        &
                           rivers%rrun_surf_rp, rivers%rrun_sub_surf_rp,        &
                           rivers%rflow_rp, baseflow, rivers%rivers_outflow_rp, &
                           rivers%rivers_next_rp, rivers%rivers_seq_rp,         &
                           rivers%rivers_sto_rp, rivers%rivers_boxareas_rp,     &
                           rivers%rivers_lat_rp, rivers%rivers_lon_rp,          &
                           rivers%inland_outflow_rp, rivers%land_fraction_rp,   &
+                          l_reservoirs,                                        &
                           abstracted_res_rp,                                   &
                           rivers%res_cap_current,                              &
                           rivers%res_catch,                                    &

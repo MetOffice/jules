@@ -35,7 +35,7 @@ IMPLICIT NONE
 !-----------------------------------------------------------------------------
 
 ! Scalars in namelist.
-INTEGER, PARAMETER :: nvars_max = 17
+INTEGER, PARAMETER :: nvars_max = 19
   ! The maximum possible number of ancillary variables that are read in.
 
 INTEGER :: nvars
@@ -172,6 +172,8 @@ USE jules_rivers_mod, ONLY: nx_rivers_in=>nx_rivers, ny_rivers_in=>ny_rivers,  &
                             l_outflow_per_river, rivers_camaflood,             &
                             rivers_regrid, rivers_rfm
 
+USE jules_water_resources_mod, ONLY: l_water_transfers
+
 USE model_grid_mod, ONLY: l_coord_latlon
 
 USE overbank_inundation_mod, ONLY: overbank_simple, overbank_simple_rosgen,    &
@@ -191,7 +193,7 @@ CHARACTER(LEN=*), PARAMETER :: RoutineName = 'CHECK_JULES_RIVERS_PROPS'
 INTEGER :: i ! Loop counter
 
 INTEGER, PARAMETER ::                                                          &
-   nvar_values = 19         ! Number of recognised identifiers
+   nvar_values = 21         ! Number of recognised identifiers
 CHARACTER(LEN=identifier_len) ::                                               &
    var_values(nvar_values) ! Names of recognised identifiers
 
@@ -225,7 +227,9 @@ var_values(:) = ['area                   ',                                    &
                  'res_normal_release_grid',                                    &
                  'res_flood_release_grid ',                                    &
                  'minor_res_capacity_grid',                                    &
-                 'minor_res_frac_grid    ']
+                 'minor_res_frac_grid    ',                                    &
+                 'transfers_direction    ',                                    &
+                 'transfers_sequence     ']
 
 DO i = 1, nvars
   IF ( .NOT. ANY( var_values(:) == var(i) ) ) THEN
@@ -285,6 +289,18 @@ END IF
 IF ( rivers_regrid .AND. .NOT. l_coord_latlon ) THEN
   CALL log_fatal( RoutineName,                                                 &
                  "Regridding can only be used with lat-lon grids." )
+END IF
+
+!------------------------------------------------------------------------------
+! Explicit water transfers are defined point by point on the river grid, and
+! the water supplied to them is passed from the land grid as an amount (kg),
+! which is not conserved by regridding. Hence they cannot be used with
+! regridding.
+!------------------------------------------------------------------------------
+IF ( rivers_regrid .AND. l_water_transfers ) THEN
+  CALL log_fatal( RoutineName,                                                 &
+                 "Water transfers (l_water_transfers=T) cannot be used "    // &
+                 "with regridding (rivers_regrid=T)." )
 END IF
 
 !------------------------------------------------------------------------------
@@ -413,6 +429,8 @@ USE jules_rivers_mod, ONLY: channel_depth_grid, channel_width_grid, i_river_vn,&
                             res_flood_grid, res_emergency_grid,                &
                             res_normal_release_grid,                           &
                             res_flood_release_grid
+
+USE jules_water_resources_mod, ONLY: l_water_transfers
 
 IMPLICIT NONE
 
@@ -555,6 +573,19 @@ END IF
 ALLOCATE( rivers_data%rivers_seq(nx_size,ny_size), STAT = ERROR )
 error_sum = error_sum + ERROR
 
+! Explicit water transfer variables.
+IF ( l_water_transfers ) THEN
+  nx_size = nx_rivers
+  ny_size = ny_rivers
+ELSE
+  nx_size = 1
+  ny_size = 1
+END IF
+ALLOCATE( rivers_data%transfers_dir(nx_size,ny_size), STAT = ERROR )
+error_sum = error_sum + ERROR
+ALLOCATE( rivers_data%transfers_seq(nx_size,ny_size), STAT = ERROR )
+error_sum = error_sum + ERROR
+
 ! River coupling variables.
 IF ( l_outflow_per_river ) THEN
   nx_size = nx_rivers
@@ -640,6 +671,8 @@ rivers_data%rivers_seq(:,:)            = rmdi
 rivers_data%rivers_outflow_number(:,:) = rmdi
 rivers_data%rivers_storage(:,:)        = rmdi
 rivers_data%land_fraction_2d(:,:)      = rmdi
+rivers_data%transfers_dir(:,:)         = rmdi
+rivers_data%transfers_seq(:,:)         = rmdi
 res_capacity_grid(:,:)        = rmdi
 res_catch_grid(:,:)           = rmdi
 res_year_grid(:,:)            = rmdi
@@ -661,6 +694,8 @@ rivers%rivers_seq        => rivers_data%rivers_seq
 rivers%rivers_outflow_number => rivers_data%rivers_outflow_number
 rivers%rivers_storage    => rivers_data%rivers_storage
 rivers%land_fraction_2d  => rivers_data%land_fraction_2d
+rivers%transfers_dir     => rivers_data%transfers_dir
+rivers%transfers_seq     => rivers_data%transfers_seq
 
 RETURN
 END SUBROUTINE allocate_river_vars_grid
@@ -690,7 +725,7 @@ USE jules_rivers_mod, ONLY: i_river_vn, l_sea_level, l_vary_sea_level,         &
                             rivers_trip, rivers_type, l_outflow_per_river,     &
                             l_reservoirs, l_minor_reservoirs
 
-USE jules_water_resources_mod, ONLY: l_water_resources
+USE jules_water_resources_mod, ONLY: l_water_resources, l_water_transfers
 
 USE missing_data_mod, ONLY: imdi, rmdi
 
@@ -927,6 +962,27 @@ ALLOCATE(rivers_data%rivers_sto_rp(np_rivers_tmp), STAT = ERROR)
 error_sum = error_sum + ERROR
 
 !------------------------------------------------------------------------------
+! Allocate explicit water transfer variables (routed with TRIP).
+!------------------------------------------------------------------------------
+IF ( l_water_transfers .AND. is_master_task() ) THEN
+  ! Full size.
+  np_rivers_tmp = np_rivers
+ELSE
+  ! Minimum size.
+  np_rivers_tmp = 1
+END IF
+ALLOCATE(rivers_data%transfers_next_rp(np_rivers_tmp),    STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%transfers_seq_rp(np_rivers_tmp),     STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%transfers_sto_rp(np_rivers_tmp),     STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%transfers_flow_rp(np_rivers_tmp),    STAT = ERROR)
+error_sum = error_sum + ERROR
+ALLOCATE(rivers_data%transfers_outflow_rp(np_rivers_tmp), STAT = ERROR)
+error_sum = error_sum + ERROR
+
+!------------------------------------------------------------------------------
 ! Allocate River coupling variables.
 !------------------------------------------------------------------------------
 IF ( l_oasis_rivers .AND. is_master_task() ) THEN
@@ -1036,6 +1092,18 @@ ALLOCATE( rivers_data%tot_net_abstracted_river_global(np_global_land_tmp),     &
                                                               STAT = ERROR )
 error_sum = error_sum + ERROR
 
+! Coupling inflow to the explicit water transfer network.
+IF ( l_water_resources .AND. l_water_transfers .AND. is_master_task() ) THEN
+  ! Full size.
+  np_global_land_tmp = global_land_pts
+ELSE
+  ! Minimum size.
+  np_global_land_tmp = 1
+END IF
+ALLOCATE( rivers_data%tot_transfers_inflow_global(np_global_land_tmp),         &
+                                                              STAT = ERROR )
+error_sum = error_sum + ERROR
+
 IF ( error_sum /= 0 ) THEN
   CALL log_fatal( RoutineName, "Error allocating for routing point arrays." )
 END IF
@@ -1107,6 +1175,13 @@ rivers_data%rivers_seq_rp(:) = imdi
 ! until better initialisation is possible.
 rivers_data%rivers_sto_rp(:) = 0.0
 
+! Initialise water transfer array values.
+rivers_data%transfers_next_rp(:)    = imdi
+rivers_data%transfers_seq_rp(:)     = 0
+rivers_data%transfers_sto_rp(:)     = 0.0
+rivers_data%transfers_flow_rp(:)    = 0.0
+rivers_data%transfers_outflow_rp(:) = 0.0
+
 ! Initialise coupling variables.
 rivers_data%rivers_outflow_number_rp(:) = imdi
 rivers_data%sub_surf_roff_rp(:) = 0.0
@@ -1136,6 +1211,7 @@ rivers_data%minor_res_storage(:)  = 0.0
 rivers_data%tot_abstracted_res_global(:)       = rmdi
 rivers_data%tot_abstracted_minor_res_global(:) = rmdi
 rivers_data%tot_net_abstracted_river_global(:) = rmdi
+rivers_data%tot_transfers_inflow_global(:)     = rmdi
 
 !------------------------------------------------------------------------------
 ! Associate pointers
@@ -1200,6 +1276,13 @@ rivers%rfm_surfstore_rp => rivers_data%rfm_surfstore_rp
 rivers%rivers_seq_rp => rivers_data%rivers_seq_rp
 rivers%rivers_sto_rp => rivers_data%rivers_sto_rp
 
+! Associate pointers for water transfer variables.
+rivers%transfers_next_rp    => rivers_data%transfers_next_rp
+rivers%transfers_seq_rp     => rivers_data%transfers_seq_rp
+rivers%transfers_sto_rp     => rivers_data%transfers_sto_rp
+rivers%transfers_flow_rp    => rivers_data%transfers_flow_rp
+rivers%transfers_outflow_rp => rivers_data%transfers_outflow_rp
+
 ! Coupling variables.
 rivers%rivers_outflow_number_rp => rivers_data%rivers_outflow_number_rp
 rivers%sub_surf_roff_rp => rivers_data%sub_surf_roff_rp
@@ -1230,6 +1313,8 @@ rivers%tot_abstracted_minor_res_global                                         &
 ! Further variables to couple to water resources.
 rivers%tot_net_abstracted_river_global                                         &
                                => rivers_data%tot_net_abstracted_river_global
+rivers%tot_transfers_inflow_global                                             &
+                               => rivers_data%tot_transfers_inflow_global
 
 RETURN
 END SUBROUTINE allocate_rivers_vars_rp

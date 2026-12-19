@@ -475,6 +475,16 @@ Rivers
 |                               | Only available if :nml:mem:`JULES_RIVERS::l_rivers` = TRUE and                                |            |
 |                               | :nml:mem:`JULES_RIVERS::i_river_vn` = 3.                                                      |            |
 +-------------------------------+-----------------------------------------------------------------------------------------------+------------+
+| ``transfers_sto_rp``          | Water storage in the explicit water transfer channels (kg).                                   | np_rivers  |
+|                               | Only available if :nml:mem:`JULES_WATER_RESOURCES::l_water_transfers` = TRUE.                 |            |
++-------------------------------+-----------------------------------------------------------------------------------------------+------------+
+| ``transfers_flow_rp``         | Flow rate in the explicit water transfer channels (kg m\ :sup:`-2` s\ :sup:`-1`).             | np_rivers  |
+|                               | Only available if :nml:mem:`JULES_WATER_RESOURCES::l_water_transfers` = TRUE.                 |            |
++-------------------------------+-----------------------------------------------------------------------------------------------+------------+
+| ``transfers_outflow_rp``      | Water delivered from the explicit water transfer network to the river at transfer outlets     | np_rivers  |
+|                               | (kg s\ :sup:`-1`).                                                                            |            |
+|                               | Only available if :nml:mem:`JULES_WATER_RESOURCES::l_water_transfers` = TRUE.                 |            |
++-------------------------------+-----------------------------------------------------------------------------------------------+------------+
 | ``frac_fplain_rp``            | Overbank inundation area as a fraction of river routing gridcell area.                        | np_rivers  |
 |                               | Only available if :nml:mem:`JULES_RIVERS::l_riv_overbank` = TRUE.                             |            |
 +-------------------------------+-----------------------------------------------------------------------------------------------+------------+

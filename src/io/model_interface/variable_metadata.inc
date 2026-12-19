@@ -9695,4 +9695,69 @@ DATA metadata(749) / var_metadata(                                             &
 ! Units
     "kg s-1"                                                                   &
   ) /
+!-----------------------------------------------------------------------------
+! Metadata for water transfer direction
+!-----------------------------------------------------------------------------
+DATA metadata(750) / var_metadata(                                             &
+! String identifier
+    'transfers_direction',                                                     &
+! Variable type
+    var_type_surface,                                                          &
+! Long name
+    "Water transfer routing direction flag",                                   &
+! Units
+    "1"                                                                        &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for water transfer sequence
+!-----------------------------------------------------------------------------
+DATA metadata(751) / var_metadata(                                             &
+! String identifier
+    'transfers_sequence',                                                      &
+! Variable type
+    var_type_surface,                                                          &
+! Long name
+    "Water transfer routing sequence",                                         &
+! Units
+    "1"                                                                        &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for transfers_sto_rp
+!-----------------------------------------------------------------------------
+DATA metadata(752) / var_metadata(                                             &
+! String identifier
+    'transfers_sto_rp',                                                        &
+! Variable type
+    var_type_rp,                                                               &
+! Long name
+    "Water transfer channel storage on river points",                          &
+! Units
+    "kg"                                                                       &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for transfers_flow_rp
+!-----------------------------------------------------------------------------
+DATA metadata(753) / var_metadata(                                             &
+! String identifier
+    'transfers_flow_rp',                                                       &
+! Variable type
+    var_type_rp,                                                               &
+! Long name
+    "Water transfer channel flow rate on river points",                        &
+! Units
+    "kg m-2 s-1"                                                               &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for transfers_outflow_rp
+!-----------------------------------------------------------------------------
+DATA metadata(754) / var_metadata(                                             &
+! String identifier
+    'transfers_outflow_rp',                                                    &
+! Variable type
+    var_type_rp,                                                               &
+! Long name
+    "Water delivered to rivers at transfer outlets",                           &
+! Units
+    "kg s-1"                                                                   &
+  ) /
 #endif
